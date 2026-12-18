@@ -589,7 +589,7 @@ body{font-size:15px;line-height:1.55;letter-spacing:-.002em;-webkit-font-smoothi
 h1,h2,h3{letter-spacing:-.015em}
 .app{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 
-.top{gap:12px;padding:calc(14px + env(safe-area-inset-top)) 16px 10px;align-items:center}
+.top{gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 6px;align-items:center}
 .globe{font-size:23px;line-height:1}
 .brandtext h1{font-size:21px;line-height:1.15}
 .brandtext p{margin-top:2px;font-size:10px;letter-spacing:2.1px;opacity:.85}
@@ -610,8 +610,8 @@ h1,h2,h3{letter-spacing:-.015em}
 .pflights{gap:6px;padding-top:10px}
 .pfields{gap:10px 12px;margin-top:11px;padding-top:11px}
 
-.tabs{gap:2px;padding:0 12px}
-.tab{padding:10px 15px 9px;font-size:14px}
+.tabs{gap:2px;padding:0 8px}
+.tab{padding:9px 13px 8px;font-size:13.5px}
 
 main{padding:18px 16px 0}
 .panelhead{margin-bottom:14px;gap:12px}
@@ -671,6 +671,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .tabs{position:static;width:100%;order:3;margin:0 -16px;padding:0 16px;border-bottom:none;background:transparent;overflow-x:auto}
 .installbtn{padding:6px 11px;font-size:12px}
 
+@media (max-width:899px){
+  .strip,.daychips{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
+  .daychips{padding-right:26px}
+}
 /* ── 4. 지도 (Leaflet) ── */
 .mapcanvas{position:relative;width:100%;height:100%;background:var(--paper2);z-index:0}
 .leaflet-container{font-family:var(--sans);font-size:12px;background:var(--paper2)}
@@ -694,7 +698,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   box-shadow:0 3px 9px rgba(20,30,36,.34),0 0 0 2.5px #fff;transition:transform .14s ease,box-shadow .14s ease}
 .mpin b{font-weight:600;font-size:13.5px;line-height:1}
 .mpin.base{background:var(--ink)}
-.mpin.out{background:#fff;color:var(--ink2);box-shadow:0 2px 6px rgba(20,30,36,.22),0 0 0 2px var(--line2)}
+.mpin.out{width:26px;height:26px;background:#fff;color:var(--ink2);font-size:11px;box-shadow:0 2px 6px rgba(20,30,36,.22),0 0 0 2px var(--line2)}
+.mpin.out b{font-size:12px}
 .mpin.on{transform:scale(1.16);box-shadow:0 5px 16px rgba(20,30,36,.45),0 0 0 3px #fff,0 0 0 7px rgba(184,69,44,.26)}
 .mapstage:hover .mpin:hover{transform:scale(1.1)}
 .leaflet-marker-icon:hover .mpin{box-shadow:0 4px 12px rgba(20,30,36,.4),0 0 0 3px #fff}
@@ -769,11 +774,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .osmrow .onm{display:block;font-size:12.5px;font-weight:600;line-height:1.3}
 .osmrow .oar{display:block;font-size:10.5px;color:var(--ink2);margin-top:2px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .osmrow .oadd{font-family:var(--label);font-size:16px;color:var(--sea);text-align:center}
-.osmpick{margin-top:7px;border:1px solid var(--sea);border-radius:11px;overflow:hidden;background:var(--card)}
+.osmpick{margin-top:7px;border:1px solid var(--sea);border-radius:11px;overflow:hidden;background:var(--card);max-width:620px}
 .osmpickhead{padding:9px 11px 8px}
 .osmpickhead b{display:block;font-size:13px;line-height:1.3}
 .osmpickhead span{display:block;font-size:10.5px;color:var(--ink2);margin-top:2px;line-height:1.35}
-.osprev{height:168px;background:var(--paper2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.osprev{height:280px;background:var(--paper2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .osmpickfoot{display:flex;align-items:center;gap:8px;padding:8px 11px;font-size:10.5px;color:var(--ink2)}
 .osmpickfoot .coords{font-family:var(--mono);font-size:10.5px;color:var(--sea)}
 
@@ -802,6 +807,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .tab:hover{color:var(--ink)}
 
   .stripwrap{padding:20px 0 16px}
+  .strip{flex:0 1 auto}
   .tchip{padding:9px 15px 9px 12px;font-size:14px}
   .addtrip{padding:9px 14px;font-size:13.5px}
 
@@ -818,6 +824,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .notch.n2{right:209px;bottom:-9px;top:auto;left:auto}
 
   main{padding:22px 0 0}
+  body{font-size:15.5px}
+  .item .title{font-size:15px}
   .panelhead{margin-bottom:16px}
   .panelhead h2{font-size:21px}
   .ratehint{margin:-2px 0 14px;font-size:12px}
@@ -844,7 +852,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .prepgrid{grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:start}
   .tickets{grid-template-columns:repeat(3,1fr)}
   .foot{padding-left:0;padding-right:0;flex-direction:row;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:26px;padding-top:16px}
-  .drawer{padding:18px 20px;border-radius:18px}
+  .drawer{padding:18px 20px;border-radius:18px;max-width:860px;margin:0 auto 18px}
   .drawer .grid2{grid-template-columns:1fr 1fr 1fr;gap:10px 12px}
   .drawer .grid2 .full{grid-column:1/-1}
   .reclist{max-height:260px}
@@ -941,7 +949,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
   <footer class="foot">
     <span>환율 기준일 2026-12-17 · 여행별로 직접 고칠 수 있어요</span>
-    <span>지도 © OpenStreetMap · CARTO · 일정은 이 브라우저에만 저장돼요 · <button class="linkish" data-act="install" type="button" style="font-size:11px">홈 화면에 추가</button></span>
+    <span>지도 © OpenStreetMap 기여자 · 일정은 이 브라우저에만 저장돼요 · <button class="linkish" data-act="install" type="button" style="font-size:11px">홈 화면에 추가</button></span>
   </footer>
 </div>
 <div class="toast" id="toast" hidden></div>
@@ -1905,6 +1913,8 @@ function renderPlan(){
 function renderPlanSide(t){
   const box=$('#planSide');
   if(!box) return;
+  const wide=window.matchMedia?window.matchMedia('(min-width:900px)').matches:true;
+  if(!wide){ box.innerHTML=''; return; }
   if(!t){
     box.innerHTML='';
     return;
@@ -1970,9 +1980,9 @@ function renderPlanSide(t){
 /* ═══ 지도 (Leaflet · OpenStreetMap) ═══ */
 const MAPS={};
 const TILE={
-  url:'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-  sub:'abcd',
-  attr:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'
+  url:'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+  sub:'abc',
+  attr:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
 };
 function leafletReady(){ return typeof window!=='undefined' && !!window.L; }
 function getMap(id){
@@ -1984,7 +1994,7 @@ function getMap(id){
   if(old && old.map){ try{ old.map.remove(); }catch(e){} }
   host.innerHTML='';
   const map=L.map(host,{zoomControl:true,scrollWheelZoom:true,doubleClickZoom:true,touchZoom:true,dragging:true,worldCopyJump:true,zoomSnap:.5});
-  const tiles=L.tileLayer(TILE.url,{maxZoom:19,subdomains:TILE.sub,attribution:TILE.attr,detectRetina:true});
+  const tiles=L.tileLayer(TILE.url,{maxZoom:19,maxNativeZoom:19,tileSize:256,subdomains:TILE.sub,attribution:TILE.attr,detectRetina:false});
   const st={map,host,tiles,pins:L.layerGroup().addTo(map),line:L.layerGroup().addTo(map),markers:{},sig:'',tileErr:false};
   tiles.on('tileerror',()=>{ st.tileErr=true; if(document.getElementById('tripMap')&&host.id==='tripMap') noteTileError(); });
   tiles.addTo(map);
@@ -2044,11 +2054,13 @@ function drawTripMap(id, opt){
     const p=byId[pid]; if(!p) return;
     const idx=route.indexOf(pid);
     const num=p.base?'★':(idx>=0?String(idx+1):'·');
-    const cls='mpin'+(idx<0&&!p.base?' out':'')+((opt.active&&p.id===opt.active)?' on':'')+(p.base?' base':'');
+    const out=idx<0&&!p.base;
+    const cls='mpin'+(out?' out':'')+((opt.active&&p.id===opt.active)?' on':'')+(p.base?' base':'');
+    const sz=out?26:32, half=sz/2;
     const icon=L.divIcon({
       className:'mpinwrap',
       html:'<span class="'+cls+'" style="--c:'+esc(p.base?'#243039':catColor(p.cat))+'"><b>'+esc(num)+'</b></span>',
-      iconSize:[32,32], iconAnchor:[16,16], popupAnchor:[0,-15]
+      iconSize:[sz,sz], iconAnchor:[half,half], popupAnchor:[0,-half+2]
     });
     const m=L.marker([Number(p.lat),Number(p.lng)],{icon,title:p.name,riseOnHover:true,keyboard:false});
     m.bindPopup(mapPopupHTML(p,opt.planId,idx),{closeButton:true,minWidth:170,autoPanPadding:[28,28]});
@@ -2841,6 +2853,7 @@ function perform(act,g){
         if(g('data-plan')) UI.mapPlan[t.id]=g('data-plan');
         if(g('data-day')) UI.mapDay[t.id]=Number(g('data-day'))||0;
         UI.tab='map'; saveUI(); renderAll();
+        requestAnimationFrame(scrollToPanel);
       } break;
     case 'mapplan':
       if(t){
@@ -2860,7 +2873,7 @@ function perform(act,g){
       const pid=g('data-plan'), sid=g('data-spot');
       if(!sid) break;
       draft=null;
-      if(UI.tab!=='map'){ UI.tab='map'; saveUI(); renderAll(); }
+      if(UI.tab!=='map'){ UI.tab='map'; saveUI(); renderAll(); requestAnimationFrame(scrollToPanel); }
       selectSpot(pid,sid,{pan:true}); break; }
     case 'mapfit':
       fitTripMap(); break;
@@ -2920,15 +2933,15 @@ function perform(act,g){
     case 'cancel':
       draft=null; drawer=drawer==='export'?null:drawer; renderAll(); break;
     case 'export':
-      drawer='export'; draft=null; renderPanel(); { const d=$('#drawer'); if(d&&d.scrollIntoView) d.scrollIntoView({behavior:'smooth',block:'center'}); } break;
+      drawer='export'; draft=null; renderPanel(); { const d=$('#drawer'); if(d&&d.scrollIntoView) scrollToEl(d,10); } break;
     case 'copy':
       selectExport(); break;
     case 'closedrawer':
       drawer=null; renderDrawer(); break;
     case 'edittrip':
-      drawer='edit'; draft=null; renderPanel(); { const d=$('#drawer'); if(d&&d.scrollIntoView) d.scrollIntoView({behavior:'smooth',block:'center'}); } break;
+      drawer='edit'; draft=null; renderPanel(); { const d=$('#drawer'); if(d&&d.scrollIntoView) scrollToEl(d,10); } break;
     case 'editrate':
-      drawer='rate'; draft=null; renderPanel(); { const d=$('#drawer'); if(d&&d.scrollIntoView) d.scrollIntoView({behavior:'smooth',block:'center'}); } break;
+      drawer='rate'; draft=null; renderPanel(); { const d=$('#drawer'); if(d&&d.scrollIntoView) scrollToEl(d,10); } break;
     case 'deltrip':
       draft={type:'deltrip'}; renderPass(); break;
     case 'deltrip-ok': {
@@ -2936,7 +2949,7 @@ function perform(act,g){
       writeKey('trip.'+t.id,{id:t.id,deleted:true});
       draft=null; UI.active=''; saveUI(); refresh(); toast('여행을 삭제했어요'); break; }
     case 'addspot':
-      drawer='spot'; draft=null; renderPanel(); { const d=$('#drawer'); if(d&&d.scrollIntoView) d.scrollIntoView({behavior:'smooth',block:'center'}); } break;
+      drawer='spot'; draft=null; renderPanel(); { const d=$('#drawer'); if(d&&d.scrollIntoView) scrollToEl(d,10); } break;
     case 'recadd': {
       if(!t) break;
       const p=placeById(t.id,g('data-place'));
@@ -3142,15 +3155,26 @@ function performSubmit(kind,f,val){
 }
 
 /* ═══ 이벤트 ═══ */
+function scrollToEl(el,pad){
+  if(!el) return;
+  const topEl=document.querySelector('.top');
+  const hh=topEl?topEl.getBoundingClientRect().height:0;
+  const y=Math.max(0,el.getBoundingClientRect().top+window.pageYOffset-hh-(pad==null?10:pad));
+  try{ window.scrollTo({top:y,behavior:'smooth'}); }catch(err){ window.scrollTo(0,y); }
+}
+function scrollToPanel(){
+  if(UI.tab==='plan'){ try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(err){} return; }
+  scrollToEl($('#panel-'+UI.tab),6);
+}
 $('#tabs').addEventListener('click',e=>{
   const b=e.target.closest?e.target.closest('.tab'):null; if(!b) return;
   UI.tab=b.getAttribute('data-tab'); saveUI(); renderPanel();
-  try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(err){}
+  requestAnimationFrame(scrollToPanel);
 });
 
 $('#btnNewTrip').addEventListener('click',()=>{
   drawer='new'; draft=null; renderDrawer();
-  const d=$('#drawer'); if(d&&d.scrollIntoView) d.scrollIntoView({behavior:'smooth',block:'center'});
+  const d=$('#drawer'); if(d&&d.scrollIntoView) scrollToEl(d,10);
 });
 (function(){
   const bi=$('#btnInstall');
