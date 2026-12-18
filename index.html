@@ -1069,6 +1069,8 @@ html.modal-open,body.modal-open{overflow:hidden}
   #drawer .flinerow input{min-width:0;flex:1 1 60px}
   #drawer .flink{padding:6px 5px;font-size:10px}
 }
+.fxmini{font-size:11.5px;font-weight:600;color:var(--sea);line-height:1.4;margin-top:2px;min-height:0}
+.fxmini:empty{display:none}
 
 </style>
 </head>
@@ -3314,6 +3316,7 @@ function tripFormHTML(x, isNew, t){
         <div class="full"><label>도시명</label>
           <input id="f-name" value="${esc(v.name||'')}" placeholder="${places}" autocomplete="off" required>
           <div class="cityhint${lookupCity(v.name)?' ok':''}" id="f-cityhint">${esc(hint)}</div>
+          <div class="fxmini" id="f-fxmini">${esc(fxMiniText(cur))}</div>
         </div>
         <div><label>인원</label><input id="f-travelers" type="number" min="1" step="1" value="${esc(v.travelers||1)}"></div>
         <div><label>인원 설명</label><input id="f-pax" value="${esc(v.pax||'')}" placeholder="성인 2 · 아동 1"></div>
@@ -3585,6 +3588,13 @@ function fxFormInitialNote(cur){
   const c=String(cur||'').toUpperCase();
   return fxNoteText((c&&FX.cache[c])||null, c);
 }
+/* 도시명 바로 아래에 보여 주는 한 줄 요약 (스크롤하지 않아도 바로 보이게) */
+function fxMiniText(cur){
+  const c=String(cur||'').toUpperCase();
+  const info=c&&FX.cache[c];
+  if(!info||!(info.perKrw>0)) return '';
+  return '오늘 환율 1 '+c+' = '+nf(fxRateForUnit(info.perKrw,1),2)+'원 ('+(info.date||todayStr())+')';
+}
 function fxTryOpenEr(cur){
   return fetch(FX_URLS[0],{headers:{'Accept':'application/json'}}).then(function(res){
     if(!res||!res.ok) throw new Error('open.er-api '+(res&&res.status));
@@ -3627,8 +3637,10 @@ function fxFormCur(){ const e=$('#f-cur'); return e?String(e.value||'').trim().t
 function fxFormUnit(){ const e=$('#f-rateunit'); return Number(e&&e.value)||1; }
 function fxSetFormNote(info, cur){
   const n=$('#f-fxnote'); if(!n) return;
-  n.textContent=fxNoteText(info, cur==null?fxFormCur():cur);
+  const c=cur==null?fxFormCur():cur;
+  n.textContent=fxNoteText(info, c);
   n.className='fxnote'+(info&&info.perKrw>0?(info.fallback?' fb':' ok'):'');
+  const m=$('#f-fxmini'); if(m){ const mi=info||(c&&FX.cache[c])||null; m.textContent=(mi&&mi.perKrw>0)?fxMiniText(c):''; }
 }
 function fxApplyToForm(info, cur, unit, seq){
   if(!info) return;
