@@ -897,6 +897,7 @@ body.no-trips #main{display:none}
 
 /* ── 웰컴 (여행 0개) ── */
 .welcome{margin:10px 16px 6px;display:grid;gap:12px}
+.welcome[hidden]{display:none}
 .wcard{position:relative;background:var(--card);border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow);
   padding:22px 20px 18px;overflow:hidden;
   background-image:radial-gradient(120% 80% at 100% -10%, rgba(193,135,28,.13), transparent 62%)}
@@ -2868,7 +2869,7 @@ function renderDrawer(){
         </div>
       </div>
       <div class="grid2">
-        <div><label>현지 통화</label><input id="f-cur" value="${esc(x.cur||'KRW')}" placeholder="MOP / JPY / VND" maxlength="4" style="text-transform:uppercase"></div>
+        <div><label>현지 통화</label><input id="f-cur" value="${esc(x.cur||'')}" placeholder="MOP / JPY / VND" maxlength="4" style="text-transform:uppercase"></div>
         <div><label>환율 기준 단위</label><select id="f-rateunit">${unitOptions(x.cur,rateUnit(x))}</select></div>
         <div class="full"><label>원화 환율 (<span id="f-unitlbl">${esc(nf(rateUnit(x)))}</span> <span id="f-curlbl">${esc(x.cur||'')}</span> = 원)</label>
           <input id="f-rate" type="number" step="any" inputmode="decimal" value="${esc(x.rate||'')}"></div>
