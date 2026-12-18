@@ -1026,6 +1026,42 @@ body.no-trips #main{display:none}
   .flink{padding:6px 5px;font-size:10px}
 }
 
+/* ── 아이폰 피드백: 모바일 고정 모달 (헤더·노치에 가려지지 않게) ── */
+#drawer .drawer-panel{display:block}
+html.modal-open,body.modal-open{overflow:hidden}
+.toast{z-index:10000}
+.sheet{z-index:9999}
+@media (max-width:768px){
+  html.modal-open,body.modal-open{height:100%;overscroll-behavior:none}
+  #drawer{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
+    padding:max(16px,env(safe-area-inset-top)) 12px max(16px,env(safe-area-inset-bottom));
+    background:rgba(16,22,24,.55);margin:0;border:none;border-radius:0;box-shadow:none;
+    overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  #drawer[hidden]{display:none}
+  #drawer .drawer-panel{width:100%;max-width:520px;background:var(--card);border:1px solid var(--line2);border-radius:16px;
+    box-shadow:0 20px 50px rgba(0,0,0,.35);padding:15px;
+    max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .sheet{align-items:flex-end;padding:max(12px,env(safe-area-inset-top)) 0 0}
+  .sheetpanel{max-height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+  .helpsheet,.resetsheet{max-height:min(88dvh,800px)}
+}
+
+/* ── 오늘 환율 안내 · 새로고침 버튼 ── */
+.fxrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:7px}
+.fxnote{flex:1 1 150px;min-width:0;font-size:11px;line-height:1.4;color:var(--ink2)}
+.fxnote.ok{color:var(--sea);font-weight:600}
+.fxnote.fb{color:var(--stamp);font-weight:600}
+.fxrow .btn{flex:0 0 auto}
+
+/* ── 스팟 검색 범위(국가 제한) 안내 ── */
+.osmscope{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 8px;padding:6px 9px;
+  border:1px dashed var(--line2);border-radius:9px;background:var(--paper);font-size:11.5px;color:var(--ink2)}
+.osmscope .osmreqtxt{flex:1 1 150px;min-width:0;font-weight:600;color:var(--ink);line-height:1.35}
+.osmscope .osmglobal{display:flex;align-items:center;gap:4px;margin:0;font-size:11px;letter-spacing:0;text-transform:none;
+  white-space:nowrap;cursor:pointer;color:var(--ink2);font-family:var(--sans)}
+.osmscope .osmglobal input{width:14px;height:14px;padding:0;margin:0;accent-color:var(--sea);flex:0 0 auto}
+
 </style>
 </head>
 <body>
@@ -1121,7 +1157,7 @@ body.no-trips #main{display:none}
   </main>
 
   <footer class="foot">
-    <span>지도 © OpenStreetMap 기여자 · 환율은 여행마다 직접 넣고 고칠 수 있어요</span>
+    <span>지도 © OpenStreetMap 기여자 · 환율은 오늘 환율을 자동으로 불러와요</span>
     <span>입력한 내용은 이 브라우저에만 저장돼요 · <button class="linkish" data-act="help" type="button" style="font-size:11px">도움말</button> · <button class="linkish" data-act="reset" type="button" style="font-size:11px">초기화</button> · <button class="linkish" data-act="install" type="button" style="font-size:11px">홈 화면에 추가</button></span>
   </footer>
 </div>
@@ -1171,6 +1207,7 @@ body.no-trips #main{display:none}
         <h4><span class="n">2</span>스팟 &amp; 지도 세팅</h4>
         <p>일정·지도 탭의 <span class="kbd">+ 스팟</span>에서 장소 이름(예: 성 바울 성당, Tsukiji Outer Market)을 검색하고 결과를 고르면 미리보기 지도에 핀이 찍혀요.</p>
         <p><b>핀을 끌어</b> 위치를 미세 조정한 뒤 <span class="kbd">지도에 추가</span>를 누르면 그날 동선에 들어갑니다. 검색이 안 되는 곳은 구글 지도 링크나 <em>22.1987, 113.5439</em> 같은 좌표를 붙여넣어도 돼요.</p>
+        <p>검색은 기본적으로 그 여행의 국가 안에서만 찾아요(예: 마카오 여행에서 “안다즈” 검색 → 마카오 결과만). 다른 나라 것까지 찾고 싶으면 검색창 아래 <span class="kbd">전 세계에서 찾기</span>를 체크하세요.</p>
         <ul>
           <li>넣을 일차를 고르면 그날 동선에만 표시되고, 나중에 스팟 카드의 일차 버튼으로 바꿀 수 있어요.</li>
           <li>지도 탭에서 일차별 핀·이동 거리·동선을 보고, <span class="kbd">전체 보기</span>로 한 번에 볼 수 있어요.</li>
@@ -1183,7 +1220,7 @@ body.no-trips #main{display:none}
         <p>일정 탭에서 플랜 폴더를 눌러 펼치고, 날짜 줄을 눌러 그날을 펼친 뒤 <span class="kbd">+ 일정 추가</span>를 누르세요. 시간 · 분류 · 내용 · 비용을 넣으면 현지 통화가 <b>원화로 자동 환산</b>돼요.</p>
         <ul>
           <li>계획을 나눠 볼 때는 <span class="kbd">+ 플랜 추가</span>로 <b>플랜 B</b>를 만들고, 폴더마다 다른 코스를 담아 비교해요. 지도 탭 상단에서 “동선 기준” 플랜을 고르면 그 플랜의 동선이 그려집니다.</li>
-          <li>잘 짠 하루는 <span class="kbd">코스로 저장</span> → 코스 탭 <b>내 코스</b>에 쌓이고, 다른 여행에서 <span class="kbd">내 일정에 담기</span>로 다시 쓸 수 있어요.</li>
+          <li>잘 짠 하루는 <span class="kbd">코스로 저장</span> → 코스 탭 <b>내 코스</b>에 쌓이고, 다른 여행에서 <span class="kbd">이 코스로 일정 넣기</span>로 다시 쓸 수 있어요. 여행을 만들면 그 도시 맞춤 <b>피클 추천 루트 코스</b>가 코스 탭에 자동으로 들어가요.</li>
           <li>입력한 비용은 일정의 금액 버튼을 눌러 언제든 고칠 수 있고, 일정 텍스트는 <span class="kbd">텍스트 복사</span>로 백업·공유할 수 있어요.</li>
         </ul>
       </section>
@@ -1202,7 +1239,7 @@ body.no-trips #main{display:none}
         <p><b>저장 위치</b> — 입력한 내용은 지금 쓰는 브라우저에만 저장돼요. 다른 기기·다른 브라우저와 자동으로 공유되지 않고, 시크릿 모드나 “사이트 데이터 삭제”로 사라질 수 있어요. 중요한 일정은 <span class="kbd">텍스트 복사</span>로 백업해 두세요.</p>
         <p><b>앱처럼 쓰기</b> — 휴대폰 사파리 · 크롬에서 열고 상단 <span class="kbd">설치</span>(또는 공유 → 홈 화면에 추가)를 누르면 전체 화면으로 열려요.</p>
         <p><b>지도 · 검색</b> — 지도는 OpenStreetMap이라 아주 작은 가게는 검색이 안 될 수 있어요. 그때는 구글 지도 링크나 좌표를 붙여넣으면 됩니다.</p>
-        <p><b>환율</b> — 자동으로 갱신되지 않아요. 여행 전에 일정 탭 <span class="kbd">환율 수정</span>에서 실제 환율로 바꿔 주세요.</p>
+        <p><b>환율</b> — 도시명이나 통화를 넣으면 <b>오늘 환율</b>을 자동으로 불러와 채워요(무료 공개 환율 API, 실패 시 내장 참고 환율). “오늘 환율 새로고침”으로 다시 불러오거나, 환율 수정에서 직접 고칠 수도 있어요.</p>
         <p><b>초기화</b> — 상단 <span class="kbd">초기화</span>에서 전체 · 탭별(일정/지도/코스/예산/준비물) · 폴더별(플랜·일차)로 비울 수 있어요. 지운 내용은 되돌릴 수 없어요.</p>
       </section>
     </div>
@@ -1459,6 +1496,11 @@ function placeById(tripId,pid){
   if(s) return s;
   const ss=SEED_SPOTS.find(x=>x.id===pid&&x.trip===tripId);
   if(ss) return ss;
+  for(let ci=0; ci<COURSES.length; ci++){
+    const cc=COURSES[ci];
+    if(cc.trip!==tripId || !cc.places) continue;
+    for(let pi=0; pi<cc.places.length; pi++){ if(cc.places[pi].id===pid) return Object.assign({trip:tripId},cc.places[pi]); }
+  }
   const b=(SPOT_BANK[tripId]||[]).find(x=>x[0]===pid);
   return b?bankPlace(tripId,b):null;
 }
@@ -2241,7 +2283,7 @@ function courseFormHTML(t,c){
       <div><label>시작 일차</label><select id="f-cday">${dayOpts}</select></div>
     </div>
     <p class="hint">시간 · 장소 · 비용이 한 번에 들어가고, 이 코스의 장소도 같은 일차 스팟으로 함께 추가돼요.</p>
-    <div class="fbtns"><button type="button" class="btn ghost tiny" data-act="cancel">취소</button><button type="submit" class="btn tiny">담기</button></div>
+    <div class="fbtns"><button type="button" class="btn ghost tiny" data-act="cancel">취소</button><button type="submit" class="btn tiny">일정에 넣기</button></div>
   </form>`;
 }
 function courseCardHTML(t,c){
@@ -2266,7 +2308,7 @@ function courseCardHTML(t,c){
     <ul class="citems">${rows}</ul>
     <div class="cfoot">
       <span class="csum">${esc(fmtKRW(toKRW(t,sumLoc)))}</span>
-      <button class="btn tiny" data-act="courseadd" data-course="${esc(c.id)}">내 일정에 담기</button>
+      <button class="btn tiny" data-act="courseadd" data-course="${esc(c.id)}">이 코스로 일정 넣기</button>
       ${c.custom?`<button class="x" data-act="coursedel" data-course="${esc(c.id)}" aria-label="코스 삭제">✕</button>`:''}
     </div>
     ${openForm?courseFormHTML(t,c):''}
@@ -2275,7 +2317,8 @@ function courseCardHTML(t,c){
 function renderCourse(){
   const t=activeTrip(); if(!t) return;
   const el=$('#panel-course');
-  const list=coursesFor(t.id);
+  let list=coursesFor(t.id);
+  try{ if(ensureRecoCourses(t)) list=coursesFor(t.id); }catch(e){}
   const f=UI.cfilter[t.id]||'all';
   const tags=[]; list.forEach(c=>{ if(c.tag&&tags.indexOf(c.tag)<0) tags.push(c.tag); });
   const mineCount=list.filter(c=>!!c.custom).length;
@@ -2288,7 +2331,7 @@ function renderCourse(){
   else if(!filtered.length) body=`<div class="empty"><b>해당하는 코스가 없어요</b>다른 테마를 골라 보세요.</div>`;
   else body=`<div class="courses">${filtered.map(c=>courseCardHTML(t,c)).join('')}</div>`;
   el.innerHTML=`<div class="panelhead"><h2>코스<small>COURSE · ${list.length} PLANS</small></h2></div>
-    <p class="hint" style="margin:-4px 0 11px">마음에 드는 코스를 골라 <b>내 일정에 담기</b>를 누르면 시간·장소·비용이 한 번에 들어갑니다. 일정 탭에서 하루를 통째로 “코스로 저장”할 수도 있어요.</p>
+    <p class="hint" style="margin:-4px 0 11px">마음에 드는 추천 코스를 골라 <b>이 코스로 일정 넣기</b>를 누르면 선택한 플랜·일차에 시간·장소·비용이 한 번에 들어갑니다. 일정 탭에서 하루를 통째로 “코스로 저장”할 수도 있어요.</p>
     <div class="chips">${chips}</div>${body}`;
 }
 
@@ -2400,7 +2443,7 @@ function renderBudget(){
   const w=walletData(t,scope);
   $('#panel-budget').innerHTML=`
     <div class="panelhead"><h2>예산<small>BUDGET · ${esc(t.cur)}</small></h2>
-      ${isDomestic(t)?'':`<div class="headtools"><button class="btn ghost tiny" data-act="editrate">환율 수정</button></div>`}</div>
+      ${isDomestic(t)?'':`<div class="headtools"><button class="btn ghost tiny" data-act="fxrefresh">오늘 환율</button><button class="btn ghost tiny" data-act="editrate">환율 수정</button></div>`}</div>
     <div class="seg"><span class="lbl">기준 플랜</span>${plans.map(p=>`<button type="button" class="${plan&&p.id===plan.id?'on':''}" data-act="bplan" data-plan="${esc(p.id)}">${esc(p.name)}</button>`).join('')}</div>
     <div class="budgetgrid">
       <div class="receipt">
@@ -2411,7 +2454,7 @@ function renderBudget(){
         ${cats}
         <div class="rline"></div>
         ${isDomestic(t)?'':`<div class="rrow"><span class="n">환율</span><span class="v">${esc(rateLine(t))}</span></div>
-        <p class="note">기준일 2026-12-17 · 여행별 환율은 “환율 수정”에서 단위(1 · 100 · 1,000)까지 바꿀 수 있어요.</p>`}
+        <p class="note">기준일 ${esc(t.rateDate||todayStr())} · 여행별 환율은 “환율 수정”에서 단위(1 · 100 · 1,000)까지 바꿀 수 있어요.</p>`}
       </div>
       <div>
         ${walletHTML(t,scope,w)}
@@ -2490,7 +2533,41 @@ function recRows(t,cand,q){
 }
 
 /* ═══ 장소 검색 (OpenStreetMap Nominatim) ═══ */
-const OSM={q:'',busy:false,items:[],err:'',pending:null,last:0,timer:null};
+const OSM={q:'',busy:false,items:[],err:'',pending:null,last:0,timer:null,global:false,session:'',lastUrl:''};
+
+/* 검색 범위: 여행의 국가코드(countryCode)가 있으면 countrycodes=로 제한,
+   없는 미등록 해외 도시면 쿼리에 여행 도시명을 결합한다. "전 세계에서 찾기"면 제한 해제. */
+function osmSearchUrl(q, t){
+  const query=String(q||'').trim();
+  const tr=t||null;
+  const cc=tr?String(tr.countryCode||'').toLowerCase():'';
+  const city=tr?String(tr.name||'').trim():'';
+  let qq=query, ccParam='';
+  if(!OSM.global){
+    if(cc) ccParam=cc;
+    else if(city) qq=(query+' '+city).trim();
+  }
+  let url='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&addressdetails=0&accept-language=ko,en&q='+encodeURIComponent(qq);
+  if(ccParam) url+='&countrycodes='+encodeURIComponent(ccParam);
+  return url;
+}
+function osmScopeText(t){
+  const tr=t||{};
+  const cc=String(tr.countryCode||'').toLowerCase();
+  const flag=tr.flag||'🌍';
+  const nm=String(tr.name||'').trim();
+  if(OSM.global) return '현재 검색 범위: 🌍 전 세계';
+  if(cc) return '현재 검색 범위: '+flag+' '+nm+' (국가 제한)';
+  if(nm) return '현재 검색 범위: '+flag+' '+nm+' (도시명 포함 검색)';
+  return '현재 검색 범위: 🌍 전 세계';
+}
+function osmScopeHtml(t){
+  return '<span class="osmreqtxt" id="f-osmreqtxt">'+esc(osmScopeText(t))+'</span>'
+    +'<label class="osmglobal"><input type="checkbox" id="f-osmglobal"'+(OSM.global?' checked':'')+'> 전 세계에서 찾기</label>';
+}
+function updateOsmScopeLabel(t){
+  const s=$('#f-osmreqtxt'); if(s) s.textContent=osmScopeText(t);
+}
 function shortAddr(s,n){
   const v=String(s||'').replace(/\s+/g,' ').trim();
   const lim=n||70;
@@ -2554,7 +2631,8 @@ function runOsmSearch(q){
   }
   OSM.busy=true; OSM.err=''; OSM.items=[]; paintOsm();
   OSM.last=Date.now();
-  const url='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&addressdetails=0&accept-language=ko,en&q='+encodeURIComponent(query);
+  const url=osmSearchUrl(query, activeTrip());
+  OSM.lastUrl=url;
   fetch(url,{headers:{'Accept':'application/json'}}).then(function(res){
     if(!res.ok) throw new Error('HTTP '+res.status);
     return res.json();
@@ -2583,6 +2661,16 @@ function pickOsm(i){
   toast('장소를 골랐어요 · “지도에 추가”를 누르면 들어갑니다');
 }
 
+/* "전 세계에서 찾기" 체크박스 */
+document.addEventListener('change',function(e){
+  const id=e&&e.target&&e.target.id; if(!id) return;
+  if(id==='f-osmglobal'){
+    OSM.global=!!e.target.checked;
+    updateOsmScopeLabel(activeTrip());
+    try{ paintOsm(); }catch(err){}
+  }
+});
+
 /* ═══ 테스터용 빈 상태 · 도움말 · 초기화 ═══ */
 let resetAsk=null;
 
@@ -2603,8 +2691,9 @@ function openHelp(){
   sh.hidden=false;
   const b=sh.querySelector?sh.querySelector('.helpbody'):null;
   if(b) b.scrollTop=0;
+  try{ syncModalLock(); }catch(e){}
 }
-function closeHelp(){ const sh=$('#helpSheet'); if(sh) sh.hidden=true; }
+function closeHelp(){ const sh=$('#helpSheet'); if(sh) sh.hidden=true; try{ syncModalLock(); }catch(e){} }
 
 /* ── 초기화 ── */
 function openReset(){
@@ -2612,10 +2701,12 @@ function openReset(){
   closeHelp();
   renderReset();
   const sh=$('#resetSheet'); if(sh) sh.hidden=false;
+  try{ syncModalLock(); }catch(e){}
 }
 function closeReset(){
   const sh=$('#resetSheet'); if(sh) sh.hidden=true;
   resetAsk=null;
+  try{ syncModalLock(); }catch(e){}
 }
 function isAsk(kind,obj){
   const a=resetAsk;
@@ -2797,138 +2888,138 @@ function doReset(ask){
 
 const CITY_DICT = {
   /* ── 국내 ── */
-  '제주':     {en:'JEJU', code:'CJU', flag:'🇰🇷', cur:'KRW', unit:1, from:'GMP', dom:true},
-  '제주도':   {en:'JEJU', code:'CJU', flag:'🇰🇷', cur:'KRW', unit:1, from:'GMP', dom:true},
-  '서귀포':   {en:'SEOGWIPO', code:'CJU', flag:'🇰🇷', cur:'KRW', unit:1, from:'GMP', dom:true},
-  '부산':     {en:'BUSAN', code:'PUS', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
-  '김해':     {en:'GIMHAE', code:'PUS', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
-  '서울':     {en:'SEOUL', code:'SEL', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
-  '인천':     {en:'INCHEON', code:'ICN', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
-  '강릉':     {en:'GANGNEUNG', code:'KAG', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
-  '여수':     {en:'YEOSU', code:'RSU', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
-  '대구':     {en:'DAEGU', code:'TAE', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
-  '청주':     {en:'CHEONGJU', code:'CJJ', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
-  '광주':     {en:'GWANGJU', code:'KWJ', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
-  '무안':     {en:'MUAN', code:'MWX', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
-  '포항':     {en:'POHANG', code:'KPO', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
-  '원주':     {en:'WONJU', code:'WJU', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
-  '사천':     {en:'SACHEON', code:'HIN', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
-  '진주':     {en:'JINJU', code:'HIN', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
-  '군산':     {en:'GUNSAN', code:'KUV', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
-  '속초':     {en:'SOKCHO', code:'YNY', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
-  '양양':     {en:'YANGYANG', code:'YNY', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
-  '경주':     {en:'GYEONGJU', code:'', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
-  '전주':     {en:'JEONJU', code:'', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
-  '춘천':     {en:'CHUNCHEON', code:'', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
-  '가평':     {en:'GAPYEONG', code:'', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
-  '통영':     {en:'TONGYEONG', code:'', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
-  '거제':     {en:'GEOJE', code:'', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '제주':     {countryCode:'kr',en:'JEJU', code:'CJU', flag:'🇰🇷', cur:'KRW', unit:1, from:'GMP', dom:true},
+  '제주도':   {countryCode:'kr',en:'JEJU', code:'CJU', flag:'🇰🇷', cur:'KRW', unit:1, from:'GMP', dom:true},
+  '서귀포':   {countryCode:'kr',en:'SEOGWIPO', code:'CJU', flag:'🇰🇷', cur:'KRW', unit:1, from:'GMP', dom:true},
+  '부산':     {countryCode:'kr',en:'BUSAN', code:'PUS', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '김해':     {countryCode:'kr',en:'GIMHAE', code:'PUS', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '서울':     {countryCode:'kr',en:'SEOUL', code:'SEL', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '인천':     {countryCode:'kr',en:'INCHEON', code:'ICN', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '강릉':     {countryCode:'kr',en:'GANGNEUNG', code:'KAG', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '여수':     {countryCode:'kr',en:'YEOSU', code:'RSU', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '대구':     {countryCode:'kr',en:'DAEGU', code:'TAE', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '청주':     {countryCode:'kr',en:'CHEONGJU', code:'CJJ', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '광주':     {countryCode:'kr',en:'GWANGJU', code:'KWJ', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '무안':     {countryCode:'kr',en:'MUAN', code:'MWX', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '포항':     {countryCode:'kr',en:'POHANG', code:'KPO', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '원주':     {countryCode:'kr',en:'WONJU', code:'WJU', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '사천':     {countryCode:'kr',en:'SACHEON', code:'HIN', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '진주':     {countryCode:'kr',en:'JINJU', code:'HIN', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '군산':     {countryCode:'kr',en:'GUNSAN', code:'KUV', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '속초':     {countryCode:'kr',en:'SOKCHO', code:'YNY', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '양양':     {countryCode:'kr',en:'YANGYANG', code:'YNY', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '경주':     {countryCode:'kr',en:'GYEONGJU', code:'', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '전주':     {countryCode:'kr',en:'JEONJU', code:'', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '춘천':     {countryCode:'kr',en:'CHUNCHEON', code:'', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '가평':     {countryCode:'kr',en:'GAPYEONG', code:'', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '통영':     {countryCode:'kr',en:'TONGYEONG', code:'', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '거제':     {countryCode:'kr',en:'GEOJE', code:'', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
 
   /* ── 일본 ── */
-  '도쿄':     {en:'TOKYO', code:'NRT', flag:'🇯🇵', cur:'JPY', unit:100},
-  '나리타':   {en:'NARITA', code:'NRT', flag:'🇯🇵', cur:'JPY', unit:100},
-  '하네다':   {en:'HANEDA', code:'HND', flag:'🇯🇵', cur:'JPY', unit:100},
-  '오사카':   {en:'OSAKA', code:'KIX', flag:'🇯🇵', cur:'JPY', unit:100},
-  '후쿠오카': {en:'FUKUOKA', code:'FUK', flag:'🇯🇵', cur:'JPY', unit:100},
-  '교토':     {en:'KYOTO', code:'KIX', flag:'🇯🇵', cur:'JPY', unit:100},
-  '삿포로':   {en:'SAPPORO', code:'CTS', flag:'🇯🇵', cur:'JPY', unit:100},
-  '오키나와': {en:'OKINAWA', code:'OKA', flag:'🇯🇵', cur:'JPY', unit:100},
-  '나고야':   {en:'NAGOYA', code:'NGO', flag:'🇯🇵', cur:'JPY', unit:100},
-  '오카야마': {en:'OKAYAMA', code:'OKJ', flag:'🇯🇵', cur:'JPY', unit:100},
-  '히로시마': {en:'HIROSHIMA', code:'HIJ', flag:'🇯🇵', cur:'JPY', unit:100},
-  '센다이':   {en:'SENDAI', code:'SDJ', flag:'🇯🇵', cur:'JPY', unit:100},
-  '구마모토': {en:'KUMAMOTO', code:'KMJ', flag:'🇯🇵', cur:'JPY', unit:100},
-  '가고시마': {en:'KAGOSHIMA', code:'KOJ', flag:'🇯🇵', cur:'JPY', unit:100},
-  '니가타':   {en:'NIIGATA', code:'KIJ', flag:'🇯🇵', cur:'JPY', unit:100},
-  '시즈오카': {en:'SHIZUOKA', code:'FSZ', flag:'🇯🇵', cur:'JPY', unit:100},
-  '마쓰야마': {en:'MATSUYAMA', code:'MYJ', flag:'🇯🇵', cur:'JPY', unit:100},
-  '다카마쓰': {en:'TAKAMATSU', code:'TAK', flag:'🇯🇵', cur:'JPY', unit:100},
+  '도쿄':     {countryCode:'jp',en:'TOKYO', code:'NRT', flag:'🇯🇵', cur:'JPY', unit:100},
+  '나리타':   {countryCode:'jp',en:'NARITA', code:'NRT', flag:'🇯🇵', cur:'JPY', unit:100},
+  '하네다':   {countryCode:'jp',en:'HANEDA', code:'HND', flag:'🇯🇵', cur:'JPY', unit:100},
+  '오사카':   {countryCode:'jp',en:'OSAKA', code:'KIX', flag:'🇯🇵', cur:'JPY', unit:100},
+  '후쿠오카': {countryCode:'jp',en:'FUKUOKA', code:'FUK', flag:'🇯🇵', cur:'JPY', unit:100},
+  '교토':     {countryCode:'jp',en:'KYOTO', code:'KIX', flag:'🇯🇵', cur:'JPY', unit:100},
+  '삿포로':   {countryCode:'jp',en:'SAPPORO', code:'CTS', flag:'🇯🇵', cur:'JPY', unit:100},
+  '오키나와': {countryCode:'jp',en:'OKINAWA', code:'OKA', flag:'🇯🇵', cur:'JPY', unit:100},
+  '나고야':   {countryCode:'jp',en:'NAGOYA', code:'NGO', flag:'🇯🇵', cur:'JPY', unit:100},
+  '오카야마': {countryCode:'jp',en:'OKAYAMA', code:'OKJ', flag:'🇯🇵', cur:'JPY', unit:100},
+  '히로시마': {countryCode:'jp',en:'HIROSHIMA', code:'HIJ', flag:'🇯🇵', cur:'JPY', unit:100},
+  '센다이':   {countryCode:'jp',en:'SENDAI', code:'SDJ', flag:'🇯🇵', cur:'JPY', unit:100},
+  '구마모토': {countryCode:'jp',en:'KUMAMOTO', code:'KMJ', flag:'🇯🇵', cur:'JPY', unit:100},
+  '가고시마': {countryCode:'jp',en:'KAGOSHIMA', code:'KOJ', flag:'🇯🇵', cur:'JPY', unit:100},
+  '니가타':   {countryCode:'jp',en:'NIIGATA', code:'KIJ', flag:'🇯🇵', cur:'JPY', unit:100},
+  '시즈오카': {countryCode:'jp',en:'SHIZUOKA', code:'FSZ', flag:'🇯🇵', cur:'JPY', unit:100},
+  '마쓰야마': {countryCode:'jp',en:'MATSUYAMA', code:'MYJ', flag:'🇯🇵', cur:'JPY', unit:100},
+  '다카마쓰': {countryCode:'jp',en:'TAKAMATSU', code:'TAK', flag:'🇯🇵', cur:'JPY', unit:100},
 
   /* ── 중화권 ── */
-  '마카오':   {en:'MACAU', code:'MAC', flag:'🇲🇴', cur:'MOP', unit:1},
-  '홍콩':     {en:'HONG KONG', code:'HKG', flag:'🇭🇰', cur:'HKD', unit:1},
-  '타이베이': {en:'TAIPEI', code:'TPE', flag:'🇹🇼', cur:'TWD', unit:1},
-  '가오슝':   {en:'KAOHSIUNG', code:'KHH', flag:'🇹🇼', cur:'TWD', unit:1},
-  '타이중':   {en:'TAICHUNG', code:'RMQ', flag:'🇹🇼', cur:'TWD', unit:1},
-  '상하이':   {en:'SHANGHAI', code:'PVG', flag:'🇨🇳', cur:'CNY', unit:1},
-  '베이징':   {en:'BEIJING', code:'PEK', flag:'🇨🇳', cur:'CNY', unit:1},
-  '칭다오':   {en:'QINGDAO', code:'TAO', flag:'🇨🇳', cur:'CNY', unit:1},
-  '다롄':     {en:'DALIAN', code:'DLC', flag:'🇨🇳', cur:'CNY', unit:1},
-  '선전':     {en:'SHENZHEN', code:'SZX', flag:'🇨🇳', cur:'CNY', unit:1},
-  '광저우':   {en:'GUANGZHOU', code:'CAN', flag:'🇨🇳', cur:'CNY', unit:1},
-  '청두':     {en:'CHENGDU', code:'CTU', flag:'🇨🇳', cur:'CNY', unit:1},
+  '마카오':   {countryCode:'mo',en:'MACAU', code:'MAC', flag:'🇲🇴', cur:'MOP', unit:1},
+  '홍콩':     {countryCode:'hk',en:'HONG KONG', code:'HKG', flag:'🇭🇰', cur:'HKD', unit:1},
+  '타이베이': {countryCode:'tw',en:'TAIPEI', code:'TPE', flag:'🇹🇼', cur:'TWD', unit:1},
+  '가오슝':   {countryCode:'tw',en:'KAOHSIUNG', code:'KHH', flag:'🇹🇼', cur:'TWD', unit:1},
+  '타이중':   {countryCode:'tw',en:'TAICHUNG', code:'RMQ', flag:'🇹🇼', cur:'TWD', unit:1},
+  '상하이':   {countryCode:'cn',en:'SHANGHAI', code:'PVG', flag:'🇨🇳', cur:'CNY', unit:1},
+  '베이징':   {countryCode:'cn',en:'BEIJING', code:'PEK', flag:'🇨🇳', cur:'CNY', unit:1},
+  '칭다오':   {countryCode:'cn',en:'QINGDAO', code:'TAO', flag:'🇨🇳', cur:'CNY', unit:1},
+  '다롄':     {countryCode:'cn',en:'DALIAN', code:'DLC', flag:'🇨🇳', cur:'CNY', unit:1},
+  '선전':     {countryCode:'cn',en:'SHENZHEN', code:'SZX', flag:'🇨🇳', cur:'CNY', unit:1},
+  '광저우':   {countryCode:'cn',en:'GUANGZHOU', code:'CAN', flag:'🇨🇳', cur:'CNY', unit:1},
+  '청두':     {countryCode:'cn',en:'CHENGDU', code:'CTU', flag:'🇨🇳', cur:'CNY', unit:1},
 
   /* ── 동남아시아 ── */
-  '다낭':     {en:'DA NANG', code:'DAD', flag:'🇻🇳', cur:'VND', unit:1000},
-  '나트랑':   {en:'NHA TRANG', code:'CXR', flag:'🇻🇳', cur:'VND', unit:1000},
-  '하노이':   {en:'HANOI', code:'HAN', flag:'🇻🇳', cur:'VND', unit:1000},
-  '호치민':   {en:'HO CHI MINH', code:'SGN', flag:'🇻🇳', cur:'VND', unit:1000},
-  '호이안':   {en:'HOI AN', code:'DAD', flag:'🇻🇳', cur:'VND', unit:1000},
-  '푸꾸옥':   {en:'PHU QUOC', code:'PQC', flag:'🇻🇳', cur:'VND', unit:1000},
-  '방콕':     {en:'BANGKOK', code:'BKK', flag:'🇹🇭', cur:'THB', unit:1},
-  '치앙마이': {en:'CHIANG MAI', code:'CNX', flag:'🇹🇭', cur:'THB', unit:1},
-  '푸켓':     {en:'PHUKET', code:'HKT', flag:'🇹🇭', cur:'THB', unit:1},
-  '싱가포르': {en:'SINGAPORE', code:'SIN', flag:'🇸🇬', cur:'SGD', unit:1},
-  '쿠알라룸푸르': {en:'KUALA LUMPUR', code:'KUL', flag:'🇲🇾', cur:'MYR', unit:1},
-  '코타키나발루': {en:'KOTA KINABALU', code:'BKI', flag:'🇲🇾', cur:'MYR', unit:1},
-  '발리':     {en:'BALI', code:'DPS', flag:'🇮🇩', cur:'IDR', unit:100},
-  '자카르타': {en:'JAKARTA', code:'CGK', flag:'🇮🇩', cur:'IDR', unit:100},
-  '세부':     {en:'CEBU', code:'CEB', flag:'🇵🇭', cur:'PHP', unit:1},
-  '마닐라':   {en:'MANILA', code:'MNL', flag:'🇵🇭', cur:'PHP', unit:1},
-  '보라카이': {en:'BORACAY', code:'MPH', flag:'🇵🇭', cur:'PHP', unit:1},
-  '클락':     {en:'CLARK', code:'CRK', flag:'🇵🇭', cur:'PHP', unit:1},
-  '프놈펜':   {en:'PHNOM PENH', code:'PNH', flag:'🇰🇭', cur:'USD', unit:1},
-  '시엠립':   {en:'SIEM REAP', code:'REP', flag:'🇰🇭', cur:'USD', unit:1},
-  '양곤':     {en:'YANGON', code:'RGN', flag:'🇲🇲', cur:'USD', unit:1},
+  '다낭':     {countryCode:'vn',en:'DA NANG', code:'DAD', flag:'🇻🇳', cur:'VND', unit:1000},
+  '나트랑':   {countryCode:'vn',en:'NHA TRANG', code:'CXR', flag:'🇻🇳', cur:'VND', unit:1000},
+  '하노이':   {countryCode:'vn',en:'HANOI', code:'HAN', flag:'🇻🇳', cur:'VND', unit:1000},
+  '호치민':   {countryCode:'vn',en:'HO CHI MINH', code:'SGN', flag:'🇻🇳', cur:'VND', unit:1000},
+  '호이안':   {countryCode:'vn',en:'HOI AN', code:'DAD', flag:'🇻🇳', cur:'VND', unit:1000},
+  '푸꾸옥':   {countryCode:'vn',en:'PHU QUOC', code:'PQC', flag:'🇻🇳', cur:'VND', unit:1000},
+  '방콕':     {countryCode:'th',en:'BANGKOK', code:'BKK', flag:'🇹🇭', cur:'THB', unit:1},
+  '치앙마이': {countryCode:'th',en:'CHIANG MAI', code:'CNX', flag:'🇹🇭', cur:'THB', unit:1},
+  '푸켓':     {countryCode:'th',en:'PHUKET', code:'HKT', flag:'🇹🇭', cur:'THB', unit:1},
+  '싱가포르': {countryCode:'sg',en:'SINGAPORE', code:'SIN', flag:'🇸🇬', cur:'SGD', unit:1},
+  '쿠알라룸푸르': {countryCode:'my',en:'KUALA LUMPUR', code:'KUL', flag:'🇲🇾', cur:'MYR', unit:1},
+  '코타키나발루': {countryCode:'my',en:'KOTA KINABALU', code:'BKI', flag:'🇲🇾', cur:'MYR', unit:1},
+  '발리':     {countryCode:'id',en:'BALI', code:'DPS', flag:'🇮🇩', cur:'IDR', unit:100},
+  '자카르타': {countryCode:'id',en:'JAKARTA', code:'CGK', flag:'🇮🇩', cur:'IDR', unit:100},
+  '세부':     {countryCode:'ph',en:'CEBU', code:'CEB', flag:'🇵🇭', cur:'PHP', unit:1},
+  '마닐라':   {countryCode:'ph',en:'MANILA', code:'MNL', flag:'🇵🇭', cur:'PHP', unit:1},
+  '보라카이': {countryCode:'ph',en:'BORACAY', code:'MPH', flag:'🇵🇭', cur:'PHP', unit:1},
+  '클락':     {countryCode:'ph',en:'CLARK', code:'CRK', flag:'🇵🇭', cur:'PHP', unit:1},
+  '프놈펜':   {countryCode:'kh',en:'PHNOM PENH', code:'PNH', flag:'🇰🇭', cur:'USD', unit:1},
+  '시엠립':   {countryCode:'kh',en:'SIEM REAP', code:'REP', flag:'🇰🇭', cur:'USD', unit:1},
+  '양곤':     {countryCode:'mm',en:'YANGON', code:'RGN', flag:'🇲🇲', cur:'USD', unit:1},
 
   /* ── 미주 · 오세아니아 · 중동 ── */
-  '괌':       {en:'GUAM', code:'GUM', flag:'🇬🇺', cur:'USD', unit:1},
-  '사이판':   {en:'SAIPAN', code:'SPN', flag:'🇲🇵', cur:'USD', unit:1},
-  '하와이':   {en:'HAWAII', code:'HNL', flag:'🇺🇸', cur:'USD', unit:1},
-  '호놀룰루': {en:'HONOLULU', code:'HNL', flag:'🇺🇸', cur:'USD', unit:1},
-  '뉴욕':     {en:'NEW YORK', code:'JFK', flag:'🇺🇸', cur:'USD', unit:1},
-  '로스앤젤레스': {en:'LOS ANGELES', code:'LAX', flag:'🇺🇸', cur:'USD', unit:1},
-  '샌프란시스코': {en:'SAN FRANCISCO', code:'SFO', flag:'🇺🇸', cur:'USD', unit:1},
-  '시카고':   {en:'CHICAGO', code:'ORD', flag:'🇺🇸', cur:'USD', unit:1},
-  '라스베이거스': {en:'LAS VEGAS', code:'LAS', flag:'🇺🇸', cur:'USD', unit:1},
-  '시애틀':   {en:'SEATTLE', code:'SEA', flag:'🇺🇸', cur:'USD', unit:1},
-  '밴쿠버':   {en:'VANCOUVER', code:'YVR', flag:'🇨🇦', cur:'CAD', unit:1},
-  '토론토':   {en:'TORONTO', code:'YYZ', flag:'🇨🇦', cur:'CAD', unit:1},
-  '시드니':   {en:'SYDNEY', code:'SYD', flag:'🇦🇺', cur:'AUD', unit:1},
-  '멜버른':   {en:'MELBOURNE', code:'MEL', flag:'🇦🇺', cur:'AUD', unit:1},
-  '브리즈번': {en:'BRISBANE', code:'BNE', flag:'🇦🇺', cur:'AUD', unit:1},
-  '오클랜드': {en:'AUCKLAND', code:'AKL', flag:'🇳🇿', cur:'NZD', unit:1},
-  '두바이':   {en:'DUBAI', code:'DXB', flag:'🇦🇪', cur:'AED', unit:1},
-  '이스탄불': {en:'ISTANBUL', code:'IST', flag:'🇹🇷', cur:'TRY', unit:1},
-  '카이로':   {en:'CAIRO', code:'CAI', flag:'🇪🇬', cur:'USD', unit:1},
-  '몰디브':   {en:'MALDIVES', code:'MLE', flag:'🇲🇻', cur:'USD', unit:1},
+  '괌':       {countryCode:'gu',en:'GUAM', code:'GUM', flag:'🇬🇺', cur:'USD', unit:1},
+  '사이판':   {countryCode:'mp',en:'SAIPAN', code:'SPN', flag:'🇲🇵', cur:'USD', unit:1},
+  '하와이':   {countryCode:'us',en:'HAWAII', code:'HNL', flag:'🇺🇸', cur:'USD', unit:1},
+  '호놀룰루': {countryCode:'us',en:'HONOLULU', code:'HNL', flag:'🇺🇸', cur:'USD', unit:1},
+  '뉴욕':     {countryCode:'us',en:'NEW YORK', code:'JFK', flag:'🇺🇸', cur:'USD', unit:1},
+  '로스앤젤레스': {countryCode:'us',en:'LOS ANGELES', code:'LAX', flag:'🇺🇸', cur:'USD', unit:1},
+  '샌프란시스코': {countryCode:'us',en:'SAN FRANCISCO', code:'SFO', flag:'🇺🇸', cur:'USD', unit:1},
+  '시카고':   {countryCode:'us',en:'CHICAGO', code:'ORD', flag:'🇺🇸', cur:'USD', unit:1},
+  '라스베이거스': {countryCode:'us',en:'LAS VEGAS', code:'LAS', flag:'🇺🇸', cur:'USD', unit:1},
+  '시애틀':   {countryCode:'us',en:'SEATTLE', code:'SEA', flag:'🇺🇸', cur:'USD', unit:1},
+  '밴쿠버':   {countryCode:'ca',en:'VANCOUVER', code:'YVR', flag:'🇨🇦', cur:'CAD', unit:1},
+  '토론토':   {countryCode:'ca',en:'TORONTO', code:'YYZ', flag:'🇨🇦', cur:'CAD', unit:1},
+  '시드니':   {countryCode:'au',en:'SYDNEY', code:'SYD', flag:'🇦🇺', cur:'AUD', unit:1},
+  '멜버른':   {countryCode:'au',en:'MELBOURNE', code:'MEL', flag:'🇦🇺', cur:'AUD', unit:1},
+  '브리즈번': {countryCode:'au',en:'BRISBANE', code:'BNE', flag:'🇦🇺', cur:'AUD', unit:1},
+  '오클랜드': {countryCode:'nz',en:'AUCKLAND', code:'AKL', flag:'🇳🇿', cur:'NZD', unit:1},
+  '두바이':   {countryCode:'ae',en:'DUBAI', code:'DXB', flag:'🇦🇪', cur:'AED', unit:1},
+  '이스탄불': {countryCode:'tr',en:'ISTANBUL', code:'IST', flag:'🇹🇷', cur:'TRY', unit:1},
+  '카이로':   {countryCode:'eg',en:'CAIRO', code:'CAI', flag:'🇪🇬', cur:'USD', unit:1},
+  '몰디브':   {countryCode:'mv',en:'MALDIVES', code:'MLE', flag:'🇲🇻', cur:'USD', unit:1},
 
   /* ── 유럽 ── */
-  '파리':     {en:'PARIS', code:'CDG', flag:'🇫🇷', cur:'EUR', unit:1},
-  '런던':     {en:'LONDON', code:'LHR', flag:'🇬🇧', cur:'GBP', unit:1},
-  '로마':     {en:'ROME', code:'FCO', flag:'🇮🇹', cur:'EUR', unit:1},
-  '밀라노':   {en:'MILAN', code:'MXP', flag:'🇮🇹', cur:'EUR', unit:1},
-  '베네치아': {en:'VENICE', code:'VCE', flag:'🇮🇹', cur:'EUR', unit:1},
-  '바르셀로나': {en:'BARCELONA', code:'BCN', flag:'🇪🇸', cur:'EUR', unit:1},
-  '마드리드': {en:'MADRID', code:'MAD', flag:'🇪🇸', cur:'EUR', unit:1},
-  '암스테르담': {en:'AMSTERDAM', code:'AMS', flag:'🇳🇱', cur:'EUR', unit:1},
-  '프랑크푸르트': {en:'FRANKFURT', code:'FRA', flag:'🇩🇪', cur:'EUR', unit:1},
-  '뮌헨':     {en:'MUNICH', code:'MUC', flag:'🇩🇪', cur:'EUR', unit:1},
-  '베를린':   {en:'BERLIN', code:'BER', flag:'🇩🇪', cur:'EUR', unit:1},
-  '빈':       {en:'VIENNA', code:'VIE', flag:'🇦🇹', cur:'EUR', unit:1},
-  '비엔나':   {en:'VIENNA', code:'VIE', flag:'🇦🇹', cur:'EUR', unit:1},
-  '프라하':   {en:'PRAGUE', code:'PRG', flag:'🇨🇿', cur:'CZK', unit:100},
-  '부다페스트': {en:'BUDAPEST', code:'BUD', flag:'🇭🇺', cur:'HUF', unit:100},
-  '리스본':   {en:'LISBON', code:'LIS', flag:'🇵🇹', cur:'EUR', unit:1},
-  '브뤼셀':   {en:'BRUSSELS', code:'BRU', flag:'🇧🇪', cur:'EUR', unit:1},
-  '취리히':   {en:'ZURICH', code:'ZRH', flag:'🇨🇭', cur:'CHF', unit:100},
-  '스톡홀름': {en:'STOCKHOLM', code:'ARN', flag:'🇸🇪', cur:'SEK', unit:100},
-  '코펜하겐': {en:'COPENHAGEN', code:'CPH', flag:'🇩🇰', cur:'DKK', unit:100},
-  '오슬로':   {en:'OSLO', code:'OSL', flag:'🇳🇴', cur:'NOK', unit:100},
-  '헬싱키':   {en:'HELSINKI', code:'HEL', flag:'🇫🇮', cur:'EUR', unit:1},
-  '더블린':   {en:'DUBLIN', code:'DUB', flag:'🇮🇪', cur:'EUR', unit:1},
-  '아테네':   {en:'ATHENS', code:'ATH', flag:'🇬🇷', cur:'EUR', unit:1},
-  '모스크바': {en:'MOSCOW', code:'SVO', flag:'🇷🇺', cur:'RUB', unit:100}
+  '파리':     {countryCode:'fr',en:'PARIS', code:'CDG', flag:'🇫🇷', cur:'EUR', unit:1},
+  '런던':     {countryCode:'gb',en:'LONDON', code:'LHR', flag:'🇬🇧', cur:'GBP', unit:1},
+  '로마':     {countryCode:'it',en:'ROME', code:'FCO', flag:'🇮🇹', cur:'EUR', unit:1},
+  '밀라노':   {countryCode:'it',en:'MILAN', code:'MXP', flag:'🇮🇹', cur:'EUR', unit:1},
+  '베네치아': {countryCode:'it',en:'VENICE', code:'VCE', flag:'🇮🇹', cur:'EUR', unit:1},
+  '바르셀로나': {countryCode:'es',en:'BARCELONA', code:'BCN', flag:'🇪🇸', cur:'EUR', unit:1},
+  '마드리드': {countryCode:'es',en:'MADRID', code:'MAD', flag:'🇪🇸', cur:'EUR', unit:1},
+  '암스테르담': {countryCode:'nl',en:'AMSTERDAM', code:'AMS', flag:'🇳🇱', cur:'EUR', unit:1},
+  '프랑크푸르트': {countryCode:'de',en:'FRANKFURT', code:'FRA', flag:'🇩🇪', cur:'EUR', unit:1},
+  '뮌헨':     {countryCode:'de',en:'MUNICH', code:'MUC', flag:'🇩🇪', cur:'EUR', unit:1},
+  '베를린':   {countryCode:'de',en:'BERLIN', code:'BER', flag:'🇩🇪', cur:'EUR', unit:1},
+  '빈':       {countryCode:'at',en:'VIENNA', code:'VIE', flag:'🇦🇹', cur:'EUR', unit:1},
+  '비엔나':   {countryCode:'at',en:'VIENNA', code:'VIE', flag:'🇦🇹', cur:'EUR', unit:1},
+  '프라하':   {countryCode:'cz',en:'PRAGUE', code:'PRG', flag:'🇨🇿', cur:'CZK', unit:100},
+  '부다페스트': {countryCode:'hu',en:'BUDAPEST', code:'BUD', flag:'🇭🇺', cur:'HUF', unit:100},
+  '리스본':   {countryCode:'pt',en:'LISBON', code:'LIS', flag:'🇵🇹', cur:'EUR', unit:1},
+  '브뤼셀':   {countryCode:'be',en:'BRUSSELS', code:'BRU', flag:'🇧🇪', cur:'EUR', unit:1},
+  '취리히':   {countryCode:'ch',en:'ZURICH', code:'ZRH', flag:'🇨🇭', cur:'CHF', unit:100},
+  '스톡홀름': {countryCode:'se',en:'STOCKHOLM', code:'ARN', flag:'🇸🇪', cur:'SEK', unit:100},
+  '코펜하겐': {countryCode:'dk',en:'COPENHAGEN', code:'CPH', flag:'🇩🇰', cur:'DKK', unit:100},
+  '오슬로':   {countryCode:'no',en:'OSLO', code:'OSL', flag:'🇳🇴', cur:'NOK', unit:100},
+  '헬싱키':   {countryCode:'fi',en:'HELSINKI', code:'HEL', flag:'🇫🇮', cur:'EUR', unit:1},
+  '더블린':   {countryCode:'ie',en:'DUBLIN', code:'DUB', flag:'🇮🇪', cur:'EUR', unit:1},
+  '아테네':   {countryCode:'gr',en:'ATHENS', code:'ATH', flag:'🇬🇷', cur:'EUR', unit:1},
+  '모스크바': {countryCode:'ru',en:'MOSCOW', code:'SVO', flag:'🇷🇺', cur:'RUB', unit:100}
 };
 
 /* 편명 앞 두 글자 → 항공사 */
@@ -3192,7 +3283,8 @@ function tripFormHTML(x, isNew, t){
           <input id="f-rate" type="number" step="any" inputmode="decimal" value="${esc(ratev)}" placeholder="예: 900"></div>
       </div>
       <div class="rateline">1 <span id="f-curlbl2">${esc(cur)}</span> = <b id="f-per">${esc(perTxt)}</b>원</div>
-      <p class="hint" style="margin-top:8px">도시명을 넣으면 추천 통화·단위가 자동으로 채워져요. 항공 일시를 넣으면 여행 날짜와 몇 박 며칠이 자동으로 맞춰집니다.</p>`}
+      <div class="fxrow"><span class="fxnote" id="f-fxnote">${esc(fxFormInitialNote(cur))}</span><button type="button" class="btn ghost tiny" data-act="fxrefresh">오늘 환율 새로고침</button></div>
+      <p class="hint" style="margin-top:8px">도시명을 넣으면 추천 통화·단위와 오늘 환율이 자동으로 채워져요. 항공 일시를 넣으면 여행 날짜와 몇 박 며칠이 자동으로 맞춰집니다.</p>`}
       <div class="fbtns"><button type="button" class="btn ghost tiny" data-act="closedrawer">취소</button><button type="submit" class="btn tiny">${isNew?'여행 만들기':'저장'}</button></div>
     </form>`;
 }
@@ -3233,6 +3325,7 @@ function tripFormInput(id, value){
       const l2=_tfEl('f-curlbl2'); if(l2) l2.textContent=hit.cur;
       const l3=_tfEl('f-unitlbl'); if(l3) l3.textContent=nf(hit.unit||1);
       updatePerRow();
+      fxAutoFillForm(hit.cur, hit.unit||suggestUnit(hit.cur), false);
     }
     return;
   }
@@ -3268,6 +3361,7 @@ function tripFormCurChange(value){
   [['f-curlbl'],['f-curlbl2']].forEach(function(p){ const e=_tfEl(p[0]); if(e) e.textContent=cur; });
   const l1=_tfEl('f-unitlbl'); if(l1) l1.textContent=nf(u);
   updatePerRow();
+  if(cur) fxAutoFillForm(cur, u, false);
 }
 
 /* 여행 저장 */
@@ -3296,8 +3390,16 @@ function submitTrip(val){
   const code=hit?(hit.code||''):(prev.code||'');
   const flag=(hit&&hit.flag)?hit.flag:(dom?'🇰🇷':'🌍');
   const from=dom?((hit&&hit.from)||''):'ICN';
-  const obj={name,en,code,flag,from,region,start,end,travelers,
-    pax:val('f-pax')||(travelers+'명'),cur,rateUnit:ru,rate:r,out,ret,dayCount:nights+1};
+  /* 국가코드: 도시 사전에서 찾아 저장. 못 찾으면 같은 이름으로 수정할 때만 기존 값을 유지한다. */
+  let countryCode = dom ? 'kr' : '';
+  if(!dom){
+    const sameName = prev && String(prev.name||'')===String(name||'');
+    if(sameName && prev.countryCode) countryCode = String(prev.countryCode).toLowerCase();
+    else if(hit && hit.countryCode) countryCode = hit.countryCode;
+  }
+  const obj={name,en,code,flag,from,region,countryCode,start,end,travelers,
+    pax:val('f-pax')||(travelers+'명'),cur,rateUnit:ru,rate:r,rateDate:dom?'':todayStr(),out,ret,dayCount:nights+1};
+  const nameChanged = drawer==='edit' && t && String(t.name||'')!==String(name||'');
   if(drawer==='new'){
     const id=uid('t-');
     writeKey('trip.'+id,Object.assign({id,route:[],legs:[]},obj));
@@ -3307,7 +3409,12 @@ function submitTrip(val){
   } else if(t){
     writeKey('trip.'+t.id,Object.assign({},t,obj,{route:t.route,legs:t.legs}));
   }
-  TF=null; drawer=null; draft=null; saveUI(); refresh(); toast('여행 정보를 저장했어요');
+  TF=null; drawer=null; draft=null; saveUI(); refresh();
+  if(nameChanged){
+    const nt=activeTrip();
+    if(nt){ ensureRecoCourses(nt, true); renderAll(); }
+  }
+  toast('여행 정보를 저장했어요');
 }
 
 /* 폼 실시간 이벤트 */
@@ -3320,18 +3427,827 @@ document.addEventListener('input',function(e){
 document.addEventListener('change',function(e){
   const id=e&&e.target&&e.target.id; if(!id) return;
   if(id==='f-cur') tripFormCurChange(e.target.value);
-  else if(id==='f-rateunit') updatePerRow();
+  else if(id==='f-rateunit'){ updatePerRow(); fxRecalcFormForUnit(Number(e.target.value)||1); }
   else if(id==='f-outdep'||id==='f-outarr'||id==='f-retdep'||id==='f-retarr'||id==='f-start'||id==='f-end'){
     tripFormInput(id, e.target.value);
   }
 });
 
+/* ═══ 오늘 환율 — 무료 공개 환율 API 자동 조회 + 내장 참고 환율 폴백 ═══
+   1) https://open.er-api.com/v6/latest/KRW        (base KRW → 1원 = x 현지통화)
+   2) https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/krw.json
+   3) 둘 다 실패하면 내장 참고 환율(FX_FALLBACK_KRW)로 폴백
+   단위(rateUnit 1·100·1,000)에 맞춘 "원화 금액" = unit / (1원당 현지통화) */
+const FX_URLS=[
+  'https://open.er-api.com/v6/latest/KRW',
+  'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/krw.json'
+];
+/* 1 현지통화 = ?원 (참고용 고정값 · 실시간 조회 실패 시에만 사용) */
+const FX_FALLBACK_KRW={
+  USD:1450, JPY:9.5, VND:0.055, MOP:180, HKD:185, TWD:45, THB:41, SGD:1080, EUR:1580, GBP:1880, CNY:198,
+  MYR:330, IDR:0.092, PHP:25, AUD:950, CAD:1050, NZD:860, AED:395, TRY:42, CHF:1760, SEK:135, DKK:208,
+  NOK:133, CZK:62, HUF:4.0, PLN:365, RUB:15, KHR:0.36, MMK:0.69, KRW:1
+};
+
+const FX={ cache:{}, last:null, busy:false, formSeq:0, formAuto:{}, manualCur:'', formDate:'',
+  rateSeq:0, rateAutoKey:'', rateAuto:false, rateInfo:null };
+
+function fxRound(n){ const v=Math.round(Number(n)*100)/100; return isFinite(v)?v:0; }
+function fxDateStr(ms){
+  try{
+    const d=new Date(ms); if(isNaN(d.getTime())) return '';
+    const p=n=>String(n).length<2?'0'+n:String(n);
+    return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+  }catch(e){ return ''; }
+}
+/* 1 현지통화 = perKrw원 → 단위(100엔 등)에 맞춘 원화 금액 */
+function fxRateForUnit(perKrw, unit){
+  const p=Number(perKrw), u=Number(unit)||1;
+  if(!(p>0)) return 0;
+  return fxRound(u/p);
+}
+/* open.er-api.com 응답 파서 */
+function fxParseOpenEr(data, cur){
+  cur=String(cur||'').toUpperCase();
+  if(!data||!data.rates) return null;
+  const r=Number(data.rates[cur]);
+  if(!(r>0)) return null;
+  const ms=(Number(data.time_last_update_unix)||0)*1000;
+  return {cur:cur, perKrw:r, date:fxDateStr(ms)||todayStr(), source:'open.er-api.com', at:Date.now()};
+}
+/* fawazahmed0 currency-api 응답 파서 */
+function fxParseFawaz(data, cur){
+  cur=String(cur||'').toUpperCase();
+  if(!data||!data.krw) return null;
+  const r=Number(data.krw[cur.toLowerCase()]);
+  if(!(r>0)) return null;
+  return {cur:cur, perKrw:r, date:String(data.date||todayStr()), source:'currency-api', at:Date.now()};
+}
+/* 내장 참고 환율 폴백 */
+function fxFallbackInfo(cur){
+  cur=String(cur||'').toUpperCase();
+  const k=Number(FX_FALLBACK_KRW[cur]);
+  if(!(k>0)) return null;
+  return {cur:cur, perKrw:1/k, date:todayStr(), source:'내장 참고 환율', fallback:true, at:Date.now()};
+}
+function fxSourceLabel(info){
+  if(!info) return '';
+  if(info.fallback) return '내장 참고 환율 (실시간 조회 실패)';
+  return info.source+' 실시간';
+}
+function fxNoteText(info, cur){
+  const c=String(cur||(info&&info.cur)||'').toUpperCase();
+  if(!c||c==='KRW') return '원화(KRW)는 환율이 필요 없어요';
+  if(info && info.perKrw>0){
+    return '오늘 환율 기준 ('+(info.date||todayStr())+') · '+fxSourceLabel(info);
+  }
+  return '도시명이나 통화를 넣으면 오늘 환율을 자동으로 불러와요';
+}
+function fxFormInitialNote(cur){
+  const c=String(cur||'').toUpperCase();
+  return fxNoteText((c&&FX.cache[c])||null, c);
+}
+function fxTryOpenEr(cur){
+  return fetch(FX_URLS[0],{headers:{'Accept':'application/json'}}).then(function(res){
+    if(!res||!res.ok) throw new Error('open.er-api '+(res&&res.status));
+    return res.json();
+  }).then(function(data){
+    const info=fxParseOpenEr(data,cur);
+    if(!info) throw new Error('rate missing');
+    FX.cache[info.cur]=info; FX.last=info;
+    return info;
+  });
+}
+function fxTryFawaz(cur){
+  return fetch(FX_URLS[1],{headers:{'Accept':'application/json'}}).then(function(res){
+    if(!res||!res.ok) throw new Error('currency-api '+(res&&res.status));
+    return res.json();
+  }).then(function(data){
+    const info=fxParseFawaz(data,cur);
+    if(!info) throw new Error('rate missing');
+    FX.cache[info.cur]=info; FX.last=info;
+    return info;
+  });
+}
+function fxFetch(cur, force){
+  const c=String(cur||'').toUpperCase();
+  if(!c||c==='KRW') return Promise.resolve(null);
+  if(!force && FX.cache[c] && FX.cache[c].perKrw>0) return Promise.resolve(FX.cache[c]);
+  FX.busy=true;
+  let p;
+  try{ p=fxTryOpenEr(c).catch(function(){ return fxTryFawaz(c); }); }
+  catch(e){ p=Promise.reject(e); }
+  return p.catch(function(){
+    const fb=fxFallbackInfo(c);
+    if(fb){ FX.cache[c]=fb; FX.last=fb; }
+    return fb;
+  }).then(function(info){ FX.busy=false; return info; });
+}
+
+/* ── 새 여행 · 수정 폼 ── */
+function fxFormCur(){ const e=$('#f-cur'); return e?String(e.value||'').trim().toUpperCase():''; }
+function fxFormUnit(){ const e=$('#f-rateunit'); return Number(e&&e.value)||1; }
+function fxSetFormNote(info, cur){
+  const n=$('#f-fxnote'); if(!n) return;
+  n.textContent=fxNoteText(info, cur==null?fxFormCur():cur);
+  n.className='fxnote'+(info&&info.perKrw>0?(info.fallback?' fb':' ok'):'');
+}
+function fxApplyToForm(info, cur, unit, seq){
+  if(!info) return;
+  if(seq!==undefined && seq!==FX.formSeq) return;
+  const curNow=fxFormCur();
+  if(curNow && curNow!==String(cur||'').toUpperCase()) return;
+  if(FX.manualCur && FX.manualCur===curNow) return;
+  const u=(fxFormUnit&&fxFormUnit())||unit||1;
+  const val=fxRateForUnit(info.perKrw, u);
+  const rEl=$('#f-rate');
+  if(rEl && val>0) rEl.value=String(val);
+  FX.formAuto[cur]=true; FX.formDate=info.date||todayStr();
+  fxSetFormNote(info, cur);
+  try{ updatePerRow(); }catch(e){}
+}
+function fxAutoFillForm(cur, unit, force){
+  const c=String(cur||fxFormCur()||'').toUpperCase();
+  if(!c || c==='KRW'){ fxSetFormNote(null, c); return; }
+  if(force) FX.manualCur='';
+  if(FX.manualCur && FX.manualCur!==c) FX.manualCur='';
+  if(FX.manualCur===c && !force) return;
+  const seq=++FX.formSeq;
+  FX.formAuto[c]=false;
+  fxSetFormNote(FX.cache[c]||null, c);
+  fxFetch(c, !!force).then(function(info){
+    if(!info) return;
+    fxApplyToForm(info, c, unit, seq);
+  });
+}
+function fxRecalcFormForUnit(unit){
+  const c=fxFormCur(); if(!c||c==='KRW') return;
+  const info=FX.cache[c];
+  if(info && FX.formAuto[c] && FX.manualCur!==c){
+    const rEl=$('#f-rate'); const val=fxRateForUnit(info.perKrw, unit||fxFormUnit());
+    if(rEl && val>0) rEl.value=String(val);
+    fxSetFormNote(info, c);
+    try{ updatePerRow(); }catch(e){}
+  }
+}
+
+/* ── 환율 수정 모달 ── */
+function fxRateModalCur(){
+  const e=$('#f-rcur');
+  if(e) return String(e.value||'').trim().toUpperCase();
+  const t=activeTrip(); return t?String(t.cur||'').toUpperCase():'';
+}
+function fxRateModalUnit(){ const e=$('#f-runit'); return Number(e&&e.value)||1; }
+function fxSetRateNote(info){
+  const n=$('#f-rfxnote'); if(!n) return;
+  n.textContent=fxNoteText(info, fxRateModalCur());
+  n.className='fxnote'+(info&&info.perKrw>0?(info.fallback?' fb':' ok'):'');
+}
+function fxApplyToRateModal(info, cur, seq){
+  if(!info) return;
+  if(seq!==undefined && seq!==FX.rateSeq) return;
+  const curNow=fxRateModalCur();
+  if(curNow && curNow!==String(cur||'').toUpperCase()) return;
+  const val=fxRateForUnit(info.perKrw, fxRateModalUnit());
+  const el=$('#f-rrate'); if(el && val>0) el.value=String(val);
+  FX.rateInfo=info; FX.rateAuto=true;
+  fxSetRateNote(info);
+  try{ updatePerRow(); }catch(e){}
+}
+function fxAutoFillRateModal(force){
+  const t=activeTrip(); if(!t) return;
+  const cur=fxRateModalCur()||String(t.cur||'').toUpperCase();
+  if(!cur||cur==='KRW'){ fxSetRateNote(null); return; }
+  const key=(t.id||'')+'|'+cur+'|'+fxRateModalUnit();
+  if(!force && FX.rateAutoKey===key) return;
+  FX.rateAutoKey=key;
+  const seq=++FX.rateSeq;
+  fxSetRateNote(FX.cache[cur]||null);
+  fxFetch(cur, !!force).then(function(info){
+    if(!info) return;
+    if(seq!==FX.rateSeq) return;
+    fxApplyToRateModal(info, cur, seq);
+  });
+}
+function fxRecalcRateModalForUnit(unit){
+  if(!FX.rateAuto || !FX.rateInfo) return;
+  const cur=fxRateModalCur();
+  if(FX.rateInfo.cur!==cur) return;
+  const val=fxRateForUnit(FX.rateInfo.perKrw, unit||fxRateModalUnit());
+  const el=$('#f-rrate'); if(el && val>0) el.value=String(val);
+  try{ updatePerRow(); }catch(e){}
+}
+
+/* "오늘 환율 새로고침 / 불러오기" 버튼 */
+function fxRefreshActive(){
+  if(drawer==='new'||drawer==='edit'){
+    const cur=fxFormCur();
+    if(!cur||cur==='KRW'){ toast('먼저 도시명이나 현지 통화를 넣어 주세요'); return; }
+    FX.manualCur=''; FX.formAuto[cur]=false;
+    toast('오늘 환율을 불러오는 중…');
+    fxAutoFillForm(cur, fxFormUnit(), true);
+    return;
+  }
+  if(drawer==='rate'){
+    const cur=fxRateModalCur();
+    if(!cur){ toast('현지 통화를 먼저 넣어 주세요'); return; }
+    toast('오늘 환율을 불러오는 중…');
+    FX.rateAutoKey='';
+    fxAutoFillRateModal(true);
+    return;
+  }
+  const t=activeTrip(); if(!t) return;
+  if(isDomestic(t)){ toast('국내 여행은 원화(₩)로 계산해요'); return; }
+  toast('오늘 환율을 불러오는 중…');
+  fxFetch(t.cur, true).then(function(info){
+    if(!info){ toast('환율 정보를 찾지 못했어요'); return; }
+    const val=fxRateForUnit(info.perKrw, rateUnit(t));
+    if(!(val>0)){ toast('환율 정보를 찾지 못했어요'); return; }
+    writeKey('trip.'+t.id, Object.assign({},t,{rate:val, rateDate:info.date||todayStr()}));
+    FX.rateAutoKey='';
+    refresh();
+    const nt=activeTrip();
+    toast('오늘 환율('+(info.date||todayStr())+')로 맞췄어요 · '+rateLine(nt||t));
+  });
+}
+
+/* 수동으로 환율을 고치면 자동 채움을 멈춘다 */
+document.addEventListener('input',function(e){
+  const id=e&&e.target&&e.target.id; if(!id) return;
+  if(id==='f-rate'){
+    const c=fxFormCur(); FX.manualCur=c; FX.formAuto[c]=false; fxSetFormNote(null, c);
+  } else if(id==='f-rrate'){
+    FX.rateAuto=false;
+  }
+});
+document.addEventListener('change',function(e){
+  const id=e&&e.target&&e.target.id; if(!id) return;
+  if(id==='f-rateunit') fxRecalcFormForUnit(Number(e.target.value)||1);
+  else if(id==='f-runit') fxRecalcRateModalForUnit(Number(e.target.value)||1);
+});
+
+/* ═══ 피클 추천 루트 코스 — 여행을 만들면 코스 탭에 자동으로 채워지는 도시별 추천 코스 ═══
+   - 주요 도시: 실제 인기 스팟과 좌표 기반 (3개 테마)
+   - 그 밖의 도시: 여행지 이름을 활용한 범용 추천 루트 템플릿
+   - 스팟 한 줄 형식: [시간, 이름, 비용(현지통화), 일정 분류, 스팟 분류, 위도, 경도, 영문명] */
+const RECO_MARK='reco.';
+
+const RECO_DB={
+  '마카오': [
+    {name:'마카오 핵심 랜드마크 코스', tag:'핵심 랜드마크', note:'세나도 광장 → 성 바울 → 타이파 → 코타이 야경 순서로 반도와 코타이를 한 번에 도는 기본 코스.', stops:[
+      ['09:30','세나도 광장',0,'기타','포토·산책',22.1935334,113.5397593,'LARGO DO SENADO'],
+      ['10:00','성 바울 성당 유적',0,'기타','포토·산책',22.1974561,113.5408647,'RUINS OF ST. PAUL'],
+      ['11:30','몬테 요새',0,'기타','포토·산책',22.1973,113.5428,'MONTE FORT'],
+      ['12:30','타이파 빌리지 점심',180,'식비','맛집·시장',22.1595528,113.5578274,'TAIPA VILLAGE'],
+      ['14:30','베네시안 곤돌라',180,'입장·티켓','쇼·야경',22.1470331,113.559839,'VENETIAN MACAO'],
+      ['17:00','파리지앵 에펠탑',0,'기타','쇼·야경',22.143661,113.5619583,'THE PARISIAN'],
+      ['19:00','윈 팰리스 분수쇼',0,'기타','쇼·야경',22.1476213,113.5714287,'WYNN PALACE']
+    ]},
+    {name:'타이파 · 콜로안 미식·야경 코스', tag:'로컬 맛집·야경', note:'에그타르트와 포르투갈식 골목, 바다 산책과 코타이 야경까지 먹고 걷는 하루.', stops:[
+      ['09:00','콜로안 빌리지 에그타르트',120,'식비','맛집·시장',22.1178966,113.5519312,'COLOANE VILLAGE'],
+      ['10:30','관음상 해변공원',0,'기타','자연·휴양',22.187317,113.5542,'KUN IAM STATUE'],
+      ['12:00','타이파 빌리지 점심',200,'식비','맛집·시장',22.1595528,113.5578274,'TAIPA VILLAGE'],
+      ['15:00','시티 오브 드림즈',150,'입장·티켓','쇼·야경',22.1492274,113.5666788,'CITY OF DREAMS'],
+      ['19:00','마카오 타워 야경',0,'기타','쇼·야경',22.1796,113.5366,'MACAU TOWER']
+    ]},
+    {name:'아이와 가는 가족·힐링 코스', tag:'가족·힐링', note:'판다 → 콜로안 산책 → 실내 체험 순서로, 이동을 줄이고 실내 위주로 짠 아이 동반 코스.', stops:[
+      ['09:30','자이언트 판다 파빌리온',50,'입장·티켓','키즈·체험',22.126634,113.558979,'GIANT PANDA PAVILION'],
+      ['11:30','콜로안 빌리지 산책',0,'기타','맛집·시장',22.1178966,113.5519312,'COLOANE VILLAGE'],
+      ['14:00','스튜디오 시티 골든 릴',100,'입장·티켓','키즈·체험',22.1410632,113.5617742,'STUDIO CITY'],
+      ['16:30','마카오 과학관',0,'기타','키즈·체험',22.1869,113.5569,'MACAO SCIENCE CENTER'],
+      ['18:30','갤럭시 푸드코트 저녁',180,'식비','맛집·시장',22.1475,113.5540,'GALAXY MACAU']
+    ]}
+  ],
+  '도쿄': [
+    {name:'도쿄 핵심 랜드마크 코스', tag:'핵심 랜드마크', note:'아사쿠사 → 스카이트리 → 쓰키지 → 메이지 → 시부야 순서로 도쿄 대표 명소를 한 바퀴 도는 코스.', stops:[
+      ['09:00','센소지',0,'기타','포토·산책',35.7147651,139.7966553,'SENSO-JI'],
+      ['11:00','도쿄 스카이트리',3100,'입장·티켓','쇼·야경',35.7100627,139.8107004,'TOKYO SKYTREE'],
+      ['13:00','쓰키지 장외시장 점심',4000,'식비','맛집·시장',35.6647703,139.7702515,'TSUKIJI MARKET'],
+      ['15:00','메이지 신궁',0,'기타','포토·산책',35.6763976,139.6993259,'MEIJI JINGU'],
+      ['17:30','시부야 스크램블',0,'기타','쇼·야경',35.659482,139.7005596,'SHIBUYA CROSSING'],
+      ['19:00','신주쿠 저녁',7000,'식비','맛집·시장',35.6896067,139.7005713,'SHINJUKU']
+    ]},
+    {name:'로컬 맛집·야경 코스', tag:'로컬 맛집·야경', note:'쓰키지 아침 시장부터 긴자·아키하바라·도쿄 타워 야경, 우에노 이자카야 저녁까지.', stops:[
+      ['08:30','쓰키지 장외시장 아침',3500,'식비','맛집·시장',35.6647703,139.7702515,'TSUKIJI MARKET'],
+      ['11:00','긴자 산책',0,'기타','쇼핑',35.6717,139.7650,'GINZA'],
+      ['14:00','아키하바라',0,'기타','쇼핑',35.6984,139.7731,'AKIHABARA'],
+      ['17:30','도쿄 타워',0,'기타','쇼·야경',35.6586,139.7454,'TOKYO TOWER'],
+      ['19:30','우에노 이자카야 저녁',6000,'식비','맛집·시장',35.7147557,139.7734312,'UENO']
+    ]},
+    {name:'아이와 가는 가족·힐링 코스', tag:'가족·힐링', note:'신궁 숲 산책 → 우에노 공원 → 디즈니씨 순서로 체력을 아끼는 구성.', stops:[
+      ['09:00','메이지 신궁 산책',0,'기타','자연·휴양',35.6763976,139.6993259,'MEIJI JINGU'],
+      ['11:00','우에노 공원',0,'기타','자연·휴양',35.7147557,139.7734312,'UENO PARK'],
+      ['13:00','도쿄 디즈니씨',10900,'입장·티켓','테마파크',35.6267108,139.8850779,'DISNEYSEA'],
+      ['20:00','호텔 근처 저녁',3500,'식비','맛집·시장',35.6896067,139.7005713,'SHINJUKU']
+    ]}
+  ],
+  '오사카': [
+    {name:'오사카 핵심 랜드마크 코스', tag:'핵심 랜드마크', note:'오사카성 → 구로몬 시장 → 신사이바시 → 도톤보리 순서로 미나미와 기타를 잇는 코스.', stops:[
+      ['09:00','오사카성',600,'입장·티켓','포토·산책',34.6873,135.5262,'OSAKA CASTLE'],
+      ['11:30','구로몬 시장',3000,'식비','맛집·시장',34.6654,135.5063,'KUROMON MARKET'],
+      ['13:30','신사이바시',0,'기타','쇼핑',34.6750,135.5014,'SHINSAIBASHI'],
+      ['16:00','도톤보리 산책',0,'기타','포토·산책',34.6687,135.5013,'DOTONBORI'],
+      ['18:00','난바 저녁',5000,'식비','맛집·시장',34.6655,135.5016,'NAMBA']
+    ]},
+    {name:'로컬 맛집·야경 코스', tag:'로컬 맛집·야경', note:'시장 아침부터 쓰텐카쿠, 우메다 스카이 빌딩 야경까지 걷고 먹는 하루.', stops:[
+      ['08:30','구로몬 시장 아침',2500,'식비','맛집·시장',34.6654,135.5063,'KUROMON MARKET'],
+      ['11:00','아메리카무라',0,'기타','쇼핑',34.6717,135.4970,'AMEMURA'],
+      ['14:00','쓰텐카쿠',0,'기타','포토·산책',34.6525,135.5063,'TSUTENKAKU'],
+      ['17:30','우메다 스카이 빌딩',1500,'입장·티켓','쇼·야경',34.7055,135.4897,'UMEDA SKY BUILDING'],
+      ['19:30','우메다 저녁',6000,'식비','맛집·시장',34.7055,135.4897,'UMEDA']
+    ]},
+    {name:'아이와 가는 가족·힐링 코스', tag:'가족·힐링', note:'카이유칸 수족관 오전, 오후에는 유니버설 스튜디오로 몰아서 노는 코스.', stops:[
+      ['09:30','오사카 아쿠아리움 카이유칸',2700,'입장·티켓','키즈·체험',34.6545,135.4289,'KAIYUKAN'],
+      ['13:00','유니버설 스튜디오 재팬',8600,'입장·티켓','테마파크',34.6654,135.4323,'UNIVERSAL STUDIOS JAPAN'],
+      ['20:00','호텔 근처 저녁',3500,'식비','맛집·시장',34.6687,135.5013,'DOTONBORI']
+    ]}
+  ],
+  '후쿠오카': [
+    {name:'후쿠오카 핵심 랜드마크 코스', tag:'핵심 랜드마크', note:'다자이후 → 하카타 → 캐널시티 → 후쿠오카 타워 → 나카스 순서로 도는 기본 코스.', stops:[
+      ['09:30','다자이후 텐만구',0,'기타','포토·산책',33.5214,130.5352,'DAZAIFU TENMANGU'],
+      ['12:00','하카타역 점심',3000,'식비','맛집·시장',33.5902,130.4206,'HAKATA STATION'],
+      ['14:00','캐널시티 하카타',0,'기타','쇼핑',33.5898,130.4115,'CANAL CITY HAKATA'],
+      ['16:30','후쿠오카 타워',800,'입장·티켓','쇼·야경',33.5934,130.4017,'FUKUOKA TOWER'],
+      ['18:00','나카스 포장마차',5000,'식비','맛집·시장',33.5933,130.4042,'NAKASU']
+    ]},
+    {name:'로컬 맛집·야경 코스', tag:'로컬 맛집·야경', note:'야나기바시 상점가와 라멘, 오호리 공원 산책, 모모치 해변과 나카스 야경까지.', stops:[
+      ['09:30','야나기바시 상점가',0,'기타','쇼핑',33.5928,130.4065,'YANAGIBASHI'],
+      ['11:30','하카타 라멘',2000,'식비','맛집·시장',33.5902,130.4206,'HAKATA'],
+      ['14:00','오호리 공원',0,'기타','자연·휴양',33.5862,130.3821,'OHORI PARK'],
+      ['17:00','모모치 해변',0,'기타','자연·휴양',33.5935,130.3767,'MOMOCHI BEACH'],
+      ['19:00','나카스 야경',5000,'식비','맛집·시장',33.5933,130.4042,'NAKASU']
+    ]},
+    {name:'아이와 가는 가족·힐링 코스', tag:'가족·힐링', note:'오호리 공원 산책과 캐널시티, 마린월드 수족관을 잇는 여유 코스.', stops:[
+      ['10:00','오호리 공원 산책',0,'기타','자연·휴양',33.5862,130.3821,'OHORI PARK'],
+      ['12:00','캐널시티 점심',3000,'식비','맛집·시장',33.5898,130.4115,'CANAL CITY HAKATA'],
+      ['14:00','마린월드 우미노나카미치',2500,'입장·티켓','키즈·체험',33.5945,130.3795,'MARINE WORLD'],
+      ['17:00','모모치 해변 산책',0,'기타','자연·휴양',33.5935,130.3767,'MOMOCHI BEACH']
+    ]}
+  ],
+  '다낭': [
+    {name:'다낭 핵심 랜드마크 코스', tag:'핵심 랜드마크', note:'미케 비치 → 대성당 → 한시장 → 참 박물관 → 용다리 야경 순서의 시내 압축 코스.', stops:[
+      ['08:30','미케 비치',0,'기타','자연·휴양',16.0640,108.2464,'MY KHE BEACH'],
+      ['10:30','다낭 대성당',0,'기타','포토·산책',16.0668,108.2233,'DA NANG CATHEDRAL'],
+      ['12:00','한시장 점심',150000,'식비','맛집·시장',16.0695,108.2235,'HAN MARKET'],
+      ['15:00','참 박물관',100000,'입장·티켓','포토·산책',16.0600,108.2236,'CHAM MUSEUM'],
+      ['18:00','용다리 야경',0,'기타','쇼·야경',16.0614,108.2272,'DRAGON BRIDGE']
+    ]},
+    {name:'로컬 맛집·야경 코스', tag:'로컬 맛집·야경', note:'한시장 아침과 미케 비치, 안방 해변 저녁으로 이어지는 여유로운 미식 산책.', stops:[
+      ['09:00','한시장 아침',120000,'식비','맛집·시장',16.0695,108.2235,'HAN MARKET'],
+      ['11:30','다낭 대성당',0,'기타','포토·산책',16.0668,108.2233,'DA NANG CATHEDRAL'],
+      ['15:00','미케 비치',0,'기타','자연·휴양',16.0640,108.2464,'MY KHE BEACH'],
+      ['19:30','안방 해변 저녁',300000,'식비','맛집·시장',15.9140,108.3410,'AN BANG BEACH']
+    ]},
+    {name:'아이와 가는 가족·힐링 코스', tag:'가족·힐링', note:'바나힐 케이블카 오전, 오행산과 호이안 등불 야경까지 이어지는 근교 코스.', stops:[
+      ['08:00','바나힐 케이블카',950000,'입장·티켓','테마파크',15.9977,107.9880,'BA NA HILLS'],
+      ['13:00','오행산',0,'기타','자연·휴양',16.0039,108.2631,'MARBLE MOUNTAINS'],
+      ['16:00','호이안 구시가지',300000,'입장·티켓','포토·산책',15.8769,108.3345,'HOI AN ANCIENT TOWN'],
+      ['19:00','호이안 야시장',200000,'식비','맛집·시장',15.8773,108.3320,'HOI AN NIGHT MARKET']
+    ]}
+  ],
+  '나트랑': [
+    {name:'나트랑 핵심 랜드마크 코스', tag:'핵심 랜드마크', note:'해변 산책 → 포나가르 사원 → 담 시장 → 롱선 사원 → 야시장 순서의 시내 코스.', stops:[
+      ['08:30','나트랑 해변 산책',0,'기타','자연·휴양',12.2388,109.1967,'NHA TRANG BEACH'],
+      ['10:30','포나가르 사원',70000,'입장·티켓','포토·산책',12.2653,109.1950,'PONAGAR CHAM TOWERS'],
+      ['12:30','담 시장 점심',150000,'식비','맛집·시장',12.2490,109.1880,'DAM MARKET'],
+      ['15:00','롱선 사원',50000,'입장·티켓','포토·산책',12.2520,109.1820,'LONG SON PAGODA'],
+      ['18:30','야시장 저녁',200000,'식비','맛집·시장',12.2450,109.1930,'NHA TRANG NIGHT MARKET']
+    ]},
+    {name:'로컬 맛집·야경 코스', tag:'로컬 맛집·야경', note:'담 시장 아침과 해변 일몰, 해산물 저녁까지 느긋하게 도는 코스.', stops:[
+      ['09:00','담 시장',120000,'식비','맛집·시장',12.2490,109.1880,'DAM MARKET'],
+      ['11:00','포나가르 사원',70000,'입장·티켓','포토·산책',12.2653,109.1950,'PONAGAR CHAM TOWERS'],
+      ['14:00','나트랑 해변',0,'기타','자연·휴양',12.2388,109.1967,'NHA TRANG BEACH'],
+      ['17:30','해변 일몰',0,'기타','쇼·야경',12.2388,109.1967,'SUNSET'],
+      ['19:00','해산물 저녁',350000,'식비','맛집·시장',12.2450,109.1930,'SEAFOOD']
+    ]},
+    {name:'아이와 가는 가족·힐링 코스', tag:'가족·힐링', note:'빈펄 원더스 오전과 머드 온천 오후로 체력을 회복하는 코스.', stops:[
+      ['09:00','빈펄 원더스',950000,'입장·티켓','테마파크',12.2177,109.2435,'VINPEARL WONDERS'],
+      ['15:00','머드 온천',400000,'입장·티켓','키즈·체험',12.2690,109.1700,'I-RESORT MUD BATH'],
+      ['18:30','나트랑 야시장',200000,'식비','맛집·시장',12.2450,109.1930,'NHA TRANG NIGHT MARKET']
+    ]}
+  ],
+  '방콕': [
+    {name:'방콕 핵심 랜드마크 코스', tag:'핵심 랜드마크', note:'왓 아룬 → 왓 포 → 차이나타운 → 왕궁 → 아이콘시암 순서로 짜오프라야강 서쪽과 왕궁을 도는 코스.', stops:[
+      ['08:30','왓 아룬',200,'입장·티켓','포토·산책',13.7437,100.4889,'WAT ARUN'],
+      ['10:30','왓 포',300,'입장·티켓','포토·산책',13.7466,100.4927,'WAT PHO'],
+      ['12:30','차이나타운 점심',400,'식비','맛집·시장',13.7400,100.5100,'CHINATOWN'],
+      ['15:00','왕궁',500,'입장·티켓','포토·산책',13.7500,100.4913,'GRAND PALACE'],
+      ['18:30','아이콘시암',0,'기타','쇼핑',13.7263,100.5100,'ICONSIAM']
+    ]},
+    {name:'로컬 맛집·야경 코스', tag:'로컬 맛집·야경', note:'짜뚜짝 시장과 MBK 쇼핑, 룸피니 공원, 아시아티크 야경과 카오산로드까지.', stops:[
+      ['09:30','짜뚜짝 시장',300,'식비','맛집·시장',13.7999,100.5503,'CHATUCHAK MARKET'],
+      ['13:00','MBK 센터',0,'기타','쇼핑',13.7448,100.5300,'MBK CENTER'],
+      ['16:00','룸피니 공원',0,'기타','자연·휴양',13.7305,100.5410,'LUMPINI PARK'],
+      ['18:00','아시아티크',0,'기타','쇼·야경',13.6920,100.5080,'ASIATIQUE'],
+      ['20:00','카오산로드',500,'식비','맛집·시장',13.7590,100.4974,'KHAO SAN ROAD']
+    ]},
+    {name:'아이와 가는 가족·힐링 코스', tag:'가족·힐링', note:'룸피니 공원 산책과 왓 트라밋, 아이콘시암, 저녁 리버 크루즈 코스.', stops:[
+      ['09:00','룸피니 공원',0,'기타','자연·휴양',13.7305,100.5410,'LUMPINI PARK'],
+      ['11:30','왓 트라밋',100,'입장·티켓','포토·산책',13.7380,100.5130,'WAT TRAIMIT'],
+      ['14:00','아이콘시암',0,'기타','쇼핑',13.7263,100.5100,'ICONSIAM'],
+      ['17:30','사판탁신 선착장',0,'기타','쇼·야경',13.7210,100.5290,'SATHORN PIER']
+    ]}
+  ],
+  '타이베이': [
+    {name:'타이베이 핵심 랜드마크 코스', tag:'핵심 랜드마크', note:'중정기념당 → 룽산사 → 시먼딩 → 타이베이 101 → 스린 야시장 순서의 시내 코스.', stops:[
+      ['09:00','중정기념당',0,'기타','포토·산책',25.0346,121.5217,'CHIANG KAI-SHEK MEMORIAL HALL'],
+      ['10:30','룽산사',0,'기타','포토·산책',25.0375,121.4997,'LONGSHAN TEMPLE'],
+      ['12:30','시먼딩 점심',300,'식비','맛집·시장',25.0420,121.5075,'XIMENDING'],
+      ['15:00','타이베이 101',600,'입장·티켓','쇼·야경',25.0339,121.5645,'TAIPEI 101'],
+      ['18:30','스린 야시장',400,'식비','맛집·시장',25.0880,121.5250,'SHILIN NIGHT MARKET']
+    ]},
+    {name:'로컬 맛집·야경 코스', tag:'로컬 맛집·야경', note:'다다오청과 화산1914, 시먼딩, 단수이 해변과 스린 야시장까지 걷는 코스.', stops:[
+      ['09:00','다다오청',0,'기타','포토·산책',25.0555,121.5120,'DADAOCHENG THEATER'],
+      ['10:30','화산1914',0,'기타','포토·산책',25.0440,121.5290,'HUASHAN 1914'],
+      ['12:30','시먼딩 점심',300,'식비','맛집·시장',25.0420,121.5075,'XIMENDING'],
+      ['15:00','단수이',0,'기타','자연·휴양',25.1690,121.4460,'TAMSUI'],
+      ['18:30','스린 야시장',400,'식비','맛집·시장',25.0880,121.5250,'SHILIN NIGHT MARKET']
+    ]},
+    {name:'아이와 가는 가족·힐링 코스', tag:'가족·힐링', note:'고궁박물원과 마오콩 케이블카, 베이터우 온천, 지우펀 야경 코스.', stops:[
+      ['09:00','국립고궁박물원',350,'입장·티켓','포토·산책',25.1023,121.5485,'NATIONAL PALACE MUSEUM'],
+      ['13:00','마오콩 케이블카',300,'입장·티켓','키즈·체험',25.0090,121.5790,'MAOKONG GONDOLA'],
+      ['16:30','베이터우 온천',0,'기타','자연·휴양',25.1370,121.5030,'BEITOU HOT SPRING'],
+      ['18:30','지우펀',0,'기타','쇼·야경',25.1096,121.8443,'JIUFEN']
+    ]}
+  ],
+  '홍콩': [
+    {name:'홍콩 핵심 랜드마크 코스', tag:'핵심 랜드마크', note:'빅토리아 피크 → 센트럴 → 스타 페리 → 침사추이 → 하버 야경 순서의 기본 코스.', stops:[
+      ['09:00','빅토리아 피크',88,'입장·티켓','쇼·야경',22.2710,114.1490,'VICTORIA PEAK'],
+      ['11:30','센트럴',0,'기타','쇼핑',22.2819,114.1582,'CENTRAL'],
+      ['13:00','스타 페리',5,'교통','포토·산책',22.2936,114.1684,'STAR FERRY'],
+      ['14:30','침사추이',0,'기타','포토·산책',22.2976,114.1722,'TSIM SHA TSUI'],
+      ['19:00','빅토리아 하버 야경',0,'기타','쇼·야경',22.2936,114.1684,'VICTORIA HARBOUR']
+    ]},
+    {name:'로컬 맛집·야경 코스', tag:'로컬 맛집·야경', note:'몽콕과 템플스트리트, 웡타이신, 타이오 어촌, 란콰이퐁 야경 코스.', stops:[
+      ['09:30','몽콕',0,'기타','맛집·시장',22.3193,114.1694,'MONG KOK'],
+      ['11:00','템플스트리트',0,'기타','포토·산책',22.3190,114.1700,'TEMPLE STREET'],
+      ['13:00','웡타이신',0,'기타','포토·산책',22.3338,114.1923,'WONG TAI SIN TEMPLE'],
+      ['16:00','타이오',0,'기타','자연·휴양',22.2493,114.1536,'TAI O'],
+      ['19:00','란콰이퐁',0,'기타','쇼·야경',22.2817,114.1558,'LAN KWAI FONG']
+    ]},
+    {name:'아이와 가는 가족·힐링 코스', tag:'가족·힐링', note:'홍콩 디즈니랜드 하루와 스타 페리, 침사추이 야경을 곁들인 코스.', stops:[
+      ['10:00','홍콩 디즈니랜드',699,'입장·티켓','테마파크',22.3130,114.0413,'HONG KONG DISNEYLAND'],
+      ['16:30','스타 페리',5,'교통','포토·산책',22.2936,114.1684,'STAR FERRY'],
+      ['18:00','침사추이 야경',0,'기타','쇼·야경',22.2976,114.1722,'TSIM SHA TSUI']
+    ]}
+  ],
+  '싱가포르': [
+    {name:'싱가포르 핵심 랜드마크 코스', tag:'핵심 랜드마크', note:'머라이언상 → 마리나베이 샌즈 → 라우파사트 → 보타닉 가든 → 가든스 바이 더 베이 순서.', stops:[
+      ['09:00','머라이언상',0,'기타','포토·산책',1.2868,103.8545,'MERLION PARK'],
+      ['10:30','마리나베이 샌즈',0,'기타','쇼·야경',1.2834,103.8607,'MARINA BAY SANDS'],
+      ['12:00','라우파사트 점심',15,'식비','맛집·시장',1.2830,103.8500,'LAU PA SAT'],
+      ['14:00','보타닉 가든',0,'기타','자연·휴양',1.3138,103.8159,'BOTANIC GARDENS'],
+      ['17:30','가든스 바이 더 베이',28,'입장·티켓','자연·휴양',1.2816,103.8636,'GARDENS BY THE BAY']
+    ]},
+    {name:'로컬 맛집·야경 코스', tag:'로컬 맛집·야경', note:'차이나타운과 리틀 인디아, 오차드로드, 클락키, 마리나베이 야경까지.', stops:[
+      ['09:00','차이나타운',0,'기타','맛집·시장',1.2830,103.8440,'CHINATOWN'],
+      ['11:00','리틀 인디아',0,'기타','포토·산책',1.3066,103.8494,'LITTLE INDIA'],
+      ['13:00','오차드로드',0,'기타','쇼핑',1.3040,103.8320,'ORCHARD ROAD'],
+      ['16:00','클락키',0,'기타','포토·산책',1.2884,103.8465,'CLARKE QUAY'],
+      ['19:00','마리나베이 야경',0,'기타','쇼·야경',1.2834,103.8607,'MARINA BAY']
+    ]},
+    {name:'아이와 가는 가족·힐링 코스', tag:'가족·힐링', note:'유니버설 스튜디오 싱가포르와 센토사, 가든스 바이 더 베이로 이어지는 코스.', stops:[
+      ['09:30','유니버설 스튜디오 싱가포르',83,'입장·티켓','테마파크',1.2540,103.8238,'UNIVERSAL STUDIOS SINGAPORE'],
+      ['15:00','센토사',0,'기타','자연·휴양',1.2494,103.8303,'SENTOSA'],
+      ['18:30','가든스 바이 더 베이',28,'입장·티켓','자연·휴양',1.2816,103.8636,'GARDENS BY THE BAY']
+    ]}
+  ],
+  '제주': [
+    {name:'제주 핵심 랜드마크 코스', tag:'핵심 랜드마크', note:'성산일출봉 → 우도 → 만장굴 → 월정리 해변 → 동문시장 순서로 동쪽과 제주시를 도는 코스.', stops:[
+      ['09:00','성산일출봉',5000,'입장·티켓','자연·휴양',33.4587,126.9425,'SEONGSAN ILCHULBONG'],
+      ['11:30','우도',10500,'입장·티켓','자연·휴양',33.4996,126.9530,'UDO'],
+      ['14:30','만장굴',4000,'입장·티켓','자연·휴양',33.5284,126.7710,'MANJANGGUL CAVE'],
+      ['16:30','월정리 해변',0,'기타','자연·휴양',33.5560,126.7960,'WOLJEONGRI BEACH'],
+      ['18:30','동문시장 저녁',15000,'식비','맛집·시장',33.5120,126.5260,'DONGMUN MARKET']
+    ]},
+    {name:'로컬 맛집·야경 코스', tag:'로컬 맛집·야경', note:'동문시장과 목관아, 오설록, 새별오름 노을까지 서쪽과 제주시를 잇는 코스.', stops:[
+      ['09:30','동문시장',0,'기타','맛집·시장',33.5120,126.5260,'DONGMUN MARKET'],
+      ['11:30','제주 목관아',1500,'입장·티켓','포토·산책',33.5125,126.5220,'JEJU MOKGWANA'],
+      ['13:30','오설록',0,'기타','포토·산책',33.3050,126.2900,'OSULLOC'],
+      ['16:30','새별오름',0,'기타','자연·휴양',33.3650,126.3590,'SAEBYEOLOREUM'],
+      ['18:30','제주시 저녁',20000,'식비','맛집·시장',33.5120,126.5260,'JEJU CITY']
+    ]},
+    {name:'아이와 가는 가족·힐링 코스', tag:'가족·힐링', note:'아쿠아플라넷과 에코랜드, 카멜리아 힐을 잇는 아이 동반 코스.', stops:[
+      ['10:00','아쿠아플라넷 제주',39500,'입장·티켓','키즈·체험',33.4330,126.9280,'AQUA PLANET JEJU'],
+      ['13:00','에코랜드',14000,'입장·티켓','키즈·체험',33.4450,126.6250,'ECOLAND'],
+      ['16:00','카멜리아 힐',13000,'입장·티켓','자연·휴양',33.2890,126.3700,'CAMELLIA HILL'],
+      ['18:00','서귀포 저녁',20000,'식비','맛집·시장',33.2470,126.5580,'SEOGWIPO']
+    ]}
+  ],
+  '부산': [
+    {name:'부산 핵심 랜드마크 코스', tag:'핵심 랜드마크', note:'해운대 → 해동용궁사 → 감천문화마을 → 자갈치 → 광안리 야경 순서의 코스.', stops:[
+      ['09:30','해운대 해수욕장',0,'기타','자연·휴양',35.1587,129.1604,'HAEUNDAE BEACH'],
+      ['11:00','해동용궁사',0,'기타','포토·산책',35.1910,129.2250,'HAEDONG YONGGUNGSA'],
+      ['13:00','서면 점심',15000,'식비','맛집·시장',35.1570,129.0590,'SEOMYEON'],
+      ['15:00','감천문화마을',0,'기타','포토·산책',35.0975,129.0106,'GAMCHEON CULTURE VILLAGE'],
+      ['17:30','자갈치 시장',0,'기타','맛집·시장',35.0966,129.0305,'JAGALCHI MARKET'],
+      ['19:30','광안리 야경',0,'기타','쇼·야경',35.1531,129.1186,'GWANGALLI BEACH']
+    ]},
+    {name:'로컬 맛집·야경 코스', tag:'로컬 맛집·야경', note:'국제시장과 용두산 공원, 흰여울문화마을, 태종대, 광안리 야경 코스.', stops:[
+      ['09:00','국제시장',0,'기타','맛집·시장',35.1010,129.0285,'GUKJE MARKET'],
+      ['10:30','용두산 공원',0,'기타','포토·산책',35.1015,129.0320,'YONGDUSAN PARK'],
+      ['12:00','흰여울문화마을',0,'기타','포토·산책',35.0780,129.0165,'HUINYEOUL VILLAGE'],
+      ['15:00','태종대',0,'기타','자연·휴양',35.0527,129.0870,'TAEJONGDAE'],
+      ['18:30','광안리 야경',0,'기타','쇼·야경',35.1531,129.1186,'GWANGALLI BEACH']
+    ]},
+    {name:'아이와 가는 가족·힐링 코스', tag:'가족·힐링', note:'부산 아쿠아리움과 해운대 해변 산책, 광안리 카페로 마무리하는 코스.', stops:[
+      ['10:00','부산 아쿠아리움',29000,'입장·티켓','키즈·체험',35.1590,129.1605,'BUSAN AQUARIUM'],
+      ['12:30','해운대 점심',15000,'식비','맛집·시장',35.1587,129.1604,'HAEUNDAE'],
+      ['14:30','해운대 해변 산책',0,'기타','자연·휴양',35.1587,129.1604,'HAEUNDAE BEACH'],
+      ['17:00','광안리 카페',8000,'식비','맛집·시장',35.1531,129.1186,'GWANGALLI']
+    ]}
+  ],
+  '강릉': [
+    {name:'강릉 핵심 랜드마크 코스', tag:'핵심 랜드마크', note:'경포대 → 경포 해변 → 오죽헌 → 안목 커피거리 → 하슬라 아트월드 순서의 코스.', stops:[
+      ['09:00','경포대',0,'기타','포토·산책',37.7950,128.8960,'GYEONGPODAE'],
+      ['10:00','경포 해변',0,'기타','자연·휴양',37.7980,128.9090,'GYEONGPO BEACH'],
+      ['11:30','오죽헌',3000,'입장·티켓','포토·산책',37.7790,128.8800,'OJUKHEON'],
+      ['13:00','안목 해변 커피거리',8000,'식비','맛집·시장',37.7720,128.9480,'ANMOK COFFEE STREET'],
+      ['15:30','하슬라 아트월드',15000,'입장·티켓','포토·산책',37.7910,128.9410,'HASLLA ART WORLD'],
+      ['18:00','주문진 해변',0,'기타','자연·휴양',37.8920,128.8270,'JUMUNJIN BEACH']
+    ]},
+    {name:'로컬 맛집·야경 코스', tag:'로컬 맛집·야경', note:'중앙시장과 정동진, 아르떼뮤지엄, 안목 해변 카페와 저녁까지.', stops:[
+      ['09:00','강릉 중앙시장',0,'기타','맛집·시장',37.7550,128.8950,'GANGNEUNG JUNGANG MARKET'],
+      ['11:30','정동진',0,'기타','자연·휴양',37.6910,129.0330,'JEONGDONGJIN'],
+      ['14:30','아르떼뮤지엄',18000,'입장·티켓','키즈·체험',37.7890,128.9080,'ARTE MUSEUM'],
+      ['17:00','안목 해변 카페',8000,'식비','맛집·시장',37.7720,128.9480,'ANMOK COFFEE STREET'],
+      ['19:00','강릉 저녁',20000,'식비','맛집·시장',37.7550,128.8950,'GANGNEUNG']
+    ]},
+    {name:'아이와 가는 가족·힐링 코스', tag:'가족·힐링', note:'대관령 양떼목장 오전과 초당 순두부 점심, 경포 해변 산책 코스.', stops:[
+      ['10:00','대관령 양떼목장',15000,'입장·티켓','키즈·체험',37.6910,128.7260,'DAEGWALLYEONG SHEEP FARM'],
+      ['13:00','초당 순두부 점심',12000,'식비','맛집·시장',37.7870,128.9060,'CHODANG SUNDUBU'],
+      ['15:00','경포 해변 산책',0,'기타','자연·휴양',37.7980,128.9090,'GYEONGPO BEACH']
+    ]}
+  ],
+  '경주': [
+    {name:'경주 핵심 랜드마크 코스', tag:'핵심 랜드마크', note:'불국사 → 석굴암 → 황리단길 → 대릉원 → 첨성대 → 동궁과 월지 야경 순서.', stops:[
+      ['09:00','불국사',6000,'입장·티켓','포토·산책',35.7900,129.3320,'BULGUKSA'],
+      ['11:00','석굴암',6000,'입장·티켓','포토·산책',35.7950,129.3490,'SEOKGURAM'],
+      ['13:30','황리단길 점심',15000,'식비','맛집·시장',35.8310,129.2110,'HWANGNIDAN-GIL'],
+      ['15:30','대릉원',3000,'입장·티켓','포토·산책',35.8370,129.2120,'DAEREUNG-WON'],
+      ['17:00','첨성대',0,'기타','포토·산책',35.8347,129.2190,'CHEOMSEONGDAE'],
+      ['19:30','동궁과 월지',3000,'입장·티켓','쇼·야경',35.8340,129.2270,'DONGUNG & WOLJI']
+    ]},
+    {name:'로컬 맛집·야경 코스', tag:'로컬 맛집·야경', note:'국립경주박물관과 황리단길 카페, 월정교, 보문단지, 동궁과 월지 야경 코스.', stops:[
+      ['09:30','국립경주박물관',0,'기타','포토·산책',35.8290,129.2270,'GYEONGJU NATIONAL MUSEUM'],
+      ['11:30','황리단길 카페',8000,'식비','맛집·시장',35.8310,129.2110,'HWANGNIDAN-GIL'],
+      ['14:00','월정교',0,'기타','포토·산책',35.8310,129.2170,'WOLJEONGGYO BRIDGE'],
+      ['16:30','보문단지',0,'기타','자연·휴양',35.8420,129.2770,'BOMUN LAKE'],
+      ['19:00','동궁과 월지',3000,'입장·티켓','쇼·야경',35.8340,129.2270,'DONGUNG & WOLJI']
+    ]},
+    {name:'아이와 가는 가족·힐링 코스', tag:'가족·힐링', note:'박물관과 황리단길 점심, 보문단지 산책, 양동마을까지 여유롭게.', stops:[
+      ['10:00','국립경주박물관',0,'기타','포토·산책',35.8290,129.2270,'GYEONGJU NATIONAL MUSEUM'],
+      ['12:30','황리단길 점심',15000,'식비','맛집·시장',35.8310,129.2110,'HWANGNIDAN-GIL'],
+      ['15:00','보문단지 산책',0,'기타','자연·휴양',35.8420,129.2770,'BOMUN LAKE'],
+      ['17:30','양동마을',4000,'입장·티켓','포토·산책',36.0010,129.2530,'YANGDONG VILLAGE']
+    ]}
+  ],
+  '서울': [
+    {name:'서울 핵심 랜드마크 코스', tag:'핵심 랜드마크', note:'경복궁 → 북촌 → 인사동 → 광장시장 → 남산 → 명동 순서의 기본 코스.', stops:[
+      ['09:00','경복궁',3000,'입장·티켓','포토·산책',37.5796,126.9770,'GYEONGBOKGUNG'],
+      ['11:00','북촌한옥마을',0,'기타','포토·산책',37.5826,126.9830,'BUKCHON HANOK VILLAGE'],
+      ['12:30','인사동 점심',15000,'식비','맛집·시장',37.5740,126.9850,'INSADONG'],
+      ['14:30','광장시장',0,'기타','맛집·시장',37.5700,126.9996,'GWANGJANG MARKET'],
+      ['17:30','남산 N서울타워',0,'기타','쇼·야경',37.5512,126.9882,'N SEOUL TOWER'],
+      ['19:30','명동 저녁',20000,'식비','맛집·시장',37.5636,126.9834,'MYEONGDONG']
+    ]},
+    {name:'로컬 맛집·야경 코스', tag:'로컬 맛집·야경', note:'성수동 카페와 서울숲, 홍대, 여의도 한강공원까지 걷는 코스.', stops:[
+      ['10:00','성수동 카페',8000,'식비','맛집·시장',37.5445,127.0560,'SEONGSU-DONG'],
+      ['12:30','서울숲',0,'기타','자연·휴양',37.5444,127.0374,'SEOUL FOREST'],
+      ['15:00','홍대',0,'기타','쇼핑',37.5563,126.9236,'HONGDAE'],
+      ['18:00','한강공원 여의도',0,'기타','자연·휴양',37.5284,126.9340,'YEOUIDO HANGANG PARK'],
+      ['20:00','홍대 저녁',25000,'식비','맛집·시장',37.5563,126.9236,'HONGDAE']
+    ]},
+    {name:'아이와 가는 가족·힐링 코스', tag:'가족·힐링', note:'롯데월드 하루와 서울숲, 동대문디자인플라자로 마무리하는 코스.', stops:[
+      ['10:00','롯데월드',60000,'입장·티켓','테마파크',37.5111,127.0980,'LOTTE WORLD'],
+      ['15:00','서울숲',0,'기타','자연·휴양',37.5444,127.0374,'SEOUL FOREST'],
+      ['17:30','동대문디자인플라자',0,'기타','포토·산책',37.5665,127.0094,'DDP']
+    ]}
+  ],
+  '교토': [
+    {name:'교토 핵심 랜드마크 코스', tag:'핵심 랜드마크', note:'후시미 이나리 → 기요미즈데라 → 니시키 시장 → 기온 → 야사카 신사 순서의 코스.', stops:[
+      ['08:00','후시미 이나리',0,'기타','포토·산책',34.9671,135.7727,'FUSHIMI INARI'],
+      ['10:30','기요미즈데라',500,'입장·티켓','포토·산책',34.9949,135.7850,'KIYOMIZU-DERA'],
+      ['13:00','니시키 시장 점심',3000,'식비','맛집·시장',35.0050,135.7649,'NISHIKI MARKET'],
+      ['15:00','기온',0,'기타','포토·산책',35.0037,135.7788,'GION'],
+      ['17:30','야사카 신사',0,'기타','포토·산책',35.0036,135.7785,'YASAKA SHRINE']
+    ]},
+    {name:'로컬 맛집·야경 코스', tag:'로컬 맛집·야경', note:'아라시야마 대나무숲과 교토역, 니조성, 금각사, 폰토초 저녁 코스.', stops:[
+      ['09:00','아라시야마 대나무숲',0,'기타','자연·휴양',35.0170,135.6713,'ARASHIYAMA BAMBOO GROVE'],
+      ['12:00','교토역 점심',3000,'식비','맛집·시장',34.9858,135.7588,'KYOTO STATION'],
+      ['14:00','니조성',1300,'입장·티켓','포토·산책',35.0142,135.7482,'NIJO CASTLE'],
+      ['16:30','금각사',500,'입장·티켓','포토·산책',35.0394,135.7292,'KINKAKU-JI'],
+      ['18:30','폰토초 저녁',6000,'식비','맛집·시장',35.0060,135.7680,'PONTOCHO']
+    ]},
+    {name:'아이와 가는 가족·힐링 코스', tag:'가족·힐링', note:'료안지와 아라시야마, 난젠지, 기온 산책으로 여유롭게 도는 코스.', stops:[
+      ['09:30','료안지',600,'입장·티켓','자연·휴양',35.0345,135.7183,'RYOAN-JI'],
+      ['11:30','아라시야마',0,'기타','자연·휴양',35.0170,135.6713,'ARASHIYAMA'],
+      ['14:30','난젠지',600,'입장·티켓','포토·산책',35.0116,135.7944,'NANZEN-JI'],
+      ['17:00','기온 산책',0,'기타','포토·산책',35.0037,135.7788,'GION']
+    ]}
+  ],
+  '오키나와': [
+    {name:'오키나와 핵심 랜드마크 코스', tag:'핵심 랜드마크', note:'슈리성 → 고쿠사이 거리 → 오키나와 월드 → 만좌모 → 아메리칸 빌리지 순서.', stops:[
+      ['09:00','슈리성',400,'입장·티켓','포토·산책',26.2170,127.7194,'SHURI CASTLE'],
+      ['11:00','고쿠사이 거리',0,'기타','쇼핑',26.2154,127.6888,'KOKUSAI STREET'],
+      ['13:00','오키나와 월드',1200,'입장·티켓','키즈·체험',26.1280,127.7430,'OKINAWA WORLD'],
+      ['16:00','만좌모',0,'기타','자연·휴양',26.4440,127.7130,'MANZAMO'],
+      ['18:30','아메리칸 빌리지',0,'기타','쇼·야경',26.3160,127.7570,'AMERICAN VILLAGE']
+    ]},
+    {name:'로컬 맛집·야경 코스', tag:'로컬 맛집·야경', note:'고쿠사이 거리와 추라우미 수족관, 만좌모, 아메리칸 빌리지 야경 코스.', stops:[
+      ['09:00','고쿠사이 거리',0,'기타','쇼핑',26.2154,127.6888,'KOKUSAI STREET'],
+      ['11:30','추라우미 수족관',2180,'입장·티켓','키즈·체험',26.6943,127.8780,'OKINAWA CHURAUMI AQUARIUM'],
+      ['15:00','만좌모',0,'기타','자연·휴양',26.4440,127.7130,'MANZAMO'],
+      ['18:00','아메리칸 빌리지',0,'기타','쇼·야경',26.3160,127.7570,'AMERICAN VILLAGE']
+    ]},
+    {name:'아이와 가는 가족·힐링 코스', tag:'가족·힐링', note:'추라우미 수족관과 에메랄드 비치, 만좌모까지 바다를 따라 도는 코스.', stops:[
+      ['10:00','추라우미 수족관',2180,'입장·티켓','키즈·체험',26.6943,127.8780,'OKINAWA CHURAUMI AQUARIUM'],
+      ['14:00','에메랄드 비치',0,'기타','자연·휴양',26.6933,127.8770,'EMERALD BEACH'],
+      ['17:00','만좌모',0,'기타','자연·휴양',26.4440,127.7130,'MANZAMO']
+    ]}
+  ],
+  '삿포로': [
+    {name:'삿포로 핵심 랜드마크 코스', tag:'핵심 랜드마크', note:'오도리 공원 → 시계탑 → TV타워 → 니조 시장 → 홋카이도 대학 → 스스키노 순서.', stops:[
+      ['09:00','오도리 공원',0,'기타','포토·산책',43.0605,141.3540,'ODORI PARK'],
+      ['10:00','삿포로 시계탑',200,'입장·티켓','포토·산책',43.0622,141.3544,'SAPPORO CLOCK TOWER'],
+      ['11:30','삿포로 TV타워',1000,'입장·티켓','쇼·야경',43.0612,141.3564,'SAPPORO TV TOWER'],
+      ['13:00','니조 시장 점심',3000,'식비','맛집·시장',43.0580,141.3450,'NIJO MARKET'],
+      ['15:00','홋카이도 대학',0,'기타','포토·산책',43.0770,141.3390,'HOKKAIDO UNIVERSITY'],
+      ['18:30','스스키노 저녁',5000,'식비','맛집·시장',43.0554,141.3530,'SUSUKINO']
+    ]},
+    {name:'로컬 맛집·야경 코스', tag:'로컬 맛집·야경', note:'니조 시장과 오타루 운하, 시로이 코이비토, 모이와야마 야경, 스스키노 저녁 코스.', stops:[
+      ['09:30','니조 시장',2500,'식비','맛집·시장',43.0580,141.3450,'NIJO MARKET'],
+      ['11:30','오타루 운하',0,'기타','포토·산책',43.1990,140.9990,'OTARU CANAL'],
+      ['15:30','시로이 코이비토',0,'기타','쇼핑',43.0490,141.3340,'SHIROI KOIBITO PARK'],
+      ['18:00','모이와야마 전망대',500,'입장·티켓','쇼·야경',42.9680,141.3550,'MOIWAYAMA OBSERVATORY'],
+      ['19:30','스스키노 저녁',6000,'식비','맛집·시장',43.0554,141.3530,'SUSUKINO']
+    ]},
+    {name:'아이와 가는 가족·힐링 코스', tag:'가족·힐링', note:'홋카이도 대학 산책과 맥주 박물관, 마루야마 공원, 오도리 공원 코스.', stops:[
+      ['10:00','홋카이도 대학 산책',0,'기타','자연·휴양',43.0770,141.3390,'HOKKAIDO UNIVERSITY'],
+      ['12:00','삿포로 맥주 박물관',0,'기타','포토·산책',43.0700,141.3740,'SAPPORO BEER MUSEUM'],
+      ['14:30','마루야마 공원',0,'기타','자연·휴양',43.0550,141.3200,'MARUYAMA PARK'],
+      ['17:00','오도리 공원',0,'기타','자연·휴양',43.0605,141.3540,'ODORI PARK']
+    ]}
+  ]
+};
+
+/* 도시 이름 → RECO_DB 키 (부분 일치·별칭 허용) */
+function recoKeyFor(t){
+  const q=normCity(t&&t.name); if(!q) return '';
+  if(Object.prototype.hasOwnProperty.call(RECO_DB,q)) return q;
+  const keys=Object.keys(RECO_DB);
+  let best='', bl=0;
+  keys.forEach(function(k){ if(q.indexOf(k)>=0 && k.length>bl){ best=k; bl=k.length; } });
+  if(best) return best;
+  const alias={'제주도':'제주','서귀포':'제주','김해':'부산','인천':'서울'};
+  if(alias[q] && RECO_DB[alias[q]]) return alias[q];
+  return '';
+}
+
+/* 사전에 없는 도시: 여행지 이름을 활용한 범용 추천 루트 템플릿 */
+function recoGenericThemes(t){
+  const nm=String((t&&t.name)||'여행지').trim()||'여행지';
+  return [
+    {name:nm+' 1일차 핵심 시내 투어', tag:'핵심 랜드마크', note:'도착 첫날에 도는 '+nm+' 대표 명소 중심 동선이에요. 이동을 줄이는 순서로 짰어요.', stops:[
+      ['09:30','대표 광장 · 랜드마크 산책',0,'기타','포토·산책'],
+      ['11:00','대표 사원 · 성당',0,'기타','포토·산책'],
+      ['12:30','로컬 맛집 점심',0,'식비','맛집·시장'],
+      ['14:30','구시가지 골목 산책',0,'기타','포토·산책'],
+      ['17:30','전망 포인트 · 노을',0,'기타','쇼·야경'],
+      ['19:00','저녁 식사',0,'식비','맛집·시장']
+    ]},
+    {name:nm+' 2일차 맛집·카페·야경 투어', tag:'로컬 맛집·야경', note:'시장 아침과 카페, 야경 명소까지 '+nm+'의 로컬 분위기를 느끼는 하루.', stops:[
+      ['09:00','로컬 시장 · 아침 식사',0,'식비','맛집·시장'],
+      ['11:00','동네 카페 · 산책',0,'식비','맛집·시장'],
+      ['13:00','현지인 맛집 점심',0,'식비','맛집·시장'],
+      ['15:30','박물관 · 갤러리',0,'입장·티켓','포토·산책'],
+      ['18:00','야경 명소',0,'기타','쇼·야경'],
+      ['19:30','야시장 · 저녁',0,'식비','맛집·시장']
+    ]},
+    {name:nm+' 3일차 가족·힐링 코스', tag:'가족·힐링', note:'공원과 자연 명소를 중심으로 여유롭게 쉬어 가는 '+nm+' 코스.', stops:[
+      ['10:00','대표 공원 산책',0,'기타','자연·휴양'],
+      ['12:00','브런치 카페',0,'식비','맛집·시장'],
+      ['14:00','자연 명소 · 전망대',0,'기타','자연·휴양'],
+      ['16:30','기념품 쇼핑',0,'쇼핑','쇼핑'],
+      ['18:30','여유로운 저녁',0,'식비','맛집·시장']
+    ]}
+  ];
+}
+
+/* 여행을 만들면 그 도시의 추천 코스를 코스 탭에 자동으로 채운다 */
+function ensureRecoCourses(t, force){
+  if(!t || !t.id) return 0;
+  const mark=readJSON(LS, RECO_MARK+t.id, null);
+  if(mark && !force) return 0;
+  if(mark && force){
+    for(let i=COURSES.length-1;i>=0;i--){
+      if(COURSES[i].trip===t.id && COURSES[i].reco){
+        writeKey('course.'+COURSES[i].id,{id:COURSES[i].id,deleted:true});
+        COURSES.splice(i,1);
+      }
+    }
+  }
+  const key=recoKeyFor(t);
+  const themes=key?RECO_DB[key]:recoGenericThemes(t);
+  let made=0;
+  (themes||[]).forEach(function(th, ti){
+    const stops=th.stops||[];
+    const places=[]; const items=[];
+    stops.forEach(function(s, si){
+      let pid='';
+      if(typeof s[5]==='number' && typeof s[6]==='number'){
+        pid='rc-'+(key||'gen')+'-t'+ti+'-s'+si;
+        places.push({id:pid, name:s[1], en:s[7]||'', cat:s[4]||'포토·산책', addr:'', memo:'', lat:s[5], lng:s[6]});
+      }
+      items.push([s[0]||'', s[1]||'', Number(s[2])||0, s[3]||'기타', pid]);
+    });
+    const cid=uid('cr-');
+    const c={id:cid, trip:t.id, name:th.name, tag:th.tag||'추천 코스', note:th.note||'', reco:true, custom:false, items:items, places:places};
+    writeKey('course.'+cid, c);
+    COURSES.push(c);
+    made++;
+  });
+  writeKey(RECO_MARK+t.id, {at:Date.now(), name:String(t.name||''), key:key||'gen', count:made});
+  return made;
+}
+
+/* ═══ 모바일 모달(스크롤 잠금) · 엔터 자동 제출 방지 · 국가코드 보정 ═══ */
+function wtpModalOpen(){
+  try{
+    const d=$('#drawer'); if(d && !d.hidden) return true;
+    const ids=['installSheet','helpSheet','resetSheet'];
+    for(let i=0;i<ids.length;i++){ const e=$('#'+ids[i]); if(e && !e.hidden) return true; }
+  }catch(e){}
+  return false;
+}
+function syncModalLock(){
+  const open=wtpModalOpen();
+  try{ if(document.body && document.body.classList) document.body.classList.toggle('modal-open',open); }catch(e){}
+  try{ if(document.documentElement && document.documentElement.classList) document.documentElement.classList.toggle('modal-open',open); }catch(e){}
+}
+
+/* <input>에서 Enter를 눌러도 폼이 자동 submit되지 않게 막는다.
+   저장/만들기는 사용자가 저장 버튼을 직접 탭·클릭할 때만 실행된다. */
+function wtpIsEnterGuardInput(el){
+  if(!el) return false;
+  const tag=String(el.tagName||'').toUpperCase();
+  if(tag!=='INPUT') return false;
+  const type=String(el.type||'text').toLowerCase();
+  return ['submit','button','reset','checkbox','radio','file','color','range','image'].indexOf(type)<0;
+}
+function wtpBlockEnter(e){
+  if(!e || e.key!=='Enter') return false;
+  const el=e.target;
+  if(!wtpIsEnterGuardInput(el)) return false;
+  if(typeof e.preventDefault==='function') e.preventDefault();
+  if(typeof e.stopPropagation==='function') e.stopPropagation();
+  /* 장소 검색칸은 엔터로 검색만 한다 (저장 아님) */
+  if(el.id==='f-osmq'){ try{ runOsmSearch(String(el.value||'')); }catch(err){} }
+  return true;
+}
+document.addEventListener('keydown', wtpBlockEnter, true);
+
+/* 국가코드가 없는 예전 여행 데이터 보정 (도시 사전 → countryCode) */
+function backfillCountryCodes(){
+  let changed=false;
+  try{
+    (TRIPS||[]).forEach(function(t){
+      if(!t || t.countryCode) return;
+      if(isDomestic(t)){ t.countryCode='kr'; changed=true; }
+      else {
+        const hit=lookupCity(t.name);
+        if(hit && hit.countryCode){ t.countryCode=hit.countryCode; changed=true; }
+      }
+    });
+  }catch(e){}
+  return changed;
+}
+
+/* 모달 바깥(백드롭) 클릭 · ESC로 닫기 */
+document.addEventListener('click', function(e){
+  if(!e||!e.target) return;
+  try{
+    const host=$('#drawer');
+    if(host && e.target===host && drawer){ drawer=null; renderDrawer(); }
+  }catch(err){}
+});
+document.addEventListener('keydown', function(e){
+  if(!e||e.key!=='Escape') return;
+  if(drawer){ drawer=null; renderDrawer(); }
+});
+
 function renderDrawer(){
-  const el=$('#drawer'), t=activeTrip();
-  if(!drawer){ el.hidden=true; el.innerHTML='';
+  const host=$('#drawer'), t=activeTrip();
+  if(!drawer){ host.hidden=true; host.innerHTML=''; OSM.session=''; syncModalLock();
     if(MAPS.osmPickMap){ try{ MAPS.osmPickMap.map.remove(); }catch(e){} delete MAPS.osmPickMap; }
     return; }
-  el.hidden=false;
+  host.hidden=false;
+  let el=host;
+  try{
+    host.innerHTML='<div class="drawer-panel" role="dialog" aria-modal="true"></div>';
+    const panel=host.firstElementChild;
+    if(panel && String(panel.className||'').indexOf('drawer-panel')>=0) el=panel;
+  }catch(err){ el=host; }
   if(drawer==='export'){
     el.innerHTML=`<h3>일정 텍스트로 내보내기</h3>
       <textarea id="exportArea" readonly>${esc(exportText(t))}</textarea>
@@ -3341,6 +4257,9 @@ function renderDrawer(){
   }
   if(drawer==='spot'){
     if(!t) return;
+    if(OSM.session!=='spot'){
+      OSM.session='spot'; OSM.q=''; OSM.busy=false; OSM.items=[]; OSM.err=''; OSM.pending=null; OSM.global=false;
+    }
     const cand=candidateSpots(t);
     const recBlock = cand.length
       ? `<div class="sect"><h4>추천 스팟에서 고르기</h4><span class="line"></span></div>
@@ -3356,6 +4275,7 @@ function renderDrawer(){
         <input id="f-osmq" placeholder="예: 성 바울 성당 · Tsukiji Outer Market" autocomplete="off" inputmode="search" aria-label="장소 이름 검색">
         <button class="btn tiny" type="submit">검색</button>
       </form>
+      <div class="osmscope" id="f-osmscope">${osmScopeHtml(t)}</div>
       <div class="osmres" id="f-osmres"></div>
       <div id="f-osmprev"></div>
       ${recBlock}
@@ -3395,9 +4315,11 @@ function renderDrawer(){
             <input id="f-rrate" type="number" step="any" inputmode="decimal" value="${esc(t.rate||'')}"></div>
         </div>
         <div class="rateline">1 ${esc(t.cur||'')} = <b id="f-rper">${esc(nf(rate(t)/rateUnit(t),2))}</b>원</div>
+        <div class="fxrow"><span class="fxnote" id="f-rfxnote">${esc(fxNoteText(FX.cache[String(t.cur||'').toUpperCase()]||null, t.cur))}</span><button type="button" class="btn ghost tiny" data-act="fxrefresh">오늘 환율 불러오기</button></div>
         <p class="hint" style="margin-top:7px">일본 100엔 · 베트남 1,000동처럼 그 나라에서 보통 쓰는 단위로 적으면 됩니다. 바꾸면 모든 일정의 원화 환산이 함께 바뀝니다.</p>
         <div class="fbtns"><button type="button" class="btn ghost tiny" data-act="closedrawer">취소</button><button type="submit" class="btn tiny">저장</button></div>
       </form>`;
+    requestAnimationFrame(function(){ try{ fxAutoFillRateModal(false); }catch(e){} });
     return;
   }
   const isNew = drawer==='new';
@@ -3417,6 +4339,7 @@ function renderPanel(){
   else if(UI.tab==='budget') renderBudget();
   else renderPrep();
   renderDrawer();
+  syncModalLock();
   requestAnimationFrame(()=>{ Object.keys(MAPS).forEach(k=>{ const s=MAPS[k]; if(!s) return; try{ s.map.invalidateSize({pan:false}); }catch(e){} }); });
 }
 function renderAll(){ renderStrip(); renderWelcome(); renderPass(); renderPanel(); }
@@ -3514,8 +4437,9 @@ function openInstall(){
   $$('.osTab').forEach(b=>b.classList.toggle('on',b.getAttribute('data-os')===installTab));
   const body=$('#installBody');
   if(body) body.innerHTML=installBodyHTML(installTab);
+  syncModalLock();
 }
-function closeInstall(){ const sh=$('#installSheet'); if(sh) sh.hidden=true; }
+function closeInstall(){ const sh=$('#installSheet'); if(sh) sh.hidden=true; syncModalLock(); }
 function switchInstallTab(os){
   installTab=os==='ios'?'ios':'android';
   $$('.osTab').forEach(b=>b.classList.toggle('on',b.getAttribute('data-os')===installTab));
@@ -3525,7 +4449,7 @@ function switchInstallTab(os){
 
 /* ═══ 동작 ═══ */
 function curTrip(){ return activeTrip(); }
-function refresh(){ loadModel(); const t=activeTrip(); if(t) UI.active=t.id; renderAll(); }
+function refresh(){ loadModel(); backfillCountryCodes(); const t=activeTrip(); if(t) UI.active=t.id; try{ if(t) ensureRecoCourses(t); }catch(e){} renderAll(); }
 
 function perform(act,g){
   const t=curTrip();
@@ -3636,7 +4560,7 @@ function perform(act,g){
     case 'edittrip':
       drawer='edit'; draft=null; renderPanel(); { const d=$('#drawer'); if(d&&d.scrollIntoView) scrollToEl(d,10); } break;
     case 'editrate':
-      drawer='rate'; draft=null; renderPanel(); { const d=$('#drawer'); if(d&&d.scrollIntoView) scrollToEl(d,10); } break;
+      drawer='rate'; draft=null; FX.rateAutoKey=''; FX.rateAuto=false; renderPanel(); { const d=$('#drawer'); if(d&&d.scrollIntoView) scrollToEl(d,10); } break;
     case 'deltrip':
       draft={type:'deltrip'}; renderPass(); break;
     case 'deltrip-ok': {
@@ -3687,6 +4611,7 @@ function perform(act,g){
       const id=g('data-item'); if(!id) break;
       writeKey('paid.'+id,{id,deleted:true}); draft=null; refresh(); toast('결제 내역을 지웠어요'); break; }
     case 'install': openInstall(); break;
+    case 'fxrefresh': fxRefreshActive(); break;
     case 'tripregion': {
       const st=captureTripForm();
       st.region=g('data-region')==='domestic'?'domestic':'intl';
@@ -3755,7 +4680,7 @@ function performSubmit(kind,f,val){
     const ru=Number(val('f-runit'))||1;
     const r=Number(val('f-rrate'))||0;
     if(!(r>0)){ toast('환율을 0보다 크게 넣어 주세요'); return; }
-    writeKey('trip.'+t.id,Object.assign({},t,{cur,rateUnit:(UNITS.indexOf(ru)>=0?ru:1),rate:r}));
+    writeKey('trip.'+t.id,Object.assign({},t,{cur,rateUnit:(UNITS.indexOf(ru)>=0?ru:1),rate:r,rateDate:todayStr()}));
     drawer=null; draft=null; refresh(); toast('환율을 저장했어요'); return;
   }
   if(kind==='spot'){
@@ -3861,6 +4786,7 @@ function performSubmit(kind,f,val){
 /* ═══ 이벤트 ═══ */
 function scrollToEl(el,pad){
   if(!el) return;
+  try{ if(window.matchMedia && window.matchMedia('(max-width:768px)').matches && el.closest && el.closest('#drawer')) return; }catch(err){}
   const topEl=document.querySelector('.top');
   const hh=topEl?topEl.getBoundingClientRect().height:0;
   const y=Math.max(0,el.getBoundingClientRect().top+window.pageYOffset-hh-(pad==null?10:pad));
@@ -3991,6 +4917,7 @@ function updatePerRow(){
 
 /* ═══ 시작 ═══ */
 loadModel();
+backfillCountryCodes();
 if(!UI.active||!TRIPS.some(t=>t.id===UI.active)) UI.active=TRIPS[0]?TRIPS[0].id:'';
 if(TABS.indexOf(UI.tab)<0) UI.tab='plan';
 (function openFirstPlanIfNone(){
