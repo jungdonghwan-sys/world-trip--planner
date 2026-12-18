@@ -1061,6 +1061,14 @@ html.modal-open,body.modal-open{overflow:hidden}
 .osmscope .osmglobal{display:flex;align-items:center;gap:4px;margin:0;font-size:11px;letter-spacing:0;text-transform:none;
   white-space:nowrap;cursor:pointer;color:var(--ink2);font-family:var(--sans)}
 .osmscope .osmglobal input{width:14px;height:14px;padding:0;margin:0;accent-color:var(--sea);flex:0 0 auto}
+@media (max-width:768px){
+  #drawer .flightset .grid2{grid-template-columns:1fr}
+  #drawer .grid2 > *{min-width:0}
+  #drawer input,#drawer select,#drawer textarea{min-width:0;max-width:100%}
+  #drawer .flinerow{gap:4px}
+  #drawer .flinerow input{min-width:0;flex:1 1 60px}
+  #drawer .flink{padding:6px 5px;font-size:10px}
+}
 
 </style>
 </head>
@@ -2533,7 +2541,65 @@ function recRows(t,cand,q){
 }
 
 /* ═══ 장소 검색 (OpenStreetMap Nominatim) ═══ */
-const OSM={q:'',busy:false,items:[],err:'',pending:null,last:0,timer:null,global:false,session:'',lastUrl:''};
+const OSM={q:'',busy:false,items:[],err:'',pending:null,last:0,timer:null,global:false,session:'',lastUrl:'',usedUrl:'',tried:[]};
+
+/* OSM(Nominatim)은 마카오·홍콩을 중국(cn) 소속으로 태깅해 countrycodes=mo/hk만 넘기면 결과가 비어요.
+   그래서 countrycodes=mo로 먼저 찾고,
+   비면 같은 지역 바운딩 박스(viewbox + bounded)로 한 번 더 찾는다. */
+const OSM_REGION_BOX={ mo:'113.52,22.23,113.61,22.11', hk:'113.82,22.57,114.51,22.13' };
+/* 한국어 검색어 → 영문 표기 보조 (OSM에 한글 이름이 없는 스팟·호텔 브랜드에만) */
+const OSM_ALIAS_PHRASES=[
+  ['성 바울 성당','Ruins of St. Paul'],['성바울성당','Ruins of St. Paul'],['세나도 광장','Senado Square'],['세나도','Senado'],
+  ['빅토리아 피크','Victoria Peak'],['홍콩 디즈니랜드','Hong Kong Disneyland'],['침사추이','Tsim Sha Tsui'],
+  ['몽콕','Mong Kok'],['스타 페리','Star Ferry'],['란콰이퐁','Lan Kwai Fong'],
+  ['마리나 베이 샌즈','Marina Bay Sands'],['가든스 바이 더 베이','Gardens by the Bay'],['머라이언','Merlion'],
+  ['타이베이 101','Taipei 101'],['왓 아룬','Wat Arun'],['왓 포','Wat Pho'],['왕궁','Grand Palace'],
+  ['도톤보리','Dotonbori'],['오사카성','Osaka Castle'],['구로몬 시장','Kuromon Market'],['쓰키지','Tsukiji'],['센소지','Senso-ji'],['스카이트리','Skytree'],
+  ['후시미 이나리','Fushimi Inari'],['기요미즈데라','Kiyomizu-dera'],['니시키 시장','Nishiki Market'],
+  ['성산일출봉','Seongsan Ilchulbong'],['경복궁','Gyeongbokgung'],['해운대','Haeundae'],['불국사','Bulguksa'],['석굴암','Seokguram'],
+  ['베네시안','Venetian'],['파리지앵','Parisian'],['파리지안','Parisian'],['스튜디오 시티','Studio City'],['시티 오브 드림즈','City of Dreams'],
+  ['콜로안','Coloane'],['타이파','Taipa'],['마카오 타워','Macau Tower'],['관음상','Kun Iam'],['판다','Panda'],['과학관','Science Center'],
+  ['갤럭시','Galaxy']
+];
+const OSM_ALIAS_WORDS=[
+  ['안다즈','Andaz'],['마카오','Macau'],['홍콩','Hong Kong'],['호텔','Hotel'],['리조트','Resort'],['공항','Airport'],['타워','Tower'],
+  ['광장','Square'],['시장','Market'],['성당','Cathedral'],['사원','Temple'],['해변','Beach'],['공원','Park'],['박물관','Museum'],['카지노','Casino']
+];
+function osmAliasQueries(q){
+  const src=String(q||'').trim(); if(!src) return [];
+  const out=[]; let s=src;
+  OSM_ALIAS_PHRASES.forEach(function(p){ if(s.indexOf(p[0])>=0) s=s.split(p[0]).join(p[1]); });
+  if(s!==src) out.push(s);
+  const toks=s.split(/\s+/).map(function(tk){
+    let m=tk;
+    OSM_ALIAS_WORDS.forEach(function(w){ if(m.indexOf(w[0])>=0) m=m.split(w[0]).join(w[1]); });
+    return m;
+  });
+  const t2=toks.join(' ').trim();
+  if(t2 && t2!==src && out.indexOf(t2)<0) out.push(t2);
+  return out;
+}
+function osmBoundedUrl(q, cc){
+  const box=OSM_REGION_BOX[String(cc||'').toLowerCase()]; if(!box) return '';
+  return 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&addressdetails=0&accept-language=ko,en&q='+encodeURIComponent(q)+'&viewbox='+box+'&bounded=1';
+}
+/* 검색 후보 URL 목록: 1순위는 반드시 countrycodes={국가코드} 포함 */
+function osmSearchUrls(q, t){
+  const query=String(q||'').trim();
+  const cc=t?String(t.countryCode||'').toLowerCase():'';
+  const primary=osmSearchUrl(query,t);
+  const urls=[primary];
+  const aliases=osmAliasQueries(query);
+  if(!OSM.global && OSM_REGION_BOX[cc]){
+    const boxQ=(aliases[0]||query);
+    const bu=osmBoundedUrl(boxQ, cc);
+    if(bu) urls.push(bu);
+    if(aliases.length){ const au=osmSearchUrl(aliases[aliases.length-1], t); if(urls.indexOf(au)<0) urls.push(au); }
+  } else if(aliases.length){
+    aliases.forEach(function(aq){ const au=osmSearchUrl(aq, t); if(urls.indexOf(au)<0) urls.push(au); });
+  }
+  return urls;
+}
 
 /* 검색 범위: 여행의 국가코드(countryCode)가 있으면 countrycodes=로 제한,
    없는 미등록 해외 도시면 쿼리에 여행 도시명을 결합한다. "전 세계에서 찾기"면 제한 해제. */
@@ -2631,17 +2697,29 @@ function runOsmSearch(q){
   }
   OSM.busy=true; OSM.err=''; OSM.items=[]; paintOsm();
   OSM.last=Date.now();
-  const url=osmSearchUrl(query, activeTrip());
-  OSM.lastUrl=url;
-  fetch(url,{headers:{'Accept':'application/json'}}).then(function(res){
-    if(!res.ok) throw new Error('HTTP '+res.status);
-    return res.json();
-  }).then(function(arr){
-    OSM.items=(arr||[]).map(function(r){
-      const disp=r.display_name||'';
-      return {name:(r.name&&String(r.name).trim())||disp.split(',')[0]||'이름 없는 장소',display:disp,lat:Number(r.lat),lng:Number(r.lon),type:(r.type||r.category||'')};
-    }).filter(function(r){ return isFinite(r.lat)&&isFinite(r.lng); });
-    if(!OSM.items.length) OSM.err='검색 결과가 없어요. 다른 이름이나 “도시 + 장소”로 다시 찾아보세요.';
+  const t=activeTrip();
+  const urls=osmSearchUrls(query, t);
+  OSM.lastUrl=urls[0]; OSM.usedUrl=''; OSM.tried=urls.slice();
+  function osFetch(url){
+    return fetch(url,{headers:{'Accept':'application/json'}}).then(function(res){
+      if(!res.ok) throw new Error('HTTP '+res.status);
+      return res.json();
+    }).then(function(arr){
+      return (arr||[]).map(function(r){
+        const disp=r.display_name||'';
+        return {name:(r.name&&String(r.name).trim())||disp.split(',')[0]||'이름 없는 장소',display:disp,lat:Number(r.lat),lng:Number(r.lon),type:(r.type||r.category||'')};
+      }).filter(function(r){ return isFinite(r.lat)&&isFinite(r.lng); });
+    });
+  }
+  function tryAt(i){
+    if(i>=urls.length) return Promise.resolve();
+    return osFetch(urls[i]).then(function(items){
+      if(items.length){ OSM.items=items; OSM.usedUrl=urls[i]; return; }
+      return tryAt(i+1);
+    });
+  }
+  tryAt(0).then(function(){
+    if(!OSM.items.length) OSM.err='검색 결과가 없어요. 다른 이름이나 영문 이름(예: Andaz Macau)으로 다시 찾아보세요.';
   }).catch(function(){
     OSM.items=[];
     OSM.err='장소 검색에 연결하지 못했어요. 잠시 후 다시 시도하거나, 아래에 지도 링크·좌표를 직접 붙여넣어 주세요.';
