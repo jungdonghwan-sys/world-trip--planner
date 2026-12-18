@@ -2405,7 +2405,7 @@ function renderBudget(){
     <div class="budgetgrid">
       <div class="receipt">
         <div class="rhead"><span>Estimated total</span><span>${esc(plan?plan.name:'')}</span></div>
-        <p class="rtotal">${esc(fmtKRW(totalKRW))}<small>원</small></p>
+        <p class="rtotal">${esc(fmtKRW(totalKRW))}${isDomestic(t)?'':'<small>원</small>'}</p>
         <div class="rsub"><span>1인당 <b>${esc(fmtKRW(per))}</b></span>${isDomestic(t)?'':`<span>현지 통화 <b>${esc(fmtCur(t,totalLoc))}</b></span>`}<span>${esc(t.travelers)}명</span></div>
         <div class="rline"></div>
         ${cats}
@@ -3962,8 +3962,8 @@ function updatePerRow(){
   const u=Number(uEl?uEl.value:1)||1, r=Number(rEl?rEl.value:0)||0;
   const l1=$('#f-unitlbl'); if(l1) l1.textContent=nf(u);
   const l2=$('#f-runitlbl'); if(l2) l2.textContent=nf(u);
-  const per=$('#f-per'); if(per) per.textContent=nf(r/u,2);
-  const per2=$('#f-rper'); if(per2) per2.textContent=nf(r/u,2);
+  const per=$('#f-per'); if(per) per.textContent=r>0?nf(r/u,2):'—';
+  const per2=$('#f-rper'); if(per2) per2.textContent=r>0?nf(r/u,2):'—';
   const pv=$('#f-prev');
   if(pv){ const t=curTrip(); const c=$('#f-cost'); pv.textContent=fmtKRW(toKRW({rateUnit:u,rate:r},Number(c?c.value:0)||0)); }
 }
