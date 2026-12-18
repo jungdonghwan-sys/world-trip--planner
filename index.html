@@ -1006,6 +1006,26 @@ body.no-trips #main{display:none}
   .top .installbtn.helpbtn span:not(.ib),.top .installbtn.resetbtn span:not(.ib){display:none}
 }
 
+/* ── 새 여행 폼: 국내/국외 선택 · 편명 도우미 · 날짜 자동 계산 ── */
+.regionseg{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0 0 11px;border:1px solid var(--line2);border-radius:11px;overflow:hidden;background:var(--paper)}
+.regionseg button{border:none;background:transparent;padding:9px 10px;font-size:13.5px;font-weight:700;color:var(--ink2);cursor:pointer;letter-spacing:-.01em}
+.regionseg button.on{background:var(--ink);color:var(--paper)}
+.regionseg button+button{border-left:1px solid var(--line2)}
+.cityhint,.airhint{font-size:11.5px;color:var(--ink2);margin-top:4px;min-height:1em;line-height:1.4}
+.cityhint.ok,.airhint.ok{color:var(--sea)}
+.flinerow{display:flex;align-items:center;gap:5px}
+.flinerow input{flex:1 1 auto;min-width:0}
+.flink{flex:0 0 auto;font-size:10.5px;font-weight:600;color:var(--sea);text-decoration:none;border:1px solid var(--line2);border-radius:7px;padding:6px 6px;white-space:nowrap;background:var(--card);line-height:1.1}
+.flink:hover{border-color:var(--sea)}
+.drawer .flightset h4 .fopt{font-weight:500;letter-spacing:.2px;text-transform:none;opacity:.72;margin-left:5px;font-size:10px}
+.datesum{display:flex;align-items:center;gap:4px;flex-wrap:wrap;background:var(--paper);border:1px dashed var(--line2);border-radius:8px;padding:6px 9px;font-size:11.5px;color:var(--ink2);line-height:1.4}
+.datesum b{font-family:var(--mono);color:var(--sea);font-weight:500}
+.pfl .pno em{font-style:normal;font-family:var(--sans);font-weight:600;font-size:10px;letter-spacing:0;color:var(--ink2);margin-left:3px}
+.ptagdom{display:inline-block;margin-left:6px;font-family:var(--label);font-style:normal;font-size:9.5px;letter-spacing:1px;padding:1px 6px;border:1px solid var(--line2);border-radius:999px;color:var(--ink2);vertical-align:middle;font-weight:600}
+@media (max-width:420px){
+  .flink{padding:6px 5px;font-size:10px}
+}
+
 </style>
 </head>
 <body>
@@ -1039,7 +1059,7 @@ body.no-trips #main{display:none}
     <div class="wcard">
       <div class="wtop"><span class="weyebrow">Welcome aboard</span><span class="wstamp">테스터용</span></div>
       <h2>첫 여행을 만들어 보세요</h2>
-      <p class="wlead">도시와 기간, 현지 통화만 넣으면 <b>일정 · 지도 동선 · 예산 · 준비물</b>이 한 화면에 열려요. 예시 여행은 모두 비워 두었으니 직접 하나씩 만들어 보세요.</p>
+      <p class="wlead">맨 위에서 <b>국내 · 국외</b>를 고르고 도시 이름만 넣으면 <b>일정 · 지도 동선 · 예산 · 준비물</b>이 한 화면에 열려요. 항공권 일시를 넣으면 여행 날짜와 몇 박 며칠도 자동으로 맞춰집니다. 예시 여행은 모두 비워 두었으니 직접 하나씩 만들어 보세요.</p>
       <div class="wcta">
         <button class="btn wprimary" type="button" data-act="newtrip">+ 새 여행 만들기</button>
         <button class="btn ghost wghost" type="button" data-act="help">? 처음 세팅 방법 보기</button>
@@ -1047,7 +1067,7 @@ body.no-trips #main{display:none}
       <p class="wnote">1분이면 첫 여행이 열려요 · 입력한 내용은 이 브라우저에만 저장돼요</p>
     </div>
     <ol class="wsteps">
-      <li><span class="n">1</span><div><b>여행 만들기</b><span class="d">도시 · 기간 · 항공 일시 · 통화</span></div></li>
+      <li><span class="n">1</span><div><b>여행 만들기</b><span class="d">국내·국외 · 도시명 · 항공 일시(날짜 자동)</span></div></li>
       <li><span class="n">2</span><div><b>스팟 &amp; 지도</b><span class="d">장소 검색으로 지도에 핀</span></div></li>
       <li><span class="n">3</span><div><b>일정 &amp; 플랜</b><span class="d">플랜 A/B · 원화 자동 환산</span></div></li>
       <li><span class="n">4</span><div><b>지갑 &amp; 준비물</b><span class="d">환전 · 사용 내역 · 체크리스트</span></div></li>
@@ -1136,9 +1156,9 @@ body.no-trips #main{display:none}
 
       <section class="hstep">
         <h4><span class="n">1</span>새 여행 만들기</h4>
-        <p>상단 <span class="kbd">+ 새 여행</span>(첫 화면에서는 <span class="kbd">+ 새 여행 만들기</span>)을 누르고 <b>도시명 · 영문명 · 공항 코드</b>(예: KIX) <b>· 기간 · 인원</b>을 넣어요.</p>
-        <p><b>출국편 · 귀국편</b>의 편명과 출발·도착 일시를 넣으면 위쪽 보딩패스에 그대로 표시돼요. 아직 비행기를 안 샜다면 비워 두어도 됩니다.</p>
-        <p><b>현지 통화와 환율</b>이 모든 비용 계산의 기준이에요. 그 나라에서 보통 쓰는 단위로 넣으세요.</p>
+        <p>상단 <span class="kbd">+ 새 여행</span>(첫 화면에서는 <span class="kbd">+ 새 여행 만들기</span>)을 누르고 맨 위에서 <b>🌏 국외 / 🇰🇷 국내</b>를 고른 뒤 <b>도시명</b>(예: 오사카, 제주)만 넣어요. 영문명 · 공항 코드 · 국기는 따로 적지 않아도 도시 이름으로 자동으로 붙어요.</p>
+        <p><b>출국편 · 귀국편</b>의 편명과 출발·도착 일시를 넣으면 <b>여행 시작일 · 종료일과 몇 박 며칠, 일차</b>가 항공권에 맞춰 자동으로 정해져요. 편명 앞 두 글자(KE 대한항공, 7C 제주항공 …)로 항공사도 표시되고, 옆의 <b>네이버 · 구글 확인</b> 링크로 운항 시간을 바로 찾아볼 수 있어요. 아직 비행기를 안 샜다면 날짜만 직접 넣어도 됩니다.</p>
+        <p><b>국내</b> 여행은 통화 · 환율 없이 원화(₩)로만 계산돼요. <b>국외</b> 여행은 도시명을 넣으면 <b>추천 통화 · 단위</b>(도쿄 → JPY 100, 다낭 → VND 1,000, 방콕 → THB 1)가 자동으로 채워지고, 그 나라에서 보통 쓰는 단위로 환율을 넣으세요.</p>
         <ul>
           <li>일본 — 통화 <em>JPY</em> · 단위 <em>100</em> · 환율 <em>950</em> → 100엔 = 950원</li>
           <li>베트남 — <em>VND</em> · 단위 <em>1,000</em> · 환율 <em>55</em> → 1,000동 = 55원</li>
@@ -1561,12 +1581,12 @@ function renderPass(){
 function itemRow(t,it){
   const done=!!CHK[it.id];
   const editing=draft&&draft.type==='cost'&&draft.id===it.id;
-  const cost = it.cost>0 ? `<b>${esc(fmtCur(t,it.cost))}</b><i>${esc(fmtKRW(toKRW(t,it.cost)))}</i>` : `<b>비용</b><i>입력</i>`;
+  const cost = it.cost>0 ? (isDomestic(t) ? `<b>${esc(fmtKRW(it.cost))}</b>` : `<b>${esc(fmtCur(t,it.cost))}</b><i>${esc(fmtKRW(toKRW(t,it.cost)))}</i>`) : `<b>비용</b><i>입력</i>`;
   const costHTML = editing
     ? `<span class="costedit">
-         <input type="number" inputmode="decimal" id="f-cost" value="${it.cost?it.cost:''}" placeholder="${esc(t.cur)}">
+         <input type="number" inputmode="decimal" id="f-cost" value="${it.cost?it.cost:''}" placeholder="${esc(isDomestic(t)?'원':t.cur)}">
          <select id="f-cat">${CATS.map(c=>`<option${c===it.cat?' selected':''}>${esc(c)}</option>`).join('')}</select>
-         <span class="krwprev" id="f-prev">${esc(fmtKRW(toKRW(t,it.cost)))}</span>
+         ${isDomestic(t)?'':`<span class="krwprev" id="f-prev">${esc(fmtKRW(toKRW(t,it.cost)))}</span>`}
          <span class="ce-btns"><button class="btn tiny" data-act="cost-save" data-item="${esc(it.id)}">확인</button><button class="btn tiny ghost" data-act="cancel">취소</button></span>
        </span>`
     : `<span class="costbox"><button class="costbtn${it.cost?'':' none'}" data-act="cost" data-item="${esc(it.id)}">${cost}</button></span>`;
@@ -1586,9 +1606,9 @@ function itemForm(t,planId,day){
     <div class="frow"><div><label>시간</label><input id="f-time" type="time" value="${esc(draft&&draft.time||'09:00')}"></div>
     <div><label>분류</label><select id="f-cat">${CATS.map(c=>`<option>${esc(c)}</option>`).join('')}</select></div></div>
     <div><label>일정 내용</label><input id="f-title" placeholder="예: 타이파 빌리지 점심" value="${esc(draft&&draft.title||'')}"></div>
-    <div class="frow"><div><label>비용 (${esc(t.cur)})</label><input id="f-cost" type="number" inputmode="decimal" placeholder="0"></div>
-    <div><label>원화 환산</label><div class="krwprev" id="f-prev">₩0</div></div></div>
-    <p class="hint">${esc(rateLine(t))} 기준으로 환산합니다.</p>
+    <div class="frow"><div><label>비용 (${esc(isDomestic(t)?'원':t.cur)})</label><input id="f-cost" type="number" inputmode="decimal" placeholder="0"></div>${isDomestic(t)?'':`
+    <div><label>원화 환산</label><div class="krwprev" id="f-prev">₩0</div></div>`}</div>
+    ${isDomestic(t)?'<p class="hint">원화(₩)로 그대로 적으면 됩니다.</p>':`<p class="hint">${esc(rateLine(t))} 기준으로 환산합니다.</p>`}
     <div class="fbtns"><button type="button" class="btn ghost tiny" data-act="cancel">취소</button><button type="submit" class="btn tiny">일정 추가</button></div>
   </form>`;
 }
@@ -1850,7 +1870,7 @@ function renderPlan(){
   if(!headEl||!listEl) return;
   if(!t){
     headEl.innerHTML=''; if(extraEl) extraEl.innerHTML=''; if(bannerEl) bannerEl.innerHTML='';
-    listEl.innerHTML=`<div class="empty"><b>여행을 하나 만들어 주세요</b>+ 새 여행을 누르면 도시 · 기간 · 통화를 넣고 바로 일정을 짤 수 있어요.</div>`;
+    listEl.innerHTML=`<div class="empty"><b>여행을 하나 만들어 주세요</b>+ 새 여행을 누르면 국내·국외와 도시만 넣고 바로 일정을 짤 수 있어요.</div>`;
     renderPlanSide(null);
     return;
   }
@@ -1861,7 +1881,9 @@ function renderPlan(){
       <button class="btn ghost tiny" data-act="addspot">+ 스팟</button>
       <button class="btn tiny" data-act="addplan">+ 플랜 추가</button>
     </div>
-    <p class="ratehint">비용은 <b>${esc(rateLine(t))}</b> 기준으로 환산 · <button data-act="editrate" type="button">환율 수정</button></p>`;
+    ${isDomestic(t)
+      ? `<p class="ratehint">비용은 <b>원화(₩)</b>로 그대로 표시돼요</p>`
+      : `<p class="ratehint">비용은 <b>${esc(rateLine(t))}</b> 기준으로 환산 · <button data-act="editrate" type="button">환율 수정</button></p>`}`;
   listEl.innerHTML=plans.length
     ? plans.map(p=>planFolderHTML(t,p)).join('')
     : `<div class="empty"><b>플랜이 없어요</b>“+ 플랜 추가”로 여행 계획을 하나 만들어 보세요.</div>`;
@@ -2278,7 +2300,7 @@ function walletHTML(t,scope,w){
   const rows=w.uses.map(u=>`<li class="wuse">
       <span class="wd">${esc(shortDate(u.date))}</span>
       <span class="wt">${esc(u.title||'사용')}${u.memo?`<i>${esc(u.memo)}</i>`:''}</span>
-      <span class="wa"><b>-${esc(nf(u.amt,(Number(u.amt)%1)?2:0))}</b><em>${esc(fmtKRW(toKRW(t,u.amt)))}</em></span>
+      <span class="wa"><b>-${esc(nf(u.amt,(Number(u.amt)%1)?2:0))}</b>${isDomestic(t)?'':`<em>${esc(fmtKRW(toKRW(t,u.amt)))}</em>`}</span>
       <button class="x" data-act="wusedel" data-item="${esc(u.id)}" aria-label="사용 내역 삭제">✕</button>
     </li>`).join('');
   return `<div class="wallet">
@@ -2289,22 +2311,22 @@ function walletHTML(t,scope,w){
       </div>
     </div>
     <div class="wbal">
-      <div class="wl">남은 잔액 · ${esc(t.cur)}</div>
-      <p class="wv${left<0?' neg':''}">${esc(nf(left,dec))}<small>${esc(t.cur)}</small></p>
-      <div class="wk">≈ ${esc(fmtKRW(toKRW(t,left)))}</div>
+      <div class="wl">남은 잔액 · ${esc(isDomestic(t)?'원':t.cur)}</div>
+      <p class="wv${left<0?' neg':''}">${esc(nf(left,dec))}<small>${esc(isDomestic(t)?'원':t.cur)}</small></p>
+      ${isDomestic(t)?'':`<div class="wk">≈ ${esc(fmtKRW(toKRW(t,left)))}</div>`}
       <div class="bar" style="margin-top:9px"><i style="width:${pct}%${left<0?';background:var(--danger)':''}"></i></div>
-      <div class="wbars"><span>환전 <b>${esc(nf(w.base))}</b></span><span>사용 <b>${esc(nf(w.spent))}</b></span><span>${pct}% 사용</span></div>
+      <div class="wbars"><span>${isDomestic(t)?'준비':'환전'} <b>${esc(nf(w.base))}</b></span><span>사용 <b>${esc(nf(w.spent))}</b></span><span>${pct}% 사용</span></div>
     </div>
     <form class="wbaseform" data-form="wbase">
-      <label>환전 총액</label>
-      <input id="f-wbase" type="number" step="any" inputmode="decimal" value="${w.base?esc(String(w.base)):''}" placeholder="${esc(t.cur)}">
+      <label>${isDomestic(t)?'준비한 금액':'환전 총액'}</label>
+      <input id="f-wbase" type="number" step="any" inputmode="decimal" value="${w.base?esc(String(w.base)):''}" placeholder="${esc(isDomestic(t)?'원':t.cur)}">
       <button class="btn tiny" type="submit">저장</button>
     </form>
     ${rows?`<ul class="wuses">${rows}</ul>`:`<div class="wempty">${scope==='ours'?'우리 지갑은 함께 쓰는 사람 모두가 보고 고칠 수 있어요. ':'내 지갑은 나만 쓰는 돈이에요. '}현지에서 쓴 내역을 넣으면 잔액이 자동으로 줄어요.</div>`}
     <form class="wform" data-form="wuse">
       <div class="wrow"><div><label>날짜</label><input id="f-wdate" type="date" value="${esc(defaultUseDate(t))}"></div>
       <div><label>항목</label><input id="f-wtitle" placeholder="예: 택시비"></div></div>
-      <div class="wrow2"><div><label>금액 (${esc(t.cur)})</label><input id="f-wamt" type="number" step="any" inputmode="decimal" placeholder="0"></div>
+      <div class="wrow2"><div><label>금액 (${esc(isDomestic(t)?'원':t.cur)})</label><input id="f-wamt" type="number" step="any" inputmode="decimal" placeholder="0"></div>
       <div><label>메모</label><input id="f-wmemo" placeholder="선택"></div></div>
       <div class="fbtns"><button class="btn tiny" type="submit">사용 내역 추가</button></div>
     </form>
@@ -2378,18 +2400,18 @@ function renderBudget(){
   const w=walletData(t,scope);
   $('#panel-budget').innerHTML=`
     <div class="panelhead"><h2>예산<small>BUDGET · ${esc(t.cur)}</small></h2>
-      <div class="headtools"><button class="btn ghost tiny" data-act="editrate">환율 수정</button></div></div>
+      ${isDomestic(t)?'':`<div class="headtools"><button class="btn ghost tiny" data-act="editrate">환율 수정</button></div>`}</div>
     <div class="seg"><span class="lbl">기준 플랜</span>${plans.map(p=>`<button type="button" class="${plan&&p.id===plan.id?'on':''}" data-act="bplan" data-plan="${esc(p.id)}">${esc(p.name)}</button>`).join('')}</div>
     <div class="budgetgrid">
       <div class="receipt">
         <div class="rhead"><span>Estimated total</span><span>${esc(plan?plan.name:'')}</span></div>
         <p class="rtotal">${esc(fmtKRW(totalKRW))}<small>원</small></p>
-        <div class="rsub"><span>1인당 <b>${esc(fmtKRW(per))}</b></span><span>현지 통화 <b>${esc(fmtCur(t,totalLoc))}</b></span><span>${esc(t.travelers)}명</span></div>
+        <div class="rsub"><span>1인당 <b>${esc(fmtKRW(per))}</b></span>${isDomestic(t)?'':`<span>현지 통화 <b>${esc(fmtCur(t,totalLoc))}</b></span>`}<span>${esc(t.travelers)}명</span></div>
         <div class="rline"></div>
         ${cats}
         <div class="rline"></div>
-        <div class="rrow"><span class="n">환율</span><span class="v">${esc(rateLine(t))}</span></div>
-        <p class="note">기준일 2026-12-17 · 여행별 환율은 “환율 수정”에서 단위(1 · 100 · 1,000)까지 바꿀 수 있어요.</p>
+        ${isDomestic(t)?'':`<div class="rrow"><span class="n">환율</span><span class="v">${esc(rateLine(t))}</span></div>
+        <p class="note">기준일 2026-12-17 · 여행별 환율은 “환율 수정”에서 단위(1 · 100 · 1,000)까지 바꿀 수 있어요.</p>`}
       </div>
       <div>
         ${walletHTML(t,scope,w)}
@@ -2766,6 +2788,544 @@ function doReset(ask){
   });
 })();
 
+/* ═══ 국내/국외 · 도시 사전 · 편명(항공사) 연동 · 항공 일시 ↔ 여행 날짜 ═══
+   - 폼에서 영문명 · 국가/공항 코드 · 국기 입력칸을 없애고 한글 도시명만 받는다.
+   - 도시명으로 공항 코드·영문명·국기·추천 통화/단위를 내부 사전에서 찾아 붙인다.
+   - 사전에 없으면 공항 코드 없이 도시명만 표시한다.
+   - 편명 앞 두 글자로 항공사 이름을 표시하고, 네이버/구글 검색 링크를 붙인다.
+   - 출국편 출발(도착) 일시 · 귀국편 도착(출발) 일시로 여행 시작일·종료일·박/일 수를 맞춘다. */
+
+const CITY_DICT = {
+  /* ── 국내 ── */
+  '제주':     {en:'JEJU', code:'CJU', flag:'🇰🇷', cur:'KRW', unit:1, from:'GMP', dom:true},
+  '제주도':   {en:'JEJU', code:'CJU', flag:'🇰🇷', cur:'KRW', unit:1, from:'GMP', dom:true},
+  '서귀포':   {en:'SEOGWIPO', code:'CJU', flag:'🇰🇷', cur:'KRW', unit:1, from:'GMP', dom:true},
+  '부산':     {en:'BUSAN', code:'PUS', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '김해':     {en:'GIMHAE', code:'PUS', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '서울':     {en:'SEOUL', code:'SEL', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '인천':     {en:'INCHEON', code:'ICN', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '강릉':     {en:'GANGNEUNG', code:'KAG', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '여수':     {en:'YEOSU', code:'RSU', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '대구':     {en:'DAEGU', code:'TAE', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '청주':     {en:'CHEONGJU', code:'CJJ', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '광주':     {en:'GWANGJU', code:'KWJ', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '무안':     {en:'MUAN', code:'MWX', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '포항':     {en:'POHANG', code:'KPO', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '원주':     {en:'WONJU', code:'WJU', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '사천':     {en:'SACHEON', code:'HIN', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '진주':     {en:'JINJU', code:'HIN', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '군산':     {en:'GUNSAN', code:'KUV', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '속초':     {en:'SOKCHO', code:'YNY', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '양양':     {en:'YANGYANG', code:'YNY', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '경주':     {en:'GYEONGJU', code:'', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '전주':     {en:'JEONJU', code:'', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '춘천':     {en:'CHUNCHEON', code:'', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '가평':     {en:'GAPYEONG', code:'', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '통영':     {en:'TONGYEONG', code:'', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+  '거제':     {en:'GEOJE', code:'', flag:'🇰🇷', cur:'KRW', unit:1, dom:true},
+
+  /* ── 일본 ── */
+  '도쿄':     {en:'TOKYO', code:'NRT', flag:'🇯🇵', cur:'JPY', unit:100},
+  '나리타':   {en:'NARITA', code:'NRT', flag:'🇯🇵', cur:'JPY', unit:100},
+  '하네다':   {en:'HANEDA', code:'HND', flag:'🇯🇵', cur:'JPY', unit:100},
+  '오사카':   {en:'OSAKA', code:'KIX', flag:'🇯🇵', cur:'JPY', unit:100},
+  '후쿠오카': {en:'FUKUOKA', code:'FUK', flag:'🇯🇵', cur:'JPY', unit:100},
+  '교토':     {en:'KYOTO', code:'KIX', flag:'🇯🇵', cur:'JPY', unit:100},
+  '삿포로':   {en:'SAPPORO', code:'CTS', flag:'🇯🇵', cur:'JPY', unit:100},
+  '오키나와': {en:'OKINAWA', code:'OKA', flag:'🇯🇵', cur:'JPY', unit:100},
+  '나고야':   {en:'NAGOYA', code:'NGO', flag:'🇯🇵', cur:'JPY', unit:100},
+  '오카야마': {en:'OKAYAMA', code:'OKJ', flag:'🇯🇵', cur:'JPY', unit:100},
+  '히로시마': {en:'HIROSHIMA', code:'HIJ', flag:'🇯🇵', cur:'JPY', unit:100},
+  '센다이':   {en:'SENDAI', code:'SDJ', flag:'🇯🇵', cur:'JPY', unit:100},
+  '구마모토': {en:'KUMAMOTO', code:'KMJ', flag:'🇯🇵', cur:'JPY', unit:100},
+  '가고시마': {en:'KAGOSHIMA', code:'KOJ', flag:'🇯🇵', cur:'JPY', unit:100},
+  '니가타':   {en:'NIIGATA', code:'KIJ', flag:'🇯🇵', cur:'JPY', unit:100},
+  '시즈오카': {en:'SHIZUOKA', code:'FSZ', flag:'🇯🇵', cur:'JPY', unit:100},
+  '마쓰야마': {en:'MATSUYAMA', code:'MYJ', flag:'🇯🇵', cur:'JPY', unit:100},
+  '다카마쓰': {en:'TAKAMATSU', code:'TAK', flag:'🇯🇵', cur:'JPY', unit:100},
+
+  /* ── 중화권 ── */
+  '마카오':   {en:'MACAU', code:'MAC', flag:'🇲🇴', cur:'MOP', unit:1},
+  '홍콩':     {en:'HONG KONG', code:'HKG', flag:'🇭🇰', cur:'HKD', unit:1},
+  '타이베이': {en:'TAIPEI', code:'TPE', flag:'🇹🇼', cur:'TWD', unit:1},
+  '가오슝':   {en:'KAOHSIUNG', code:'KHH', flag:'🇹🇼', cur:'TWD', unit:1},
+  '타이중':   {en:'TAICHUNG', code:'RMQ', flag:'🇹🇼', cur:'TWD', unit:1},
+  '상하이':   {en:'SHANGHAI', code:'PVG', flag:'🇨🇳', cur:'CNY', unit:1},
+  '베이징':   {en:'BEIJING', code:'PEK', flag:'🇨🇳', cur:'CNY', unit:1},
+  '칭다오':   {en:'QINGDAO', code:'TAO', flag:'🇨🇳', cur:'CNY', unit:1},
+  '다롄':     {en:'DALIAN', code:'DLC', flag:'🇨🇳', cur:'CNY', unit:1},
+  '선전':     {en:'SHENZHEN', code:'SZX', flag:'🇨🇳', cur:'CNY', unit:1},
+  '광저우':   {en:'GUANGZHOU', code:'CAN', flag:'🇨🇳', cur:'CNY', unit:1},
+  '청두':     {en:'CHENGDU', code:'CTU', flag:'🇨🇳', cur:'CNY', unit:1},
+
+  /* ── 동남아시아 ── */
+  '다낭':     {en:'DA NANG', code:'DAD', flag:'🇻🇳', cur:'VND', unit:1000},
+  '나트랑':   {en:'NHA TRANG', code:'CXR', flag:'🇻🇳', cur:'VND', unit:1000},
+  '하노이':   {en:'HANOI', code:'HAN', flag:'🇻🇳', cur:'VND', unit:1000},
+  '호치민':   {en:'HO CHI MINH', code:'SGN', flag:'🇻🇳', cur:'VND', unit:1000},
+  '호이안':   {en:'HOI AN', code:'DAD', flag:'🇻🇳', cur:'VND', unit:1000},
+  '푸꾸옥':   {en:'PHU QUOC', code:'PQC', flag:'🇻🇳', cur:'VND', unit:1000},
+  '방콕':     {en:'BANGKOK', code:'BKK', flag:'🇹🇭', cur:'THB', unit:1},
+  '치앙마이': {en:'CHIANG MAI', code:'CNX', flag:'🇹🇭', cur:'THB', unit:1},
+  '푸켓':     {en:'PHUKET', code:'HKT', flag:'🇹🇭', cur:'THB', unit:1},
+  '싱가포르': {en:'SINGAPORE', code:'SIN', flag:'🇸🇬', cur:'SGD', unit:1},
+  '쿠알라룸푸르': {en:'KUALA LUMPUR', code:'KUL', flag:'🇲🇾', cur:'MYR', unit:1},
+  '코타키나발루': {en:'KOTA KINABALU', code:'BKI', flag:'🇲🇾', cur:'MYR', unit:1},
+  '발리':     {en:'BALI', code:'DPS', flag:'🇮🇩', cur:'IDR', unit:100},
+  '자카르타': {en:'JAKARTA', code:'CGK', flag:'🇮🇩', cur:'IDR', unit:100},
+  '세부':     {en:'CEBU', code:'CEB', flag:'🇵🇭', cur:'PHP', unit:1},
+  '마닐라':   {en:'MANILA', code:'MNL', flag:'🇵🇭', cur:'PHP', unit:1},
+  '보라카이': {en:'BORACAY', code:'MPH', flag:'🇵🇭', cur:'PHP', unit:1},
+  '클락':     {en:'CLARK', code:'CRK', flag:'🇵🇭', cur:'PHP', unit:1},
+  '프놈펜':   {en:'PHNOM PENH', code:'PNH', flag:'🇰🇭', cur:'USD', unit:1},
+  '시엠립':   {en:'SIEM REAP', code:'REP', flag:'🇰🇭', cur:'USD', unit:1},
+  '양곤':     {en:'YANGON', code:'RGN', flag:'🇲🇲', cur:'USD', unit:1},
+
+  /* ── 미주 · 오세아니아 · 중동 ── */
+  '괌':       {en:'GUAM', code:'GUM', flag:'🇬🇺', cur:'USD', unit:1},
+  '사이판':   {en:'SAIPAN', code:'SPN', flag:'🇲🇵', cur:'USD', unit:1},
+  '하와이':   {en:'HAWAII', code:'HNL', flag:'🇺🇸', cur:'USD', unit:1},
+  '호놀룰루': {en:'HONOLULU', code:'HNL', flag:'🇺🇸', cur:'USD', unit:1},
+  '뉴욕':     {en:'NEW YORK', code:'JFK', flag:'🇺🇸', cur:'USD', unit:1},
+  '로스앤젤레스': {en:'LOS ANGELES', code:'LAX', flag:'🇺🇸', cur:'USD', unit:1},
+  '샌프란시스코': {en:'SAN FRANCISCO', code:'SFO', flag:'🇺🇸', cur:'USD', unit:1},
+  '시카고':   {en:'CHICAGO', code:'ORD', flag:'🇺🇸', cur:'USD', unit:1},
+  '라스베이거스': {en:'LAS VEGAS', code:'LAS', flag:'🇺🇸', cur:'USD', unit:1},
+  '시애틀':   {en:'SEATTLE', code:'SEA', flag:'🇺🇸', cur:'USD', unit:1},
+  '밴쿠버':   {en:'VANCOUVER', code:'YVR', flag:'🇨🇦', cur:'CAD', unit:1},
+  '토론토':   {en:'TORONTO', code:'YYZ', flag:'🇨🇦', cur:'CAD', unit:1},
+  '시드니':   {en:'SYDNEY', code:'SYD', flag:'🇦🇺', cur:'AUD', unit:1},
+  '멜버른':   {en:'MELBOURNE', code:'MEL', flag:'🇦🇺', cur:'AUD', unit:1},
+  '브리즈번': {en:'BRISBANE', code:'BNE', flag:'🇦🇺', cur:'AUD', unit:1},
+  '오클랜드': {en:'AUCKLAND', code:'AKL', flag:'🇳🇿', cur:'NZD', unit:1},
+  '두바이':   {en:'DUBAI', code:'DXB', flag:'🇦🇪', cur:'AED', unit:1},
+  '이스탄불': {en:'ISTANBUL', code:'IST', flag:'🇹🇷', cur:'TRY', unit:1},
+  '카이로':   {en:'CAIRO', code:'CAI', flag:'🇪🇬', cur:'USD', unit:1},
+  '몰디브':   {en:'MALDIVES', code:'MLE', flag:'🇲🇻', cur:'USD', unit:1},
+
+  /* ── 유럽 ── */
+  '파리':     {en:'PARIS', code:'CDG', flag:'🇫🇷', cur:'EUR', unit:1},
+  '런던':     {en:'LONDON', code:'LHR', flag:'🇬🇧', cur:'GBP', unit:1},
+  '로마':     {en:'ROME', code:'FCO', flag:'🇮🇹', cur:'EUR', unit:1},
+  '밀라노':   {en:'MILAN', code:'MXP', flag:'🇮🇹', cur:'EUR', unit:1},
+  '베네치아': {en:'VENICE', code:'VCE', flag:'🇮🇹', cur:'EUR', unit:1},
+  '바르셀로나': {en:'BARCELONA', code:'BCN', flag:'🇪🇸', cur:'EUR', unit:1},
+  '마드리드': {en:'MADRID', code:'MAD', flag:'🇪🇸', cur:'EUR', unit:1},
+  '암스테르담': {en:'AMSTERDAM', code:'AMS', flag:'🇳🇱', cur:'EUR', unit:1},
+  '프랑크푸르트': {en:'FRANKFURT', code:'FRA', flag:'🇩🇪', cur:'EUR', unit:1},
+  '뮌헨':     {en:'MUNICH', code:'MUC', flag:'🇩🇪', cur:'EUR', unit:1},
+  '베를린':   {en:'BERLIN', code:'BER', flag:'🇩🇪', cur:'EUR', unit:1},
+  '빈':       {en:'VIENNA', code:'VIE', flag:'🇦🇹', cur:'EUR', unit:1},
+  '비엔나':   {en:'VIENNA', code:'VIE', flag:'🇦🇹', cur:'EUR', unit:1},
+  '프라하':   {en:'PRAGUE', code:'PRG', flag:'🇨🇿', cur:'CZK', unit:100},
+  '부다페스트': {en:'BUDAPEST', code:'BUD', flag:'🇭🇺', cur:'HUF', unit:100},
+  '리스본':   {en:'LISBON', code:'LIS', flag:'🇵🇹', cur:'EUR', unit:1},
+  '브뤼셀':   {en:'BRUSSELS', code:'BRU', flag:'🇧🇪', cur:'EUR', unit:1},
+  '취리히':   {en:'ZURICH', code:'ZRH', flag:'🇨🇭', cur:'CHF', unit:100},
+  '스톡홀름': {en:'STOCKHOLM', code:'ARN', flag:'🇸🇪', cur:'SEK', unit:100},
+  '코펜하겐': {en:'COPENHAGEN', code:'CPH', flag:'🇩🇰', cur:'DKK', unit:100},
+  '오슬로':   {en:'OSLO', code:'OSL', flag:'🇳🇴', cur:'NOK', unit:100},
+  '헬싱키':   {en:'HELSINKI', code:'HEL', flag:'🇫🇮', cur:'EUR', unit:1},
+  '더블린':   {en:'DUBLIN', code:'DUB', flag:'🇮🇪', cur:'EUR', unit:1},
+  '아테네':   {en:'ATHENS', code:'ATH', flag:'🇬🇷', cur:'EUR', unit:1},
+  '모스크바': {en:'MOSCOW', code:'SVO', flag:'🇷🇺', cur:'RUB', unit:100}
+};
+
+/* 편명 앞 두 글자 → 항공사 */
+const AIRLINES = {
+  KE:'대한항공', OZ:'아시아나항공', '7C':'제주항공', LJ:'진에어', TW:'티웨이항공', BX:'에어부산', ZE:'이스타항공',
+  RS:'에어서울', RF:'에어로케이', YP:'에어프레미아', '4L':'에어로케이',
+  NX:'에어마카오', NH:'ANA', JL:'JAL', MM:'피치항공', GK:'젯스타재팬', '6J':'솔라시드항공',
+  CX:'캐세이퍼시픽', UO:'홍콩익스프레스', HX:'홍콩항공', HB:'그레이터베이항공',
+  SQ:'싱가포르항공', TR:'스쿠트', VN:'베트남항공', VJ:'비엣젯항공', QH:'뱀부항공',
+  TG:'타이항공', FD:'에어아시아', AK:'에어아시아', 'D7':'에어아시아 X', MH:'말레이시아항공',
+  '5J':'세부퍼시픽', PR:'필리핀항공', '2P':'필리핀에어아시아', GA:'가루다인도네시아', '8B':'트랜스누사',
+  CI:'중화항공', BR:'에바항공', IT:'타이거항공 타이완', '3K':'젯스타아시아',
+  MU:'중국동방항공', CZ:'중국남방항공', CA:'중국국제항공', '3U':'쓰촨항공', '9C':'스프링항공',
+  HA:'하와이안항공', UA:'유나이티드항공', DL:'델타항공', AA:'아메리칸항공', AC:'에어캐나다',
+  QF:'콴타스', NZ:'에어뉴질랜드', EK:'에미레이트항공', QR:'카타르항공', TK:'터키항공', EY:'에티하드항공',
+  LH:'루프트한자', AF:'에어프랑스', KL:'KLM', BA:'영국항공', IB:'이베리아항공', LX:'스위스항공',
+  AZ:'ITA항공', SK:'스칸디나비아항공', AY:'핀에어', OS:'오스트리아항공', OK:'체코항공', LO:'LOT폴란드항공'
+};
+
+/* ── 국내/국외 판정 ── */
+function tripRegion(t){
+  if(!t) return 'intl';
+  if(t.region==='domestic'||t.region==='intl') return t.region;
+  return String(t.cur||'').toUpperCase()==='KRW'?'domestic':'intl';
+}
+function isDomestic(t){ return !!t && tripRegion(t)==='domestic'; }
+
+/* 국내 여행은 언제나 1 KRW = 1원 */
+function rate(t){ if(isDomestic(t)) return 1; const r=Number(t&&t.rate); return isFinite(r)&&r>0?r:1; }
+function rateUnit(t){ if(isDomestic(t)) return 1; const u=Number(t&&t.rateUnit); return isFinite(u)&&u>0?u:1; }
+function toKRW(t,cost){ if(isDomestic(t)) return Number(cost)||0; return (Number(cost)||0)/rateUnit(t)*rate(t); }
+function fmtCur(t,n){ if(isDomestic(t)) return '₩'+nf(n||0); return ((t&&t.cur)||'')+' '+nf(n||0); }
+function rateLine(t){
+  if(isDomestic(t)) return '원화 (KRW)';
+  const cur=(t&&t.cur)||'';
+  return cur?(unitLabel(t)+' '+cur+' = '+nf(rate(t),2)+'원'):'통화 미지정';
+}
+
+/* ── 도시 사전 ── */
+function normCity(s){ return String(s||'').replace(/\s+/g,'').toLowerCase(); }
+function lookupCity(name){
+  const q=normCity(name); if(!q) return null;
+  if(Object.prototype.hasOwnProperty.call(CITY_DICT,q)) return CITY_DICT[q];
+  let best=null, bk=0;
+  Object.keys(CITY_DICT).forEach(function(k){
+    if(k.length<=bk) return;
+    if(q.indexOf(k.toLowerCase())>=0){ best=CITY_DICT[k]; bk=k.length; }
+  });
+  return best;
+}
+function cityHintText(name, region){
+  const v=String(name||'').trim();
+  const dom=region==='domestic';
+  if(!v) return dom?'도시 이름만 넣으면 돼요 · 예: 제주, 부산':'도시 이름만 넣으면 돼요 · 예: 오사카, 다낭';
+  const hit=lookupCity(v);
+  if(!hit) return '사전에 없는 도시예요 · 공항 코드 없이 도시명만 표시돼요';
+  const parts=[];
+  if(hit.flag) parts.push(hit.flag);
+  if(hit.en) parts.push(hit.en);
+  if(hit.code) parts.push('공항 '+hit.code);
+  if(dom||hit.dom) parts.push('국내 · 원화(₩)');
+  else if(hit.cur&&hit.cur!=='KRW') parts.push('추천 통화 '+hit.cur+(hit.unit>1?' '+nf(hit.unit):''));
+  return parts.join(' · ');
+}
+
+/* ── 편명 → 항공사 ── */
+function airCodeOf(no){
+  const s=String(no||'').trim().toUpperCase();
+  const m=/^([A-Z0-9]{2})\s*\d/.exec(s);
+  return m?m[1]:'';
+}
+function airlineOf(no){ const c=airCodeOf(no); return (c&&AIRLINES[c])||''; }
+function airlineHintText(no){
+  const v=String(no||'').trim(); if(!v) return '';
+  const c=airCodeOf(v); if(!c) return '';
+  const nm=AIRLINES[c];
+  return nm?('✈ '+nm+' ('+c+')'):('항공사 목록에 없는 코드예요 ('+c+') · 옆 링크로 운항 정보를 확인하세요');
+}
+function flightSearchHref(no, engine){
+  const q=String(no||'').replace(/\s+/g,'').toUpperCase();
+  const query=q?(q+' 운항 시간'):'항공편 운항 시간 조회';
+  if(engine==='google') return 'https://www.google.com/search?q='+encodeURIComponent(query);
+  return 'https://search.naver.com/search.naver?query='+encodeURIComponent(query);
+}
+
+/* ── 날짜 · 항공 일시 연동 ── */
+function dtDate(v){
+  const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(v||''));
+  return m?m[1]+'-'+m[2]+'-'+m[3]:'';
+}
+function tripDatesFromFlights(out,ret){
+  const o=out||{}, r=ret||{};
+  return {start:dtDate(o.dep)||dtDate(o.arr)||'', end:dtDate(r.arr)||dtDate(r.dep)||''};
+}
+function nightsBetween(start,end){
+  if(!start||!end) return 0;
+  const a=new Date(start+'T00:00:00'), b=new Date(end+'T00:00:00');
+  const n=Math.round((b-a)/86400000);
+  return n>0?n:0;
+}
+function hasFlightInfo(t){
+  const o=(t&&t.out)||{}, r=(t&&t.ret)||{};
+  return !!(o.no||o.dep||o.arr||r.no||r.dep||r.arr);
+}
+function dateSumHTML(start,end){
+  if(!start&&!end) return '날짜 미정 · 항공 일시를 넣으면 자동으로 계산돼요';
+  if(!start||!end) return esc((start||'?')+' – '+(end||'?'))+' · 시작일·종료일을 모두 채우면 박 수가 계산돼요';
+  const n=nightsBetween(start,end);
+  return '<b>'+n+'박 '+(n+1)+'일</b> · 1일차~'+(n+1)+'일차 · '+esc(start.replace(/-/g,'.'))+' – '+esc(end.slice(5).replace(/-/g,'.'));
+}
+
+/* ── 보딩패스 · 항공편 줄 (국내/코드 없음 대응) ── */
+function flightRows(t){
+  const one=(kind,label)=>{
+    const f=t[kind]||{};
+    const d=fmtFlight(f.dep), a=fmtFlight(f.arr);
+    const seg=(x,w)=>x
+      ? `<span class="pseg"><span class="d">${esc(x.md)}</span><span class="t">${esc(x.hm)}</span><span class="w">${w}</span></span>`
+      : `<span class="pseg miss">일시 미입력</span>`;
+    const air=airlineOf(f.no);
+    return `<div class="pfl${kind==='ret'?' ret':''}">
+      <b class="pk">${label}</b><span class="dot">·</span>
+      ${seg(d,'출발')}<span class="par">→</span>${seg(a,'도착')}
+      ${f.no?`<span class="pno">${esc(f.no)}${air?`<em>${esc(air)}</em>`:''}</span>`:''}
+    </div>`;
+  };
+  const hasOut=!!(t.out&&(t.out.no||t.out.dep||t.out.arr));
+  const hasRet=!!(t.ret&&(t.ret.no||t.ret.dep||t.ret.arr));
+  if(!hasOut&&!hasRet) return '';
+  return `<div class="pflights">${hasOut?one('out','출국편'):''}${hasRet?one('ret','귀국편'):''}</div>`;
+}
+
+function renderPass(){
+  const el=$('#pass'), t=activeTrip();
+  if(!t){
+    el.innerHTML=`<div class="pass-main"><div class="empty"><b>아직 여행이 없어요</b>+ 새 여행으로 국내·국외와 도시, 날짜를 넣으면 일정 · 지도 · 예산이 함께 열립니다.</div></div>`;
+    return;
+  }
+  const del = draft&&draft.type==='deltrip';
+  const dom = isDomestic(t);
+  const from = String(t.from||'').trim();
+  const code = String(t.code||'').trim();
+  const fr = flightRows(t);
+  el.innerHTML=`
+    <div class="pass-main">
+      <div class="pass-row">
+        ${(from&&code)?`<span class="pcode">${esc(from)}</span><span class="parrow"><span>✈</span></span>`:''}
+        ${code?`<span class="pcode">${esc(code)}</span>`:''}
+        <div class="stamp"><b>${esc(nightsLabel(t))}</b><small>${esc((t.start||'').replace(/-/g,'.')||'DATE TBD')}</small></div>
+      </div>
+      <p class="pass-city">${esc(t.name)}${t.en?`<em>${esc(t.en)}</em>`:''}${dom?'<span class="ptagdom">국내</span>':''}</p>
+      ${fr}
+      <div class="pass-fields">
+        <div class="pfields">
+          <div><label>기간</label><b>${esc(dateRange(t))}</b></div>
+          <div><label>인원</label><b>${esc(t.pax||(t.travelers+'명'))}</b></div>
+          ${dom?'':`<div class="cur"><label>통화 · 환율</label><b>${esc(rateLine(t))}</b></div>`}
+        </div>
+      </div>
+    </div>
+    <div class="pass-stub">
+      <div><div class="gatelabel">Plans</div><div class="gatenum">${plansFor(t.id).length}</div></div>
+      <div class="barcode" aria-hidden="true"></div>
+      <div class="passact">
+        ${del?`<button class="iconbtn" data-act="deltrip-ok" style="border-color:var(--danger);color:var(--danger)">삭제</button><button class="iconbtn" data-act="cancel">취소</button>`
+             :`<button class="iconbtn" data-act="edittrip">수정</button><button class="iconbtn" data-act="deltrip">삭제</button>`}
+      </div>
+    </div>
+    <span class="notch n1"></span><span class="notch n2"></span>`;
+}
+
+/* ── 새 여행 · 여행 수정 폼 ── */
+let TF=null;
+
+function tripFormValues(x, isNew){
+  const out=(x&&x.out)||{}, ret=(x&&x.ret)||{};
+  return {
+    region: isNew ? 'intl' : tripRegion(x),
+    name: (x&&x.name)||'',
+    travelers: (x&&x.travelers)||2,
+    pax: isNew ? '성인 2' : ((x&&x.pax)||''),
+    start: (x&&x.start)||'', end: (x&&x.end)||'',
+    cur: isNew ? '' : ((x&&x.cur)||''),
+    rateUnit: isNew ? 1 : rateUnit(x),
+    rate: isNew ? '' : ((x&&x.rate)||''),
+    out:{no:out.no||'',dep:out.dep||'',arr:out.arr||''},
+    ret:{no:ret.no||'',dep:ret.dep||'',arr:ret.arr||''}
+  };
+}
+
+function tripFormHTML(x, isNew, t){
+  const v = TF || tripFormValues(x, isNew);
+  TF = null;
+  const region = v.region==='domestic'?'domestic':'intl';
+  const dom = region==='domestic';
+  const o = v.out||{}, r = v.ret||{};
+  const outno = o.no||'', retno = r.no||'';
+  const cur = dom ? '' : String(v.cur||'').toUpperCase();
+  const unit = dom ? 1 : (Number(v.rateUnit)||1);
+  const ratev = dom ? '' : (v.rate==null?'':v.rate);
+  const start = v.start||'', end = v.end||'';
+  const hint = cityHintText(v.name, region);
+  const perTxt = (cur && Number(ratev)>0) ? nf(Number(ratev)/unit,2) : '—';
+  const places = region==='domestic'?'예: 제주, 부산':'예: 오사카, 다낭';
+  const noPh = dom?'예: 7C121':'예: KE703';
+  return `<h3>${isNew?'새 여행':'여행 수정'}</h3>
+    <form data-form="trip" data-id="${isNew?'':esc(t?t.id:'')}">
+      <div class="regionseg" role="group" aria-label="국내 · 국외 선택">
+        <button type="button" class="${dom?'':'on'}" data-act="tripregion" data-region="intl" aria-pressed="${dom?'false':'true'}">🌏 국외</button>
+        <button type="button" class="${dom?'on':''}" data-act="tripregion" data-region="domestic" aria-pressed="${dom?'true':'false'}">🇰🇷 국내</button>
+      </div>
+      <input type="hidden" id="f-region" value="${region}">
+      <div class="grid2">
+        <div class="full"><label>도시명</label>
+          <input id="f-name" value="${esc(v.name||'')}" placeholder="${places}" autocomplete="off" required>
+          <div class="cityhint${lookupCity(v.name)?' ok':''}" id="f-cityhint">${esc(hint)}</div>
+        </div>
+        <div><label>인원</label><input id="f-travelers" type="number" min="1" step="1" value="${esc(v.travelers||1)}"></div>
+        <div><label>인원 설명</label><input id="f-pax" value="${esc(v.pax||'')}" placeholder="성인 2 · 아동 1"></div>
+      </div>
+      <div class="flightset">
+        <h4>출국편 · OUTBOUND<span class="fopt">선택 · 편명을 넣으면 항공사 자동 표시</span></h4>
+        <div class="grid2">
+          <div class="full"><label>편명</label>
+            <div class="flinerow">
+              <input id="f-outno" value="${esc(outno)}" placeholder="${noPh}" autocomplete="off" autocapitalize="characters">
+              <a class="flink" id="f-outlink" href="${esc(flightSearchHref(outno,'naver'))}" target="_blank" rel="noopener">네이버 ↗</a>
+              <a class="flink" id="f-outlink-g" href="${esc(flightSearchHref(outno,'google'))}" target="_blank" rel="noopener">구글 ↗</a>
+            </div>
+            <div class="airhint${airlineOf(outno)?' ok':''}" id="f-outair">${esc(airlineHintText(outno))}</div>
+          </div>
+          <div><label>출발 일시</label><input id="f-outdep" type="datetime-local" value="${esc(o.dep||'')}"></div>
+          <div><label>도착 일시</label><input id="f-outarr" type="datetime-local" value="${esc(o.arr||'')}"></div>
+        </div>
+      </div>
+      <div class="flightset ret">
+        <h4>귀국편 · RETURN<span class="fopt">선택</span></h4>
+        <div class="grid2">
+          <div class="full"><label>편명</label>
+            <div class="flinerow">
+              <input id="f-retno" value="${esc(retno)}" placeholder="${noPh}" autocomplete="off" autocapitalize="characters">
+              <a class="flink" id="f-retlink" href="${esc(flightSearchHref(retno,'naver'))}" target="_blank" rel="noopener">네이버 ↗</a>
+              <a class="flink" id="f-retlink-g" href="${esc(flightSearchHref(retno,'google'))}" target="_blank" rel="noopener">구글 ↗</a>
+            </div>
+            <div class="airhint${airlineOf(retno)?' ok':''}" id="f-retair">${esc(airlineHintText(retno))}</div>
+          </div>
+          <div><label>출발 일시</label><input id="f-retdep" type="datetime-local" value="${esc(r.dep||'')}"></div>
+          <div><label>도착 일시</label><input id="f-retarr" type="datetime-local" value="${esc(r.arr||'')}"></div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div><label>여행 시작일</label><input id="f-start" type="date" value="${esc(start)}"></div>
+        <div><label>여행 종료일</label><input id="f-end" type="date" value="${esc(end)}"></div>
+        <div class="full"><div class="datesum" id="f-datesum">${dateSumHTML(start,end)}</div></div>
+      </div>
+      ${dom?`<p class="hint" style="margin-top:8px">국내 여행은 원화(₩)로만 계산돼요 · 통화·환율은 넣지 않아도 됩니다. 항공편은 선택이라 날짜만 넣어도 돼요.</p>`
+      :`<div class="grid2" style="margin-top:9px">
+        <div><label>현지 통화</label><input id="f-cur" value="${esc(cur)}" placeholder="JPY / VND / USD" maxlength="4" style="text-transform:uppercase" autocomplete="off"></div>
+        <div><label>환율 기준 단위</label><select id="f-rateunit">${unitOptions(cur,unit)}</select></div>
+        <div class="full"><label>원화 환율 (<span id="f-unitlbl">${esc(nf(unit))}</span> <span id="f-curlbl">${esc(cur)}</span> = 원)</label>
+          <input id="f-rate" type="number" step="any" inputmode="decimal" value="${esc(ratev)}" placeholder="예: 900"></div>
+      </div>
+      <div class="rateline">1 <span id="f-curlbl2">${esc(cur)}</span> = <b id="f-per">${esc(perTxt)}</b>원</div>
+      <p class="hint" style="margin-top:8px">도시명을 넣으면 추천 통화·단위가 자동으로 채워져요. 항공 일시를 넣으면 여행 날짜와 몇 박 며칠이 자동으로 맞춰집니다.</p>`}
+      <div class="fbtns"><button type="button" class="btn ghost tiny" data-act="closedrawer">취소</button><button type="submit" class="btn tiny">${isNew?'여행 만들기':'저장'}</button></div>
+    </form>`;
+}
+
+/* 폼에 입력된 값을 현재 상태로 읽기 (국내/국외 토글 때 다시 그리며 값 유지) */
+function captureTripForm(){
+  const gv=id=>{ const e=$('#'+id); return e?String(e.value==null?'':e.value):''; };
+  return {
+    region: gv('f-region')==='domestic'?'domestic':'intl',
+    name: gv('f-name'),
+    travelers: Number(gv('f-travelers'))||1,
+    pax: gv('f-pax'),
+    start: gv('f-start'), end: gv('f-end'),
+    cur: gv('f-cur').toUpperCase(),
+    rateUnit: Number(gv('f-rateunit'))||1,
+    rate: gv('f-rate'),
+    out:{no:gv('f-outno').toUpperCase(),dep:gv('f-outdep'),arr:gv('f-outarr')},
+    ret:{no:gv('f-retno').toUpperCase(),dep:gv('f-retdep'),arr:gv('f-retarr')}
+  };
+}
+
+function _tfEl(id){ return $('#'+id); }
+
+/* 입력 중 실시간 연동: 도시명 → 통화/힌트, 편명 → 항공사/링크, 항공 일시 → 여행 날짜 */
+function tripFormInput(id, value){
+  const el=_tfEl(id);
+  const v=value===undefined?(el?String(el.value||''):''):String(value==null?'':value);
+  if(id==='f-name'){
+    const regEl=_tfEl('f-region');
+    const region=(regEl&&String(regEl.value||'')==='domestic')?'domestic':'intl';
+    const hit=lookupCity(v);
+    const h=_tfEl('f-cityhint');
+    if(h){ h.textContent=cityHintText(v, region); h.className='cityhint'+(hit?' ok':''); }
+    if(hit && region!=='domestic' && hit.cur && hit.cur!=='KRW'){
+      const ci=_tfEl('f-cur'); if(ci) ci.value=hit.cur;
+      const sel=_tfEl('f-rateunit'); if(sel) sel.value=String(hit.unit||suggestUnit(hit.cur));
+      const l1=_tfEl('f-curlbl'); if(l1) l1.textContent=hit.cur;
+      const l2=_tfEl('f-curlbl2'); if(l2) l2.textContent=hit.cur;
+      const l3=_tfEl('f-unitlbl'); if(l3) l3.textContent=nf(hit.unit||1);
+      updatePerRow();
+    }
+    return;
+  }
+  if(id==='f-outno'||id==='f-retno'){
+    const k=id==='f-outno'?'out':'ret';
+    const no=v.trim().toUpperCase();
+    const hint=_tfEl('f-'+k+'air');
+    if(hint){ hint.textContent=airlineHintText(no); hint.className='airhint'+(airlineOf(no)?' ok':''); }
+    const a1=_tfEl('f-'+k+'link'); if(a1&&a1.setAttribute) a1.setAttribute('href', flightSearchHref(no,'naver'));
+    const a2=_tfEl('f-'+k+'link-g'); if(a2&&a2.setAttribute) a2.setAttribute('href', flightSearchHref(no,'google'));
+    return;
+  }
+  if(id==='f-outdep'||id==='f-outarr'||id==='f-retdep'||id==='f-retarr'||id==='f-start'||id==='f-end'){
+    const gv=k=>{ const e=_tfEl(k); return e?String(e.value||''):''; };
+    const outdep=id==='f-outdep'?v:gv('f-outdep');
+    const outarr=id==='f-outarr'?v:gv('f-outarr');
+    const retdep=id==='f-retdep'?v:gv('f-retdep');
+    const retarr=id==='f-retarr'?v:gv('f-retarr');
+    const fd=tripDatesFromFlights({dep:outdep,arr:outarr},{dep:retdep,arr:retarr});
+    let start=id==='f-start'?v:gv('f-start');
+    let end=id==='f-end'?v:gv('f-end');
+    if(fd.start){ start=fd.start; const s=_tfEl('f-start'); if(s) s.value=start; }
+    if(fd.end){ end=fd.end; const e=_tfEl('f-end'); if(e) e.value=end; }
+    const sum=_tfEl('f-datesum'); if(sum) sum.innerHTML=dateSumHTML(start,end);
+    return;
+  }
+}
+
+function tripFormCurChange(value){
+  const cur=String(value||'').trim().toUpperCase();
+  const u=cur?suggestUnit(cur):1;
+  const sel=_tfEl('f-rateunit'); if(sel) sel.value=String(u);
+  [['f-curlbl'],['f-curlbl2']].forEach(function(p){ const e=_tfEl(p[0]); if(e) e.textContent=cur; });
+  const l1=_tfEl('f-unitlbl'); if(l1) l1.textContent=nf(u);
+  updatePerRow();
+}
+
+/* 여행 저장 */
+function submitTrip(val){
+  const t=curTrip();
+  const name=val('f-name');
+  if(!name){ toast('도시명을 넣어 주세요'); return; }
+  const region=val('f-region')==='domestic'?'domestic':'intl';
+  const dom=region==='domestic';
+  const out={no:String(val('f-outno')||'').toUpperCase(),dep:val('f-outdep'),arr:val('f-outarr')};
+  const ret={no:String(val('f-retno')||'').toUpperCase(),dep:val('f-retdep'),arr:val('f-retarr')};
+  const fd=tripDatesFromFlights(out,ret);
+  const start=fd.start||val('f-start');
+  const end=fd.end||val('f-end');
+  const nights=nightsBetween(start,end);
+  const travelers=Math.max(1,Number(val('f-travelers'))||1);
+  let cur='KRW', ru=1, r=1;
+  if(!dom){
+    cur=(val('f-cur')||'KRW').toUpperCase();
+    ru=Number(val('f-rateunit'))||1; if(UNITS.indexOf(ru)<0) ru=1;
+    r=Number(val('f-rate'))>0?Number(val('f-rate')):1;
+  }
+  const hit=lookupCity(name);
+  const prev=(drawer==='edit'&&t)?t:{};
+  const en=(hit&&hit.en)?hit.en:(prev.en||'');
+  const code=hit?(hit.code||''):(prev.code||'');
+  const flag=(hit&&hit.flag)?hit.flag:(dom?'🇰🇷':'🌍');
+  const from=dom?((hit&&hit.from)||''):'ICN';
+  const obj={name,en,code,flag,from,region,start,end,travelers,
+    pax:val('f-pax')||(travelers+'명'),cur,rateUnit:ru,rate:r,out,ret,dayCount:nights+1};
+  if(drawer==='new'){
+    const id=uid('t-');
+    writeKey('trip.'+id,Object.assign({id,route:[],legs:[]},obj));
+    const pid=uid('p-');
+    writeKey('plan.'+pid,{id:pid,trip:id,name:'플랜 A',tag:'',dayCount:obj.dayCount,route:[],legs:[],custom:true});
+    UI.active=id; UI.open.plans[pid]=true; UI.open.days[pid+':1']=true; UI.mapPlan[id]=pid;
+  } else if(t){
+    writeKey('trip.'+t.id,Object.assign({},t,obj,{route:t.route,legs:t.legs}));
+  }
+  TF=null; drawer=null; draft=null; saveUI(); refresh(); toast('여행 정보를 저장했어요');
+}
+
+/* 폼 실시간 이벤트 */
+document.addEventListener('input',function(e){
+  const id=e&&e.target&&e.target.id; if(!id) return;
+  if(id==='f-name'||id==='f-outno'||id==='f-retno'||id==='f-outdep'||id==='f-outarr'||id==='f-retdep'||id==='f-retarr'||id==='f-start'||id==='f-end'){
+    tripFormInput(id, e.target.value);
+  }
+});
+document.addEventListener('change',function(e){
+  const id=e&&e.target&&e.target.id; if(!id) return;
+  if(id==='f-cur') tripFormCurChange(e.target.value);
+  else if(id==='f-rateunit') updatePerRow();
+  else if(id==='f-outdep'||id==='f-outarr'||id==='f-retdep'||id==='f-retarr'||id==='f-start'||id==='f-end'){
+    tripFormInput(id, e.target.value);
+  }
+});
+
 function renderDrawer(){
   const el=$('#drawer'), t=activeTrip();
   if(!drawer){ el.hidden=true; el.innerHTML='';
@@ -2841,48 +3401,8 @@ function renderDrawer(){
     return;
   }
   const isNew = drawer==='new';
-  const x = isNew
-    ? {name:'',en:'',code:'',flag:'🌍',start:'',end:'',travelers:2,pax:'성인 2',cur:'',rateUnit:1,rate:'',out:null,ret:null}
-    : (t||{});
-  const o=(x.out||{}), r=(x.ret||{});
-  el.innerHTML=`<h3>${isNew?'새 여행':'여행 수정'}</h3>
-    <form data-form="trip" data-id="${isNew?'':esc(t?t.id:'')}">
-      <div class="grid2">
-        <div><label>도시명</label><input id="f-name" value="${esc(x.name||'')}" placeholder="예: 오사카" required></div>
-        <div><label>영문명</label><input id="f-en" value="${esc(x.en||'')}" placeholder="OSAKA"></div>
-        <div><label>공항/도시 코드</label><input id="f-code" value="${esc(x.code||'')}" placeholder="KIX" maxlength="4" style="text-transform:uppercase"></div>
-        <div><label>국기 이미지</label><input id="f-flag" value="${esc(x.flag||'🌍')}" maxlength="4"></div>
-        <div><label>시작일</label><input id="f-start" type="date" value="${esc(x.start||'')}"></div>
-        <div><label>종료일</label><input id="f-end" type="date" value="${esc(x.end||'')}"></div>
-        <div><label>인원</label><input id="f-travelers" type="number" min="1" step="1" value="${esc(x.travelers||1)}"></div>
-        <div><label>인원 설명</label><input id="f-pax" value="${esc(x.pax||'')}" placeholder="성인 2 · 아동 1"></div>
-      </div>
-      <div class="flightset">
-        <h4>출국편 · OUTBOUND</h4>
-        <div class="grid2">
-          <div><label>편명</label><input id="f-outno" value="${esc(o.no||'')}" placeholder="NX825"></div>
-          <div><label>출발</label><input id="f-outdep" type="datetime-local" value="${esc(o.dep||'')}"></div>
-          <div><label>도착</label><input id="f-outarr" type="datetime-local" value="${esc(o.arr||'')}"></div>
-        </div>
-      </div>
-      <div class="flightset ret">
-        <h4>귀국편 · RETURN</h4>
-        <div class="grid2">
-          <div><label>편명</label><input id="f-retno" value="${esc(r.no||'')}" placeholder="NX826"></div>
-          <div><label>출발</label><input id="f-retdep" type="datetime-local" value="${esc(r.dep||'')}"></div>
-          <div><label>도착</label><input id="f-retarr" type="datetime-local" value="${esc(r.arr||'')}"></div>
-        </div>
-      </div>
-      <div class="grid2">
-        <div><label>현지 통화</label><input id="f-cur" value="${esc(x.cur||'')}" placeholder="MOP / JPY / VND" maxlength="4" style="text-transform:uppercase"></div>
-        <div><label>환율 기준 단위</label><select id="f-rateunit">${unitOptions(x.cur,rateUnit(x))}</select></div>
-        <div class="full"><label>원화 환율 (<span id="f-unitlbl">${esc(nf(rateUnit(x)))}</span> <span id="f-curlbl">${esc(x.cur||'')}</span> = 원)</label>
-          <input id="f-rate" type="number" step="any" inputmode="decimal" value="${esc(x.rate||'')}"></div>
-      </div>
-      <div class="rateline">1 <span id="f-curlbl2">${esc(x.cur||'')}</span> = <b id="f-per">${esc(nf(rate(x)/rateUnit(x),2))}</b>원</div>
-      <p class="hint" style="margin-top:8px">현지 통화와 환율을 넣으면 일정 비용이 원화로 자동 환산됩니다. 단위는 그 나라에서 보통 쓰는 값으로 — 일본 100엔, 베트남 1,000동. 항공 일시는 보딩패스에 그대로 표시돼요.</p>
-      <div class="fbtns"><button type="button" class="btn ghost tiny" data-act="closedrawer">취소</button><button type="submit" class="btn tiny">${isNew?'여행 만들기':'저장'}</button></div>
-    </form>`;
+  const x = isNew ? tripFormValues(null, true) : (t||{});
+  el.innerHTML = tripFormHTML(x, isNew, t);
 }
 
 function renderPanel(){
@@ -3167,6 +3687,11 @@ function perform(act,g){
       const id=g('data-item'); if(!id) break;
       writeKey('paid.'+id,{id,deleted:true}); draft=null; refresh(); toast('결제 내역을 지웠어요'); break; }
     case 'install': openInstall(); break;
+    case 'tripregion': {
+      const st=captureTripForm();
+      st.region=g('data-region')==='domestic'?'domestic':'intl';
+      TF=st; renderDrawer();
+      break; }
     case 'help': openHelp(); break;
     case 'closehelp': closeHelp(); break;
     case 'helpstart':
@@ -3223,32 +3748,7 @@ function performSubmit(kind,f,val){
     UI.open.plans[id]=true; UI.mapPlan[t.id]=id;
     draft=null; saveUI(); refresh(); toast(name+'을 만들었어요'); return;
   }
-  if(kind==='trip'){
-    const name=val('f-name');
-    if(!name){ toast('도시명을 넣어 주세요'); return; }
-    const start=val('f-start'), end=val('f-end');
-    let nights=0;
-    if(start&&end){ const a=new Date(start+'T00:00:00'), b=new Date(end+'T00:00:00'); nights=Math.round((b-a)/86400000); }
-    const travelers=Math.max(1,Number(val('f-travelers'))||1);
-    const cur=(val('f-cur')||'KRW').toUpperCase();
-    const ru=Number(val('f-rateunit'))||1;
-    const obj={name,en:val('f-en').toUpperCase(),code:val('f-code').toUpperCase(),flag:val('f-flag')||'🌍',
-      start,end,travelers,pax:val('f-pax')||(travelers+'명'),cur,rateUnit:(UNITS.indexOf(ru)>=0?ru:1),
-      rate:Number(val('f-rate'))||1,
-      out:{no:val('f-outno'),dep:val('f-outdep'),arr:val('f-outarr')},
-      ret:{no:val('f-retno'),dep:val('f-retdep'),arr:val('f-retarr')},
-      dayCount:(nights>0?nights+1:1)};
-    if(drawer==='new'){
-      const id=uid('t-');
-      writeKey('trip.'+id,Object.assign({id,route:[],legs:[]},obj));
-      const pid=uid('p-');
-      writeKey('plan.'+pid,{id:pid,trip:id,name:'플랜 A',tag:'',dayCount:obj.dayCount,route:[],legs:[],custom:true});
-      UI.active=id; UI.open.plans[pid]=true; UI.open.days[pid+':1']=true; UI.mapPlan[id]=pid;
-    } else if(t){
-      writeKey('trip.'+t.id,Object.assign({},t,obj,{route:t.route,legs:t.legs}));
-    }
-    drawer=null; draft=null; saveUI(); refresh(); toast('여행 정보를 저장했어요'); return;
-  }
+  if(kind==='trip'){ submitTrip(val); return; }
   if(kind==='rate'){
     if(!t) return;
     const cur=(val('f-rcur')||t.cur||'KRW').toUpperCase();
