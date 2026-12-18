@@ -2600,7 +2600,6 @@ function confirmHTML(){
     +'<button class="btn tiny danger" type="button" data-act="resetok">지우기</button>'
     +'<button class="btn tiny ghost" type="button" data-act="resetcancel">취소</button></div>';
 }
-function resetCountHTML(n,unit){ return n?('<b>'+nf(n)+'</b>'+unit):'비어 있어요'; }
 
 function renderReset(){
   const el=$('#resetBody'); if(!el) return;
@@ -2633,19 +2632,19 @@ function renderReset(){
   /* 탭별 */
   h+='<section class="rsec">'
     +'<h4>탭별 초기화 <span class="rwho">'+esc(t.name)+'</span></h4>'
-    +'<div class="rrow"><div class="rrowt"><b>일정</b><span>'+resetCountHTML(items.length,'개')+' · 플랜 '+plans.length+'개(플랜은 남겨요)</span></div>'
+    +'<div class="rrow"><div class="rrowt"><b>일정</b><span>'+(items.length?('<b>'+nf(items.length)+'</b>개 · '):'')+'플랜 '+plans.length+'개(플랜은 남겨요)</span></div>'
       +(items.length?'<button class="btn tiny ghost" type="button" data-act="resetask" data-kind="tab" data-tab="plan">비우기</button>':'<span class="rnone">비울 내용 없음</span>')+'</div>'
     +(isAsk('tab',{tab:'plan'})?confirmHTML():'')
-    +'<div class="rrow"><div class="rrowt"><b>지도 · 스팟</b><span>'+resetCountHTML(spots.length,'곳')+' · 일차 지정·이동 비용도 함께</span></div>'
+    +'<div class="rrow"><div class="rrowt"><b>지도 · 스팟</b><span>'+(spots.length?('<b>'+nf(spots.length)+'</b>곳 · '):'')+'일차 지정·이동 비용도 함께</span></div>'
       +(spots.length?'<button class="btn tiny ghost" type="button" data-act="resetask" data-kind="tab" data-tab="map">비우기</button>':'<span class="rnone">비울 내용 없음</span>')+'</div>'
     +(isAsk('tab',{tab:'map'})?confirmHTML():'')
-    +'<div class="rrow"><div class="rrowt"><b>코스</b><span>'+resetCountHTML(courses.length,'개')+' · 내가 저장한 코스</span></div>'
+    +'<div class="rrow"><div class="rrowt"><b>코스</b><span>'+(courses.length?('<b>'+nf(courses.length)+'</b>개 · '):'')+'내가 저장한 코스</span></div>'
       +(courses.length?'<button class="btn tiny ghost" type="button" data-act="resetask" data-kind="tab" data-tab="course">비우기</button>':'<span class="rnone">비울 내용 없음</span>')+'</div>'
     +(isAsk('tab',{tab:'course'})?confirmHTML():'')
     +'<div class="rrow"><div class="rrowt"><b>예산 · 지갑</b><span>지갑 사용 '+nf(uses.length)+'건 · 결제 '+nf(paid.length)+'건 · 환전 '+esc(fmtCur(t,wbase))+'</span></div>'
       +((uses.length||paid.length||wbase)?'<button class="btn tiny ghost" type="button" data-act="resetask" data-kind="tab" data-tab="budget">비우기</button>':'<span class="rnone">비울 내용 없음</span>')+'</div>'
     +(isAsk('tab',{tab:'budget'})?confirmHTML():'')
-    +'<div class="rrow"><div class="rrowt"><b>준비물</b><span>'+resetCountHTML(prep.length,'개')+' · 체크 표시도 함께</span></div>'
+    +'<div class="rrow"><div class="rrowt"><b>준비물</b><span>'+(prep.length?('<b>'+nf(prep.length)+'</b>개 · '):'')+'체크 표시도 함께</span></div>'
       +(prep.length?'<button class="btn tiny ghost" type="button" data-act="resetask" data-kind="tab" data-tab="prep">비우기</button>':'<span class="rnone">비울 내용 없음</span>')+'</div>'
     +(isAsk('tab',{tab:'prep'})?confirmHTML():'')
     +'</section>';
@@ -2657,7 +2656,7 @@ function renderReset(){
   } else {
     plans.forEach(function(p){
       const its=itemsFor(p.id);
-      h+='<div class="rrow"><div class="rrowt"><b>'+esc(p.name)+'</b><span>'+resetCountHTML(its.length,'개 일정')+'</span></div>'
+      h+='<div class="rrow"><div class="rrowt"><b>'+esc(p.name)+'</b><span>'+(its.length?('<b>'+nf(its.length)+'</b>개 일정'):'일정 없음')+'</span></div>'
         +(its.length?'<button class="btn tiny ghost" type="button" data-act="resetask" data-kind="plan" data-plan="'+esc(p.id)+'">폴더 비우기</button>':'')
         +'<button class="btn tiny ghost rdel" type="button" data-act="resetask" data-kind="delplan" data-plan="'+esc(p.id)+'">플랜 삭제</button></div>'
       +(isAsk('plan',{plan:p.id})?confirmHTML():'')
