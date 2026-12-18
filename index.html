@@ -5,13 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>어디든 여행 플래너 — 여행 일정·지도·예산 한 화면</title>
 <meta name="description" content="어디든 여행 플래너 — 도시·기간·통화만 넣으면 일정, 인터랙티브 지도 동선, 추천 코스, 예산·지갑, 준비물까지 한 화면에서 정리되는 무료 여행 플래너.">
-<meta name="keywords" content="여행 플래너, 여행 일정, 여행 지도, 동선, 여행 예산, 준비물, 마카오, 도쿄, 다낭">
+<meta name="keywords" content="여행 플래너, 여행 일정, 여행 지도, 동선, 여행 예산, 준비물">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="어디든 여행 플래너">
-<meta property="og:title" content="어디든 여행 플래너">
-<meta property="og:description" content="여행별 일정·지도 동선·코스·예산·지갑·준비물을 한 화면에서. 설치 없이 브라우저에서 바로.">
+<meta property="og:title" content="어디든 여행 플래너 — 여행 일정·지도·예산 한 화면">
+<meta property="og:description" content="도시와 기간, 통화만 넣으면 일정·지도 동선·코스·예산·지갑·준비물이 한 화면에. 설치 없이 브라우저에서 바로, 무료.">
+<meta property="og:url" content="https://jungdonghwan-sys.github.io/world-trip--planner/">
+<meta property="og:image" content="https://jungdonghwan-sys.github.io/world-trip--planner/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="어디든 여행 플래너">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="어디든 여행 플래너">
+<meta name="twitter:description" content="도시와 기간, 통화만 넣으면 일정·지도 동선·예산·준비물이 한 화면에. 무료 여행 플래너.">
+<meta name="twitter:image" content="https://jungdonghwan-sys.github.io/world-trip--planner/icon-512.png">
 <meta name="format-detection" content="telephone=no">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -874,6 +882,123 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .top .tabs{margin:0 -16px}
 }
 
+/* ══════════════════════════════════════════════════════════════
+   6. 테스터용 빈 상태 · 도움말 · 초기화
+   ══════════════════════════════════════════════════════════════ */
+body.no-trips .stripwrap,
+body.no-trips .tabs,
+body.no-trips #pass,
+body.no-trips #main{display:none}
+
+/* 헤더 버튼 (도움말 · 초기화 · 설치) */
+.top .installbtn.helpbtn{margin-left:auto}
+.top .helpbtn ~ .installbtn{margin-left:0}
+.top .installbtn .ib{opacity:.8;font-size:12px}
+
+/* ── 웰컴 (여행 0개) ── */
+.welcome{margin:10px 16px 6px;display:grid;gap:12px}
+.wcard{position:relative;background:var(--card);border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow);
+  padding:22px 20px 18px;overflow:hidden;
+  background-image:radial-gradient(120% 80% at 100% -10%, rgba(193,135,28,.13), transparent 62%)}
+.wtop{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.weyebrow{font-family:var(--label);font-size:10.5px;letter-spacing:2.2px;text-transform:uppercase;color:var(--ink2);font-weight:600}
+.wstamp{margin-left:auto;font-family:var(--label);font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--stamp);
+  border:1.5px solid var(--stamp);border-radius:999px;padding:3px 9px;transform:rotate(-4deg);opacity:.9;white-space:nowrap}
+.wcard h2{font-size:24px;line-height:1.25;letter-spacing:-.02em}
+.wlead{margin:8px 0 0;font-size:13.5px;line-height:1.62;color:var(--ink2)}
+.wlead b{color:var(--ink);font-weight:700}
+.wcta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.wprimary{padding:12px 20px;font-size:15px;border-radius:12px;box-shadow:0 12px 22px -16px rgba(36,48,57,.9)}
+.wghost{padding:12px 16px;font-size:14px;border-radius:12px;background:transparent}
+.wnote{margin:11px 0 0;font-size:11.5px;color:var(--ink2)}
+.wsteps{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.wsteps li{display:flex;gap:9px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:11px 12px}
+.wsteps .n{width:22px;height:22px;border-radius:50%;background:var(--paper2);border:1px solid var(--line2);color:var(--ink2);
+  display:grid;place-items:center;font-family:var(--label);font-size:11.5px;flex:0 0 auto;margin-top:1px}
+.wsteps b{display:block;font-size:13px;line-height:1.3}
+.wsteps .d{display:block;font-size:11px;color:var(--ink2);line-height:1.35;margin-top:2px}
+
+/* ── 도움말 시트 ── */
+.helpsheet,.resetsheet{max-width:660px;max-height:min(88vh,800px);display:flex;flex-direction:column;
+  padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.helpbody,.resetbody{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 2px 4px;margin:0 -2px}
+.helplead{margin:0 0 6px;padding:9px 11px;border:1px dashed var(--line2);border-radius:10px;background:var(--paper);
+  font-size:12px;line-height:1.55;color:var(--ink2)}
+.hstep{padding:12px 0;border-top:1px solid var(--line)}
+.hstep h4{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:15.5px;margin:0 0 6px}
+.hstep h4 .n{width:23px;height:23px;border-radius:50%;background:var(--stamp);color:#fff;display:grid;place-items:center;
+  font-family:var(--label);font-size:12px;flex:0 0 auto}
+.hstep p{margin:0 0 6px;font-size:12.5px;line-height:1.62;color:var(--ink2)}
+.hstep b,.hstep em{color:var(--ink);font-style:normal;font-weight:700}
+.hstep ul{margin:2px 0 4px;padding-left:15px;font-size:12.5px;line-height:1.6;color:var(--ink2)}
+.hstep li{margin:3px 0}
+.kbd{display:inline-block;border:1px solid var(--line2);background:var(--paper);border-radius:5px;padding:0 5px;
+  font-size:11.5px;font-weight:700;color:var(--ink);white-space:nowrap;line-height:1.7}
+.hnote{margin-top:12px;border:1px dashed var(--line2);border-radius:12px;background:var(--paper);padding:11px 12px;display:grid;gap:7px}
+.hnote h4{margin:0;font-family:var(--label);font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--stamp)}
+.hnote p{margin:0;font-size:12px;line-height:1.6;color:var(--ink2)}
+.hnote .kbd{background:var(--card)}
+
+/* ── 초기화 시트 ── */
+.rlead{margin:0 0 10px;font-size:12.5px;line-height:1.55;color:var(--ink2)}
+.rlead b{color:var(--danger)}
+.rsec{border-top:1px solid var(--line);padding:12px 0 4px}
+.rsec:first-of-type{border-top:none;padding-top:0}
+.rsec h4{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:var(--serif);font-size:15px;margin:0 0 4px}
+.rwho{font-family:var(--label);font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--sea);
+  border:1px solid var(--sea);border-radius:999px;padding:1px 7px}
+.rhint{margin:0 0 8px;font-size:11.5px;line-height:1.5;color:var(--ink2)}
+.rhint b{color:var(--ink)}
+.rbtns{display:flex;gap:7px;flex-wrap:wrap}
+.rrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px dotted var(--line);padding:8px 0}
+.rrow:first-of-type{border-top:none}
+.rrowt{flex:1;min-width:150px;line-height:1.35}
+.rrowt b{display:block;font-size:13px}
+.rrowt span{display:block;font-size:11px;color:var(--ink2);margin-top:1px}
+.rrowt span b{display:inline;font-family:var(--mono);font-size:11px;color:var(--ink);font-weight:500}
+.rnone{font-size:11px;color:var(--ink2);opacity:.7;white-space:nowrap}
+.btn.danger{background:var(--danger);border-color:var(--danger);color:#fff}
+.btn.ghost.rdel{color:var(--danger);border-color:var(--danger);opacity:.9}
+.rconfirm{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 8px;padding:8px 10px;border-radius:10px;
+  background:rgba(184,69,44,.08);border:1px solid var(--danger)}
+.rconfirm span{flex:1;min-width:130px;font-size:11.5px;color:var(--danger);font-weight:600}
+.rdays{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:0 0 8px}
+.rdlbl{font-family:var(--label);font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink2)}
+.rdchip{border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:600;color:var(--ink2)}
+.rdchip em{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--sea);margin-left:2px}
+.rdchip.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.rdchip.on em{color:var(--sun)}
+.dayfoot .spacer{flex:1}
+
+@media (hover:hover){
+  .wprimary:hover,.wghost:hover{filter:brightness(1.05)}
+  .rdchip:hover{border-color:var(--ink2);color:var(--ink)}
+  .rrowt .btn:hover{background:var(--paper2)}
+}
+
+/* ── 7. 넓은 화면 보정 ── */
+@media (min-width:900px){
+  .welcome{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:16px;align-items:start;margin:16px 0 6px}
+  .wsteps{align-content:start}
+  .wcard{padding:26px 26px 22px}
+  .wcard h2{font-size:28px}
+  .helpsheet,.resetsheet{max-height:min(84vh,820px)}
+  .sheetpanel.helpsheet,.sheetpanel.resetsheet{border-radius:16px}
+}
+@media (max-width:560px){
+  .wcard{padding:18px 16px 16px;border-radius:16px}
+  .wcard h2{font-size:21px}
+  .wsteps{grid-template-columns:1fr 1fr}
+  .wsteps li{padding:9px 10px}
+  .wprimary{flex:1 1 100%;justify-content:center;text-align:center}
+  .wghost{flex:1 1 100%;text-align:center}
+  .helpsheet,.resetsheet{max-height:92vh}
+}
+@media (max-width:520px){
+  .top .installbtn.helpbtn,.top .installbtn.resetbtn{padding:6px 9px}
+  .top .installbtn.helpbtn span:not(.ib),.top .installbtn.resetbtn span:not(.ib){display:none}
+}
+
 </style>
 </head>
 <body>
@@ -884,6 +1009,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
       <h1>어디든 여행 플래너</h1>
       <p>TRIP JOURNAL &amp; BOARDING PASS</p>
     </div>
+    <button class="installbtn helpbtn" id="btnHelp" type="button" data-act="help" aria-label="도움말 · 처음 세팅 방법"><span class="ib">?</span><span>도움말</span></button>
+    <button class="installbtn resetbtn" id="btnReset" type="button" data-act="reset" aria-label="초기화"><span class="ib">↺</span><span>초기화</span></button>
     <button class="installbtn" id="btnInstall" type="button" aria-label="홈 화면에 추가"><span class="ib">📲</span><span>설치</span></button>
     <nav class="tabs" id="tabs" aria-label="여행 플래너 탭">
       <button class="tab on" data-tab="plan" type="button">일정</button>
@@ -900,6 +1027,25 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   </div>
 
   <section class="drawer" id="drawer" hidden aria-live="polite"></section>
+
+  <section class="welcome" id="welcome" hidden aria-label="시작하기">
+    <div class="wcard">
+      <div class="wtop"><span class="weyebrow">Welcome aboard</span><span class="wstamp">테스터용</span></div>
+      <h2>첫 여행을 만들어 보세요</h2>
+      <p class="wlead">도시와 기간, 현지 통화만 넣으면 <b>일정 · 지도 동선 · 예산 · 준비물</b>이 한 화면에 열려요. 예시 여행은 모두 비워 두었으니 직접 하나씩 만들어 보세요.</p>
+      <div class="wcta">
+        <button class="btn wprimary" type="button" data-act="newtrip">+ 새 여행 만들기</button>
+        <button class="btn ghost wghost" type="button" data-act="help">? 처음 세팅 방법 보기</button>
+      </div>
+      <p class="wnote">1분이면 첫 여행이 열려요 · 입력한 내용은 이 브라우저에만 저장돼요</p>
+    </div>
+    <ol class="wsteps">
+      <li><span class="n">1</span><div><b>여행 만들기</b><span class="d">도시 · 기간 · 항공 일시 · 통화</span></div></li>
+      <li><span class="n">2</span><div><b>스팟 &amp; 지도</b><span class="d">장소 검색으로 지도에 핀</span></div></li>
+      <li><span class="n">3</span><div><b>일정 &amp; 플랜</b><span class="d">플랜 A/B · 원화 자동 환산</span></div></li>
+      <li><span class="n">4</span><div><b>지갑 &amp; 준비물</b><span class="d">환전 · 사용 내역 · 체크리스트</span></div></li>
+    </ol>
+  </section>
 
   <section class="pass" id="pass" aria-label="선택한 여행"></section>
 
@@ -948,8 +1094,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   </main>
 
   <footer class="foot">
-    <span>환율 기준일 2026-12-17 · 여행별로 직접 고칠 수 있어요</span>
-    <span>지도 © OpenStreetMap 기여자 · 일정은 이 브라우저에만 저장돼요 · <button class="linkish" data-act="install" type="button" style="font-size:11px">홈 화면에 추가</button></span>
+    <span>지도 © OpenStreetMap 기여자 · 환율은 여행마다 직접 넣고 고칠 수 있어요</span>
+    <span>입력한 내용은 이 브라우저에만 저장돼요 · <button class="linkish" data-act="help" type="button" style="font-size:11px">도움말</button> · <button class="linkish" data-act="reset" type="button" style="font-size:11px">초기화</button> · <button class="linkish" data-act="install" type="button" style="font-size:11px">홈 화면에 추가</button></span>
   </footer>
 </div>
 <div class="toast" id="toast" hidden></div>
@@ -972,299 +1118,106 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   </div>
 </div>
 
+<div class="sheet" id="helpSheet" hidden>
+  <div class="sheetpanel helpsheet" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="sheethead">
+      <h3 id="helpTitle">처음 세팅하는 방법</h3>
+      <button class="x" data-act="closehelp" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="helpbody">
+      <p class="helplead">테스터용 공백 버전이에요. 예시 여행은 모두 비워 두었어요. 아래 순서대로 하면 1분 안에 첫 여행이 열립니다.</p>
+
+      <section class="hstep">
+        <h4><span class="n">1</span>새 여행 만들기</h4>
+        <p>상단 <span class="kbd">+ 새 여행</span>(첫 화면에서는 <span class="kbd">+ 새 여행 만들기</span>)을 누르고 <b>도시명 · 영문명 · 공항 코드</b>(예: KIX) <b>· 기간 · 인원</b>을 넣어요.</p>
+        <p><b>출국편 · 귀국편</b>의 편명과 출발·도착 일시를 넣으면 위쪽 보딩패스에 그대로 표시돼요. 아직 비행기를 안 샜다면 비워 두어도 됩니다.</p>
+        <p><b>현지 통화와 환율</b>이 모든 비용 계산의 기준이에요. 그 나라에서 보통 쓰는 단위로 넣으세요.</p>
+        <ul>
+          <li>일본 — 통화 <em>JPY</em> · 단위 <em>100</em> · 환율 <em>950</em> → 100엔 = 950원</li>
+          <li>베트남 — <em>VND</em> · 단위 <em>1,000</em> · 환율 <em>55</em> → 1,000동 = 55원</li>
+          <li>대만 — <em>TWD</em> · 단위 <em>1</em> · 환율 <em>43</em> → 1대만달러 = 43원</li>
+        </ul>
+        <p>저장하면 <b>플랜 A</b>와 1일차가 자동으로 생겨요. 위쪽 여행 칩을 누르면 여행을 바꿀 수 있어요.</p>
+      </section>
+
+      <section class="hstep">
+        <h4><span class="n">2</span>스팟 &amp; 지도 세팅</h4>
+        <p>일정·지도 탭의 <span class="kbd">+ 스팟</span>에서 장소 이름(예: 성 바울 성당, Tsukiji Outer Market)을 검색하고 결과를 고르면 미리보기 지도에 핀이 찍혀요.</p>
+        <p><b>핀을 끌어</b> 위치를 미세 조정한 뒤 <span class="kbd">지도에 추가</span>를 누르면 그날 동선에 들어갑니다. 검색이 안 되는 곳은 구글 지도 링크나 <em>22.1987, 113.5439</em> 같은 좌표를 붙여넣어도 돼요.</p>
+        <ul>
+          <li>넣을 일차를 고르면 그날 동선에만 표시되고, 나중에 스팟 카드의 일차 버튼으로 바꿀 수 있어요.</li>
+          <li>지도 탭에서 일차별 핀·이동 거리·동선을 보고, <span class="kbd">전체 보기</span>로 한 번에 볼 수 있어요.</li>
+          <li>핀이 많으면 지도 옆·아래 목록에서 골라도 같은 스팟이 열립니다.</li>
+        </ul>
+      </section>
+
+      <section class="hstep">
+        <h4><span class="n">3</span>일정 &amp; 플랜 폴더</h4>
+        <p>일정 탭에서 플랜 폴더를 눌러 펼치고, 날짜 줄을 눌러 그날을 펼친 뒤 <span class="kbd">+ 일정 추가</span>를 누르세요. 시간 · 분류 · 내용 · 비용을 넣으면 현지 통화가 <b>원화로 자동 환산</b>돼요.</p>
+        <ul>
+          <li>계획을 나눠 볼 때는 <span class="kbd">+ 플랜 추가</span>로 <b>플랜 B</b>를 만들고, 폴더마다 다른 코스를 담아 비교해요. 지도 탭 상단에서 “동선 기준” 플랜을 고르면 그 플랜의 동선이 그려집니다.</li>
+          <li>잘 짠 하루는 <span class="kbd">코스로 저장</span> → 코스 탭 <b>내 코스</b>에 쌓이고, 다른 여행에서 <span class="kbd">내 일정에 담기</span>로 다시 쓸 수 있어요.</li>
+          <li>입력한 비용은 일정의 금액 버튼을 눌러 언제든 고칠 수 있고, 일정 텍스트는 <span class="kbd">텍스트 복사</span>로 백업·공유할 수 있어요.</li>
+        </ul>
+      </section>
+
+      <section class="hstep">
+        <h4><span class="n">4</span>지갑 &amp; 예산, 준비물</h4>
+        <p>예산 탭에서 <b>지갑</b>(내 지갑 · 우리 지갑)에 환전한 금액을 먼저 넣고, 현지에서 쓴 내역을 추가하면 잔액이 자동으로 줄어요. 원화 환산도 같이 보여요.</p>
+        <ul>
+          <li>이미 결제한 항공 · 숙소 · 보험은 <b>이미 결제한 내역</b>에 넣으면 총예산과 따로 계산돼요.</li>
+          <li>준비물 탭에서 여권 · 유심 · 상비약을 추가하고 체크하면 진행률이 보여요.</li>
+        </ul>
+      </section>
+
+      <section class="hnote">
+        <h4>알아둘 점</h4>
+        <p><b>저장 위치</b> — 입력한 내용은 지금 쓰는 브라우저에만 저장돼요. 다른 기기·다른 브라우저와 자동으로 공유되지 않고, 시크릿 모드나 “사이트 데이터 삭제”로 사라질 수 있어요. 중요한 일정은 <span class="kbd">텍스트 복사</span>로 백업해 두세요.</p>
+        <p><b>앱처럼 쓰기</b> — 휴대폰 사파리 · 크롬에서 열고 상단 <span class="kbd">설치</span>(또는 공유 → 홈 화면에 추가)를 누르면 전체 화면으로 열려요.</p>
+        <p><b>지도 · 검색</b> — 지도는 OpenStreetMap이라 아주 작은 가게는 검색이 안 될 수 있어요. 그때는 구글 지도 링크나 좌표를 붙여넣으면 됩니다.</p>
+        <p><b>환율</b> — 자동으로 갱신되지 않아요. 여행 전에 일정 탭 <span class="kbd">환율 수정</span>에서 실제 환율로 바꿔 주세요.</p>
+        <p><b>초기화</b> — 상단 <span class="kbd">초기화</span>에서 전체 · 탭별(일정/지도/코스/예산/준비물) · 폴더별(플랜·일차)로 비울 수 있어요. 지운 내용은 되돌릴 수 없어요.</p>
+      </section>
+    </div>
+    <div class="sheetfoot">
+      <span class="hint">여행 중에도 상단 <b>?</b> 도움말로 다시 볼 수 있어요.</span>
+      <button class="btn ghost tiny" data-act="reset" type="button">초기화</button>
+      <button class="btn tiny" data-act="helpstart" type="button">새 여행 만들기</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="resetSheet" hidden>
+  <div class="sheetpanel resetsheet" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+    <div class="sheethead">
+      <h3 id="resetTitle">초기화</h3>
+      <button class="x" data-act="closereset" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="resetbody" id="resetBody"></div>
+  </div>
+</div>
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
 /* ═══ 데이터 ═══ */
-const PFX='wtp1.';
+const PFX='wtp2.'; /* 테스터용 공백 버전 — 예전 샘플 저장값(wtp1.*)은 읽지 않습니다 */
 const TABS=['plan','map','course','budget','prep'];
 const TAB_TITLE={plan:'일정',map:'지도',course:'코스',budget:'예산',prep:'준비물'};
 const CATS=['식비','교통','숙소','항공','입장·티켓','쇼핑','기타'];
 const CAT_COLOR={'포토·산책':'#2b6e69','맛집·시장':'#c1871c','키즈·체험':'#7a5aa8','쇼·야경':'#b8452c','숙소·거점':'#5d6b73','공항·교통':'#8794a0','자연·휴양':'#3f8f5f','테마파크':'#d06a1e','쇼핑':'#a8547a'};
 const THEME_COLOR={'키즈·실내':'#7a5aa8','야경·무료':'#b8452c','미식·산책':'#c1871c','클래식':'#2b6e69','미식·카페':'#a8547a','가족·실내':'#2b6e69','시내·미식':'#c1871c','휴양·리조트':'#3f8f5f','근교·야경':'#b8452c','내 코스':'#c1871c'};
 
-const TRIP_SEED=[
-{
-  id:'macau', name:'마카오', en:'MACAU', code:'MAC', from:'ICN', flag:'🇲🇴',
-  start:'2027-02-15', end:'2027-02-18', travelers:3, pax:'성인 2 · 아동 1',
-  cur:'MOP', rateUnit:1, rate:167.81,
-  out:{no:'NX825', dep:'2027-02-15T08:30', arr:'2027-02-15T11:30'},
-  ret:{no:'NX826', dep:'2027-02-18T18:10', arr:'2027-02-18T22:40'},
-  route:['macau-taipa','macau-senado','macau-stpaul','macau-kuniam','macau-venetian','macau-parisian','macau-panda','macau-coloane'],
-  legs:[['drive',16,4.2],['walk',6,0.5],['drive',9,1.8],['drive',16,4.5],['walk',6,0.5],['drive',10,1.9],['drive',8,1.2]],
-  plans:[['macau-a','플랜 A','키즈 맞춤'],['macau-b','플랜 B','실내·여유']],
-  planRoutes:{
-    'macau-a':{
-      route:['macau-taipa','macau-senado','macau-stpaul','macau-kuniam','macau-venetian','macau-parisian','macau-panda','macau-coloane'],
-      legs:[['drive',16,4.2],['walk',6,0.5],['drive',9,1.8],['drive',16,4.5],['walk',6,0.5],['drive',10,1.9],['drive',8,1.2]]
-    },
-    'macau-b':{
-      route:['macau-venetian','macau-parisian','macau-cod','macau-wynn','macau-studiocity'],
-      legs:[['walk',6,0.4],['walk',11,0.8],['walk',7,0.5],['drive',8,1.2]]
-    }
-  },
-  days:{
-    'macau-a':{
-      1:[['08:30','인천공항 출발 · NX825',6200,'항공'],['11:30','마카오 공항 도착 · 택시',90,'교통'],['15:00','안다즈 마카오 체크인',3300,'숙소'],['17:00','갤럭시 키즈클럽 · 산책',0,'기타'],['19:30','댄싱워터 워터쇼 (무료)',0,'기타']],
-      2:[['09:30','자이언트 판다 파빌리온',50,'입장·티켓'],['12:00','타이파 빌리지 점심',220,'식비'],['14:00','숙소 낮잠 · 수영장',0,'기타'],['16:30','시티 오브 드림즈 키즈 시티',150,'입장·티켓'],['19:00','윈 팰리스 분수쇼',0,'기타'],['20:00','갤럭시 푸드코트 저녁',180,'식비']],
-      3:[['09:00','세나도 광장 산책',0,'기타'],['10:30','성 바울 성당 유적',0,'기타'],['12:30','관음상 해변공원',0,'기타'],['14:00','반도에서 점심',160,'식비'],['16:00','베네시안 곤돌라',180,'입장·티켓'],['18:30','파리지앵 에펠탑 야경',0,'기타']],
-      4:[['10:00','콜로안 빌리지 에그타르트',120,'식비'],['12:00','체크아웃 · 짐 보관',0,'기타'],['13:30','스튜디오 시티 골든 릴',100,'입장·티켓'],['16:00','공항 이동',100,'교통'],['18:10','마카오 출발 · NX826',0,'항공']]
-    },
-    'macau-b':{
-      1:[['08:30','인천공항 출발 · NX825',6200,'항공'],['11:30','마카오 공항 도착 · 택시',90,'교통'],['15:00','안다즈 마카오 체크인',3300,'숙소'],['17:00','갤럭시 스카이 웨이브',0,'기타'],['19:00','갤럭시 푸드코트 저녁',180,'식비']],
-      2:[['10:00','베네시안 곤돌라',180,'입장·티켓'],['12:00','베네시안 푸드코트 점심',160,'식비'],['14:00','숙소 수영장 · 낮잠',0,'기타'],['17:00','파리지앵 에펠탑 전망대',60,'입장·티켓'],['19:30','윈 팰리스 분수쇼',0,'기타']],
-      3:[['09:00','세나도 · 성 바울 성당',0,'기타'],['12:00','타이파 빌리지 점심',200,'식비'],['15:00','시티 오브 드림즈 키즈 시티',150,'입장·티켓'],['19:00','스튜디오 시티 저녁',200,'식비']],
-      4:[['10:00','콜로안 에그타르트',100,'식비'],['12:00','체크아웃',0,'기타'],['15:00','공항 이동',100,'교통'],['18:10','마카오 출발 · NX826',0,'항공']]
-    }
-  },
-  spots:[
-    ['macau-andaz','안다즈 마카오','ANDAZ MACAU','숙소·거점','Galaxy Macau, Cotai','2/15~18 투숙 · 15시 체크인 · 타이파 도보 12분',22.146956,113.556667,'https://maps.google.com/?cid=4405906347765313722&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',true,[1,2,3,4]],
-    ['macau-airport','마카오 국제공항','MFM AIRPORT','공항·교통','마카오','2/15 11:30 도착 · 2/18 18:10 출발',22.1560645,113.5877289,'https://maps.google.com/?cid=17212380964702814861&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',false,[1,4]],
-    ['macau-senado','세나도 광장','LARGO DO SENADO','포토·산책','11 Largo do Senado','성 바울 성당까지 도보 8분 · 광장 야경',22.1935334,113.5397593,'https://maps.google.com/?cid=17120203641749593079&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',false,[3]],
-    ['macau-stpaul','성 바울 성당 유적','ST. PAUL\u2019S RUINS','포토·산책','Calçada de São Paulo','계단 앞 포토 스팟 · 오전이 한산',22.1974561,113.5408647,'https://maps.google.com/?cid=17800727025982396764&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',false,[3]],
-    ['macau-kuniam','관음상 해변공원','KUN IAM STATUE','키즈·체험','Nape / Centro Cultural, Macau','유아 놀이터 · 바다 산책로',22.187317,113.5542,'https://maps.google.com/?cid=556942269187736951&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',false,[3]],
-    ['macau-taipa','타이파 빌리지','TAIPA VILLAGE','맛집·시장','Taipa, Macau','에그타르트 · 포르투갈식당 골목',22.1595528,113.5578274,'https://maps.google.com/?cid=360519330594439808&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',false,[2]],
-    ['macau-venetian','베네시안 곤돌라','VENETIAN MACAO','쇼·야경','Estrada da Baía de N. S. da Esperança','실내 운하 곤돌라 · 유모차 이동 편함',22.1470331,113.559839,'https://maps.google.com/?cid=6036232258861821615&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',false,[3]],
-    ['macau-parisian','파리지앵 에펠탑','THE PARISIAN','쇼·야경','Lote 3, Estrada do Istmo','베네시안에서 실내 도보 8분 · 야경',22.143661,113.5619583,'https://maps.google.com/?cid=1106715818930724883&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',false,[3]],
-    ['macau-panda','자이언트 판다 파빌리온','GIANT PANDA PAVILION','키즈·체험','Estrada de Seac Pai Van','2/15(월) 휴관 · 2/16~18 오픈',22.126634,113.558979,'https://maps.google.com/?cid=14047756119446385697&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',false,[2]],
-    ['macau-coloane','콜로안 빌리지','COLOANE VILLAGE','맛집·시장','Coloane Village','원조 에그타르트 · 한적한 해변',22.1178966,113.5519312,'https://maps.google.com/?cid=3610059212574732446&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',false,[4]],
-    ['macau-cod','시티 오브 드림즈','CITY OF DREAMS','쇼·야경','Estrada do Istmo','키즈 시티 2/16 · 댄싱워터 2/15',22.1492274,113.5666788,'https://maps.google.com/?cid=2883592380298135732&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',false,[1,2]],
-    ['macau-wynn','윈 팰리스 분수쇼','WYNN PALACE','쇼·야경','Av. da Nave Desportiva','무료 분수쇼 · 스카이캡',22.1476213,113.5714287,'https://maps.google.com/?cid=10396965417350891806&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',false,[2]],
-    ['macau-studiocity','스튜디오 시티','STUDIO CITY','키즈·체험','Estrada do Istmo','슈퍼 펀 존 2/15 · 골든 릴 2/18 14시~',22.1410632,113.5617742,'https://maps.google.com/?cid=13886270467613543933&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',false,[4]]
-  ],
-  prep:[
-    ['서류·여권','여권 유효기간 6개월 확인'],['서류·여권','e-티켓 · 예약번호 저장'],['서류·여권','여행자보험 가입'],
-    ['통신·결제','유심 · eSIM 준비'],['통신·결제','트래블월렛 · 카드 충전'],['통신·결제','HKD 2,000 소액권 환전'],
-    ['상비약','해열제 · 체온계'],['상비약','밴드 · 연고'],['상비약','모기 기피제'],['상비약','지사제'],
-    ['짐·의류','기내 액체 100ml 용기'],['짐·의류','접이식 유모차'],['짐·의류','아이 간식 · 물병'],
-    ['현장 준비','숙소 15시 체크인 확인'],['현장 준비','공항 → 호텔 동선 메모']
-  ]
-},
-{
-  id:'tokyo', name:'도쿄', en:'TOKYO', code:'NRT', from:'ICN', flag:'🇯🇵',
-  start:'2027-03-05', end:'2027-03-08', travelers:2, pax:'성인 2',
-  cur:'JPY', rateUnit:100, rate:835,
-  out:{no:'KE703', dep:'2027-03-05T09:00', arr:'2027-03-05T11:20'},
-  ret:{no:'KE704', dep:'2027-03-08T17:30', arr:'2027-03-08T19:45'},
-  route:['tokyo-tsukiji','tokyo-sensoji','tokyo-skytree','tokyo-ueno','tokyo-meiji','tokyo-shibuya'],
-  legs:[['drive',20,6.0],['drive',8,1.4],['drive',14,3.4],['drive',25,7.9],['drive',10,1.9]],
-  plans:[['tokyo-a','플랜 A','클래식 코스'],['tokyo-b','플랜 B','미식·야경']],
-  planRoutes:{
-    'tokyo-a':{
-      route:['tokyo-tsukiji','tokyo-sensoji','tokyo-skytree','tokyo-ueno','tokyo-meiji','tokyo-shibuya'],
-      legs:[['drive',20,6.0],['drive',8,1.4],['drive',14,3.4],['drive',25,7.9],['drive',10,1.9]]
-    },
-    'tokyo-b':{
-      route:['tokyo-tsukiji','tokyo-skytree','tokyo-shibuya','tokyo-shinjuku'],
-      legs:[['drive',21,6.2],['drive',34,11.4],['drive',13,3.3]]
-    }
-  },
-  days:{
-    'tokyo-a':{
-      1:[['09:00','인천공항 출발 · KE703',62000,'항공'],['11:20','나리타 도착 · 스카이라이너',3000,'교통'],['13:30','신주쿠 호텔 체크인',42000,'숙소'],['15:00','메이지 신궁 산책',0,'기타'],['18:00','시부야 스크램블 · 저녁',6000,'식비']],
-      2:[['08:30','쓰키지 장외시장 아침',4000,'식비'],['10:30','아사쿠사 센소지',0,'기타'],['13:00','도쿄 스카이트리 전망대',3100,'입장·티켓'],['15:30','우에노 공원 산책',0,'기타'],['19:00','우에노 이자카야 저녁',7000,'식비']],
-      3:[['08:00','도쿄 디즈니씨 1일',10900,'입장·티켓'],['20:00','호텔 근처 저녁',3500,'식비']],
-      4:[['10:00','신주쿠 쇼핑 · 점심',8000,'쇼핑'],['14:00','나리타로 이동',3000,'교통'],['17:30','도쿄 출발']]
-    },
-    'tokyo-b':{
-      1:[['09:00','인천공항 출발 · KE703',62000,'항공'],['13:30','신주쿠 호텔 체크인',42000,'숙소'],['16:00','시부야 스카이 전망대',2200,'입장·티켓'],['19:00','시부야 야키니쿠 저녁',9000,'식비']],
-      2:[['09:30','쓰키지 스시 아침',6000,'식비'],['12:00','긴자 산책 · 디저트',2500,'식비'],['15:00','도쿄 스카이트리',3100,'입장·티켓'],['18:30','아사쿠사 야경',0,'기타'],['20:00','라멘 저녁',2500,'식비']],
-      3:[['10:00','시모키타자와 카페 투어',3500,'식비'],['13:00','다이칸야마 쇼핑',9000,'쇼핑'],['19:00','오모이데요코초 저녁',5000,'식비']],
-      4:[['10:00','신주쿠 쇼핑',6000,'쇼핑'],['14:00','나리타로 이동',3000,'교통'],['17:30','도쿄 출발']]
-    }
-  },
-  spots:[
-    ['tokyo-shinjuku','신주쿠 역','SHINJUKU STN','숙소·거점','3-chōme-38-1 Shinjuku, Shinjuku City','호텔 · 쇼핑 · 이자카야가 모인 거점',35.6896067,139.7005713,'https://maps.google.com/?cid=2031864442327465429&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',true,[1,4]],
-    ['tokyo-tsukiji','쓰키지 장외시장','TSUKIJI MARKET','맛집·시장','4-chōme-16 Tsukiji, Chuo City','08:30 아침 스시 · 11시 이후 붐빔',35.6647703,139.7702515,'https://maps.google.com/?cid=11704332758705177180&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',false,[2]],
-    ['tokyo-sensoji','센소지','SENSO-JI','포토·산책','2-chōme-3-1 Asakusa, Taito City','나카미세 상점가 · 오전 방문',35.7147651,139.7966553,'https://maps.google.com/?cid=7785923974874169613&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',false,[2]],
-    ['tokyo-skytree','도쿄 스카이트리','TOKYO SKYTREE','쇼·야경','1-chōme-1-2 Oshiage, Sumida City','전망대 350m · 사전 예약',35.7100627,139.8107004,'https://maps.google.com/?cid=9015449659807889194&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',false,[2]],
-    ['tokyo-ueno','우에노 공원','UENO PARK','포토·산책','Uenokoen 4, Taito City','박물관 · 동물원 · 산책로',35.7147557,139.7734312,'https://maps.google.com/?cid=12811393089244390490&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',false,[2]],
-    ['tokyo-meiji','메이지 신궁','MEIJI JINGU','포토·산책','1-1 Yoyogikamizonochō, Shibuya','숲 산책로 · 도보 20분 코스',35.6763976,139.6993259,'https://maps.google.com/?cid=10361244767556222835&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',false,[1]],
-    ['tokyo-shibuya','시부야 스크램블','SHIBUYA CROSSING','쇼·야경','2-chōme Udagawachō, Shibuya','야경 · 네온 · 저녁 식사',35.659482,139.7005596,'https://maps.google.com/?cid=2370410330085837161&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',false,[1]],
-    ['tokyo-disneysea','도쿄 디즈니씨','DISNEYSEA','테마파크','1-13 Maihama, Urayasu, Chiba','1일권 사전 예약 · 개장 08:00',35.6267108,139.8850779,'https://maps.google.com/?cid=4703760703938833701&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',false,[3]]
-  ],
-  prep:[
-    ['서류·여권','여권 유효기간 확인'],['서류·여권','Visit Japan Web 등록'],['서류·여권','e-티켓 저장'],
-    ['통신·결제','eSIM · 포켓와이파이'],['통신·결제','엔화 현금 3만엔'],['통신·결제','교통카드 준비'],
-    ['상비약','해열제 · 진통제'],['상비약','밴드 · 소화제'],
-    ['짐·의류','충전기 · 멀티 어댑터'],['짐·의류','걷기 편한 신발'],
-    ['현장 준비','디즈니씨 1일권 예약'],['현장 준비','스카이트리 전망대 예약']
-  ]
-},
-{
-  id:'danang', name:'다낭', en:'DA NANG', code:'DAD', from:'ICN', flag:'🇻🇳',
-  start:'2027-04-10', end:'2027-04-13', travelers:4, pax:'성인 4',
-  cur:'VND', rateUnit:1000, rate:52,
-  out:{no:'VJ963', dep:'2027-04-10T10:30', arr:'2027-04-10T13:30'},
-  ret:{no:'VJ964', dep:'2027-04-13T14:00', arr:'2027-04-13T20:20'},
-  route:['danang-hanmarket','danang-cathedral','danang-dragon','danang-mykhe'],
-  legs:[['walk',3,0.2],['walk',11,0.8],['drive',10,2.1]],
-  plans:[['danang-a','플랜 A','시내 + 휴양'],['danang-b','플랜 B','리조트 느긋']],
-  planRoutes:{
-    'danang-a':{
-      route:['danang-hanmarket','danang-cathedral','danang-dragon','danang-mykhe'],
-      legs:[['walk',3,0.2],['walk',11,0.8],['drive',10,2.1]]
-    },
-    'danang-b':{
-      route:['danang-mykhe','danang-dragon','danang-hoian'],
-      legs:[['drive',10,2.1],['drive',63,23.1]]
-    }
-  },
-  days:{
-    'danang-a':{
-      1:[['10:30','인천공항 출발 · VJ963',26900000,'항공'],['13:30','다낭 공항 → 호텔 (그랩)',600000,'교통'],['14:30','미케비치 호텔 체크인',12000000,'숙소'],['17:00','미케비치 산책 · 일몰',0,'기타'],['19:00','한시장 야시장 저녁',1200000,'식비']],
-      2:[['08:00','바나힐 케이블카 · 골든브릿지',4400000,'입장·티켓'],['12:00','바나힐 뷔페 점심',1600000,'식비'],['15:00','호텔 수영장 · 낮잠',0,'기타'],['19:30','해산물 저녁',1800000,'식비']],
-      3:[['08:30','호이안 이동 (그랩)',800000,'교통'],['10:00','호이안 올드타운 입장',480000,'입장·티켓'],['12:30','까오라우 · 반미 점심',900000,'식비'],['17:30','호이안 등불 야경',0,'기타']],
-      4:[['09:00','핑크성당 · 한시장',0,'기타'],['11:00','공항 이동',600000,'교통'],['14:00','다낭 출발']]
-    },
-    'danang-b':{
-      1:[['10:30','인천공항 출발 · VJ963',26900000,'항공'],['13:30','다낭 공항 → 호텔 (그랩)',600000,'교통'],['14:30','미케비치 호텔 체크인',12000000,'숙소'],['16:00','리조트 스파 60분',1200000,'기타'],['19:00','리조트 뷔페 저녁',2000000,'식비']],
-      2:[['09:30','미케비치 일광욕 · 서핑',0,'기타'],['12:00','해변 식당 점심',1200000,'식비'],['15:00','마사지 · 수영장',1200000,'기타'],['19:00','용다리 불쇼',200000,'교통']],
-      3:[['09:00','호이안 당일치기 (그랩)',800000,'교통'],['11:00','호이안 올드타운',480000,'입장·티켓'],['13:00','까오라우 점심',900000,'식비'],['18:00','호이안 등불 · 저녁',1200000,'식비']],
-      4:[['10:00','리조트 풀 · 체크아웃',0,'기타'],['11:00','공항 이동',600000,'교통'],['14:00','다낭 출발']]
-    }
-  },
-  spots:[
-    ['danang-airport','다낭 국제공항','DAD AIRPORT','공항·교통','Hoa Cuong, Da Nang','13:30 도착 · 14:00 출발',16.0569804,108.2025372,'https://maps.google.com/?cid=15540026886627918988&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',true,[1,4]],
-    ['danang-hanmarket','한시장','HAN MARKET','맛집·시장','119 Trần Phú, Hải Châu','건어물 · 기념품 · 저녁 야시장',16.0682985,108.224239,'https://maps.google.com/?cid=10426483548095678271&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',false,[1,4]],
-    ['danang-cathedral','핑크성당','DA NANG CATHEDRAL','포토·산책','156 Trần Phú, Hải Châu','오전 빛이 좋음 · 내부 관람 제한',16.0666672,108.2231873,'https://maps.google.com/?cid=10667305290167009145&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',false,[4]],
-    ['danang-dragon','용다리','DRAGON BRIDGE','쇼·야경','Cầu Rồng, An Hải','주말 21시 불 · 물쇼',16.0611042,108.2276926,'https://maps.google.com/?cid=329807663884316974&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',false,[2]],
-    ['danang-mykhe','미케비치','MY KHE BEACH','자연·휴양','My Khe Beach, Da Nang','숙소 앞 해변 · 일몰 산책',16.0616944,108.2469346,'https://maps.google.com/?cid=16932280753858696620&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',false,[1,2]],
-    ['danang-banahills','바나힐 · 골든브릿지','BA NA HILLS','테마파크','Thôn An Sơn, Hòa Vang','케이블카 08:00~ · 오전 출발 권장',15.9951364,107.9961392,'https://maps.google.com/?cid=9546412119288544930&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',false,[2]],
-    ['danang-hoian','호이안 올드타운','HOI AN OLD TOWN','포토·산책','Minh An, Hoi An','17시 이후 등불 · 차량 40분',15.8771477,108.3286201,'https://maps.google.com/?cid=3410266756653147580&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',false,[3]]
-  ],
-  prep:[
-    ['서류·여권','여권 유효기간 확인'],['서류·여권','전자비자(e-visa) 출력'],['서류·여권','여행자보험'],
-    ['통신·결제','유심 · eSIM'],['통신·결제','동 환전 소액권'],['통신·결제','그랩 앱 카드 등록'],
-    ['상비약','모기 기피제'],['상비약','지사제 · 해열제'],['상비약','자외선 차단제'],
-    ['짐·의류','수영복 · 래시가드'],['짐·의류','선크림 · 모자'],
-    ['현장 준비','바나힐 케이블카 예약'],['현장 준비','호이안 차량 예약']
-  ]
-}
-];
+/* ── 테스터용 공백 버전 ──
+   마카오·도쿄·다낭 예시 여행과 추천 스팟·코스·결제 내역을 모두 비웠습니다.
+   모든 목록은 사용자가 직접 만든 것만 이 브라우저 저장소에서 불러옵니다. */
+const TRIP_SEED=[];
+const SPOT_BANK={};
+const COURSE_SEED=[];
+const PAID_SEED=[];
 
-/* 추천 스팟 은행 — 좌표는 maps geocode 결과를 그대로 씁니다 */
-const SPOT_BANK={
-  macau:[
-    ['macau-tower','마카오 타워','MACAU TOWER','쇼·야경','Largo da Torre de Macau','유리 바닥 전망대 · 338m',22.1800673,113.5368371],
-    ['macau-fort','몬테 요새','MOUNT FORTRESS','포토·산책','Calçada das Verdades','성 바울 성당 옆 · 성당 내려다보는 성벽',22.1967885,113.5423017],
-    ['macau-natcha','나차 사원','NA TCHA TEMPLE','포토·산책','Calçada das Verdades','성 바울 옆 작은 사원 · 무료',22.1977241,113.5406505],
-    ['macau-science','마카오 사이언스 센터','MACAU SCIENCE CENTER','키즈·체험','Avenida Dr. Sun Yat-sen','어린이 과학관 · 실내',22.1860646,113.5568421]
-  ],
-  tokyo:[
-    ['tokyo-shimokita','시모키타자와','SHIMOKITAZAWA','맛집·시장','2-chōme-24-2 Kitazawa, Setagaya City','카페 · 빈티지숍 골목',35.6615848,139.6668918],
-    ['tokyo-omoide','오모이데 요코초','OMOIDE YOKOCHO','맛집·시장','1-chōme-2-2 Nishishinjuku','골목 야키토리 · 저녁',35.6927037,139.6995778],
-    ['tokyo-daikanyama','다이칸야마','DAIKANYAMA','쇼핑','19-4 Daikanyamachō, Shibuya','서점 · 편집숍 산책',35.6480919,139.703148],
-    ['tokyo-ginza','긴자 식스','GINZA SIX','쇼핑','6-chōme-10-1 Ginza, Chuo City','백화점 · 옥상 정원',35.6697688,139.7641762]
-  ],
-  danang:[
-    ['danang-marble','오행산','MARBLE MOUNTAINS','자연·휴양','81 Huyền Trân Công Chúa, Ngũ Hành Sơn','동굴 사원 · 계단 많음',16.0037104,108.2631605],
-    ['danang-cham','참 조각 박물관','CHAM MUSEUM','키즈·체험','02 Đ. 2 Tháng 9, Hải Châu','실내 박물관 · 1시간',16.0603007,108.2232677],
-    ['danang-hanriver','한강 다리','HAN RIVER BRIDGE','쇼·야경','An Hải, Hải Châu','야경 산책 · 주말 차량 통제',16.0721501,108.2267961]
-  ]
-};
-
-/* 코스 시드 — [시간, 장소, 비용(현지통화), 분류, 스팟id] */
-const COURSE_SEED=[
-{id:'course-macau-kids',trip:'macau',name:'하늘 맞춤 실내 코스',tag:'키즈·실내',note:'실내 위주 · 유모차로 이동하기 편한 순서로 짰어요.',items:[
-  ['09:30','자이언트 판다 파빌리온',0,'입장·티켓','macau-panda'],
-  ['11:30','콜로안 빌리지 에그타르트',120,'식비','macau-coloane'],
-  ['13:00','안다즈 복귀 · 낮잠',0,'기타','macau-andaz'],
-  ['16:00','시티 오브 드림즈 키즈 시티',150,'입장·티켓','macau-cod'],
-  ['19:00','윈 팰리스 분수쇼',0,'기타','macau-wynn']
-]},
-{id:'course-macau-night',trip:'macau',name:'무료 야경 산책 코스',tag:'야경·무료',note:'입장료 없이 반도 야경 → 코타이 야경으로 이어지는 저녁 코스.',items:[
-  ['16:30','세나도 광장 산책',0,'기타','macau-senado'],
-  ['17:30','성 바울 성당 유적',0,'기타','macau-stpaul'],
-  ['18:30','몬테 요새 · 나차 사원',0,'기타','macau-fort'],
-  ['19:30','마카오 타워 전망대',420,'입장·티켓','macau-tower'],
-  ['21:00','파리지앵 에펠탑 야경',0,'기타','macau-parisian']
-]},
-{id:'course-macau-food',trip:'macau',name:'타이파 · 콜로안 미식 산책',tag:'미식·산책',note:'에그타르트와 골목 산책, 아이 실내 체험까지 붙인 하루.',items:[
-  ['09:00','관음상 해변공원',0,'기타','macau-kuniam'],
-  ['11:00','타이파 빌리지 점심',220,'식비','macau-taipa'],
-  ['14:00','마카오 사이언스 센터',150,'입장·티켓','macau-science'],
-  ['16:30','베네시안 운하 산책',0,'기타','macau-venetian'],
-  ['18:30','갤럭시 푸드코트 저녁',180,'식비','macau-andaz']
-]},
-{id:'course-tokyo-classic',trip:'tokyo',name:'클래식 하루 코스',tag:'클래식',note:'첫 방문이면 이 순서 하나로 도쿄 대표 명소를 다 볼 수 있어요.',items:[
-  ['08:30','쓰키지 장외시장 아침',4000,'식비','tokyo-tsukiji'],
-  ['10:30','센소지 · 나카미세',0,'기타','tokyo-sensoji'],
-  ['13:00','도쿄 스카이트리 전망대',3100,'입장·티켓','tokyo-skytree'],
-  ['15:30','우에노 공원 산책',0,'기타','tokyo-ueno'],
-  ['19:00','오모이데 요코초 저녁',5000,'식비','tokyo-omoide']
-]},
-{id:'course-tokyo-food',trip:'tokyo',name:'미식 · 카페 투어',tag:'미식·카페',note:'아침 스시부터 저녁 시부야까지, 걷고 먹는 하루.',items:[
-  ['09:30','쓰키지 스시 아침',6000,'식비','tokyo-tsukiji'],
-  ['12:00','긴자 식스 · 점심',2500,'식비','tokyo-ginza'],
-  ['15:00','시모키타자와 카페',3500,'식비','tokyo-shimokita'],
-  ['18:00','다이칸야마 산책',0,'기타','tokyo-daikanyama'],
-  ['20:00','시부야 스크램블 야경',0,'기타','tokyo-shibuya']
-]},
-{id:'course-tokyo-family',trip:'tokyo',name:'가족 반나절 코스',tag:'가족·실내',note:'오전은 신궁 산책, 오후는 디즈니씨로 몰아서 체력을 아끼는 구성.',items:[
-  ['09:00','메이지 신궁 산책',0,'기타','tokyo-meiji'],
-  ['11:30','신주쿠 쇼핑 · 점심',3000,'식비','tokyo-shinjuku'],
-  ['14:00','도쿄 디즈니씨',10900,'입장·티켓','tokyo-disneysea'],
-  ['20:30','호텔 복귀',0,'기타','tokyo-shinjuku']
-]},
-{id:'course-danang-city',trip:'danang',name:'다낭 시내 하루',tag:'시내·미식',note:'시장 → 성당 → 박물관 → 바다 순서로 도는 시내 압축 코스.',items:[
-  ['09:00','한시장',0,'기타','danang-hanmarket'],
-  ['10:00','핑크성당',0,'기타','danang-cathedral'],
-  ['11:30','참 조각 박물관',40000,'입장·티켓','danang-cham'],
-  ['13:00','미케비치 점심',1200000,'식비','danang-mykhe'],
-  ['18:00','한강 다리 야경 산책',0,'기타','danang-hanriver'],
-  ['19:30','한시장 야시장 저녁',1200000,'식비','danang-hanmarket']
-]},
-{id:'course-danang-rest',trip:'danang',name:'휴양 느긋 코스',tag:'휴양·리조트',note:'이동 최소로 미케비치에서만 노는 날. 아이 낮잠 시간도 넉넉해요.',items:[
-  ['09:00','미케비치 일광욕 · 서핑',0,'기타','danang-mykhe'],
-  ['12:00','해변 식당 점심',1200000,'식비','danang-mykhe'],
-  ['15:00','마사지 60분',1200000,'기타','danang-mykhe'],
-  ['19:00','용다리 불쇼',200000,'교통','danang-dragon']
-]},
-{id:'course-danang-hoian',trip:'danang',name:'오행산 · 호이안 야경',tag:'근교·야경',note:'오전 오행산, 오후 호이안으로 넘어가 등불 야경까지.',items:[
-  ['08:30','오행산 동굴 사원',40000,'입장·티켓','danang-marble'],
-  ['12:00','호이안 이동 (그랩)',800000,'교통','danang-hoian'],
-  ['13:00','호이안 올드타운',480000,'입장·티켓','danang-hoian'],
-  ['18:00','호이안 등불 야경',0,'기타','danang-hoian']
-]}
-];
-
-/* 이미 결제한 내역 시드 (원화) */
-const PAID_SEED=[
-  ['paid-macau-air','노랑풍선 항공권 (3인)',1250700,'완납 · 삼성카드','macau'],
-  ['paid-macau-hotel','아고다 안다즈 마카오',490546,'완납 · 삼성카드','macau'],
-  ['paid-macau-esim','네이버 eSIM (3인)',21400,'완납 · 포인트','macau'],
-  ['paid-macau-ins','카카오 여행자보험',29660,'완납 · 삼성카드','macau']
-];
-
-/* 시드 → 평평한 구조 */
+/* 시드 → 평평한 구조 (빈 배열) */
 const SEED_TRIPS=[], SEED_PLANS=[], SEED_ITEMS=[], SEED_SPOTS=[], SEED_PREP=[], SEED_COURSES=[], SEED_PAID=[];
-TRIP_SEED.forEach(t=>{
-  const dayKeys=Object.keys(t.days||{});
-  const perPlan=(t.plans||[]).map(([pid])=>Object.keys((t.days||{})[pid]||{}).length);
-  const totalDays=Math.max.apply(null,perPlan.concat([1]));
-  SEED_TRIPS.push({id:t.id,name:t.name,en:t.en,code:t.code,from:t.from||'ICN',flag:t.flag,start:t.start,end:t.end,
-    travelers:t.travelers,pax:t.pax,cur:t.cur,rateUnit:t.rateUnit||1,rate:t.rate,
-    out:t.out||null,ret:t.ret||null,dayCount:totalDays,route:t.route||[],legs:t.legs||[]});
-  (t.plans||[]).forEach(([pid,pname,ptag])=>{
-    const pr=(t.planRoutes&&t.planRoutes[pid])||null;
-    SEED_PLANS.push({id:pid,trip:t.id,name:pname,tag:ptag,dayCount:(t.days[pid]?Object.keys(t.days[pid]).length:dayKeys.length),
-      route:pr?pr.route:(t.route||[]),legs:pr?pr.legs:(t.legs||[])});
-    const dd=t.days[pid]||{};
-    Object.keys(dd).forEach(day=>{
-      dd[day].forEach((it,i)=>{
-        SEED_ITEMS.push({id:pid+'-d'+day+'-'+(i+1),trip:t.id,plan:pid,day:+day,time:it[0],title:it[1],cost:it[2]||0,cat:it[3]||'기타'});
-      });
-    });
-  });
-  (t.spots||[]).forEach(([id,name,en,cat,addr,memo,lat,lng,url,base,days])=>{
-    SEED_SPOTS.push({id,trip:t.id,name,en,cat,addr,memo,lat,lng,url,base:!!base,days:(days||[]).slice()});
-  });
-  (t.prep||[]).forEach(([g,txt],i)=>{
-    SEED_PREP.push({id:t.id+'-p'+(i+1),trip:t.id,group:g,text:txt});
-  });
-});
-COURSE_SEED.forEach(c=>{ SEED_COURSES.push({id:c.id,trip:c.trip,name:c.name,tag:c.tag,note:c.note,items:(c.items||[]).slice()}); });
-PAID_SEED.forEach(([id,name,amt,note,trip])=>{ SEED_PAID.push({id,trip,name,amt,note}); });
+
 
 /* ═══ 저장 · 상태 ═══ */
 const LS=window.localStorage, SS=window.sessionStorage;
@@ -1353,7 +1306,7 @@ function rate(t){ const r=Number(t&&t.rate); return isFinite(r)&&r>0?r:1; }
 function rateUnit(t){ const u=Number(t&&t.rateUnit); return isFinite(u)&&u>0?u:1; }
 function unitLabel(t){ return nf(rateUnit(t)); }
 function toKRW(t,cost){ return (Number(cost)||0)/rateUnit(t)*rate(t); }
-function rateLine(t){ return unitLabel(t)+' '+((t&&t.cur)||'')+' = '+nf(rate(t),2)+'원'; }
+function rateLine(t){ const cur=(t&&t.cur)||''; return cur?(unitLabel(t)+' '+cur+' = '+nf(rate(t),2)+'원'):'통화 미지정'; }
 const UNITS=[1,100,1000];
 const UNIT_SUGGEST={JPY:100,VND:1000,IDR:100,KWd:1};
 function suggestUnit(cur){ const c=String(cur||'').toUpperCase(); return UNIT_SUGGEST[c]||1; }
@@ -1652,7 +1605,8 @@ function daysHTML(t,p){
     if(dOpen){
       h+=`<div class="daybody"><ul class="items">`+dayItems.map(it=>itemRow(t,it)).join('')+`</ul>`;
       if(draft&&draft.type==='item'&&draft.plan===p.id&&draft.day===d) h+=itemForm(t,p.id,d);
-      else h+=`<div class="dayfoot"><button class="addrow" data-act="additem" data-plan="${esc(p.id)}" data-day="${d}">+ 일정 추가</button>${dayItems.length?`<button class="linkish" data-act="saveday" data-plan="${esc(p.id)}" data-day="${d}">코스로 저장</button>`:''}</div>`;
+      else if(draft&&draft.type==='clearday'&&draft.plan===p.id&&draft.day===d) h+=`<div class="dayfoot"><span class="hint">${d}일차 일정을 모두 지울까요?</span><span class="spacer"></span><button class="btn tiny" data-act="clearday-ok" data-plan="${esc(p.id)}" data-day="${d}" style="background:var(--danger);border-color:var(--danger)">비우기</button><button class="btn tiny ghost" data-act="cancel">취소</button></div>`;
+      else h+=`<div class="dayfoot"><button class="addrow" data-act="additem" data-plan="${esc(p.id)}" data-day="${d}">+ 일정 추가</button>${dayItems.length?`<button class="linkish" data-act="saveday" data-plan="${esc(p.id)}" data-day="${d}">코스로 저장</button><button class="linkish" data-act="clearday" data-plan="${esc(p.id)}" data-day="${d}">이 날 비우기</button>`:''}</div>`;
       h+=`</div>`;
     }
     h+=`</div>`;
@@ -1666,14 +1620,20 @@ function footHTML(t,p){
       <button class="btn tiny" data-act="delplan-ok" data-plan="${esc(p.id)}" style="background:var(--danger);border-color:var(--danger)">삭제</button>
       <button class="btn tiny ghost" data-act="cancel">취소</button>`;
   }
-  return `<button class="linkish" data-act="delplan" data-plan="${esc(p.id)}">플랜 삭제</button>
+  if(draft&&draft.type==='clearplan'&&draft.id===p.id){
+    return `<span class="hint">이 플랜의 일정을 모두 지울까요?</span><span class="spacer"></span>
+      <button class="btn tiny" data-act="clearplan-ok" data-plan="${esc(p.id)}" style="background:var(--danger);border-color:var(--danger)">비우기</button>
+      <button class="btn tiny ghost" data-act="cancel">취소</button>`;
+  }
+  return `<button class="linkish" data-act="clearplan" data-plan="${esc(p.id)}">일정 비우기</button>
+    <button class="linkish" data-act="delplan" data-plan="${esc(p.id)}">플랜 삭제</button>
     <span class="spacer"></span><span class="hint">${esc(dayCount(t))}일 구성</span>`;
 }
 
 function bannerHTML(){
   return `<section class="banner">
     <div class="bannerhead"><span class="ticon">🎟️</span>
-      <div><b>이 여행의 패스 · 티켓 예약</b><p>제휴 연동 시안 — 지금은 플레이스홀더 카드입니다. 실제 예약은 다음 단계에서 이 자리에 연결됩니다.</p></div>
+      <div><b>이 여행의 패스 · 티켓 예약</b><p>픽업·패스·입장권을 이 자리에서 바로 예약할 수 있게 준비하고 있어요.</p></div>
     </div>
     <div class="tickets">${TICKETS.map(([k,n,p])=>`<div class="ticket">
       <span class="soon">Soon</span>
@@ -2594,6 +2554,212 @@ function pickOsm(i){
   toast('장소를 골랐어요 · “지도에 추가”를 누르면 들어갑니다');
 }
 
+/* ═══ 테스터용 빈 상태 · 도움말 · 초기화 ═══ */
+let resetAsk=null;
+
+/* ── 빈 상태 (여행 0개) ── */
+function renderWelcome(){
+  const el=$('#welcome'); if(!el) return;
+  const none=TRIPS.length===0;
+  try{ if(document.body&&document.body.classList) document.body.classList.toggle('no-trips',none); }catch(e){}
+  el.hidden=!none;
+  if(none){
+    const strip=$('#tripStrip'); if(strip) strip.innerHTML='';
+  }
+}
+
+/* ── 도움말 ── */
+function openHelp(){
+  const sh=$('#helpSheet'); if(!sh) return;
+  sh.hidden=false;
+  const b=sh.querySelector?sh.querySelector('.helpbody'):null;
+  if(b) b.scrollTop=0;
+}
+function closeHelp(){ const sh=$('#helpSheet'); if(sh) sh.hidden=true; }
+
+/* ── 초기화 ── */
+function openReset(){
+  resetAsk=null;
+  closeHelp();
+  renderReset();
+  const sh=$('#resetSheet'); if(sh) sh.hidden=false;
+}
+function closeReset(){
+  const sh=$('#resetSheet'); if(sh) sh.hidden=true;
+  resetAsk=null;
+}
+function isAsk(kind,obj){
+  const a=resetAsk;
+  if(!a||a.kind!==kind) return false;
+  if(!obj) return true;
+  return Object.keys(obj).every(function(k){ return String(a[k]==null?'':a[k])===String(obj[k]); });
+}
+function confirmHTML(){
+  return '<div class="rconfirm"><span>정말 지울까요? 되돌릴 수 없어요.</span>'
+    +'<button class="btn tiny danger" type="button" data-act="resetok">지우기</button>'
+    +'<button class="btn tiny ghost" type="button" data-act="resetcancel">취소</button></div>';
+}
+function resetCountHTML(n,unit){ return n?('<b>'+nf(n)+'</b>'+unit):'비어 있어요'; }
+
+function renderReset(){
+  const el=$('#resetBody'); if(!el) return;
+  const t=activeTrip();
+  const items=t?ITEMS.filter(function(i){ return i.trip===t.id; }):[];
+  const spots=t?spotsFor(t.id):[];
+  const courses=t?coursesFor(t.id):[];
+  const uses=t?WUSES.filter(function(u){ return u.trip===t.id; }):[];
+  const paid=t?paidFor(t.id):[];
+  const prep=t?prepFor(t.id):[];
+  const plans=t?plansFor(t.id):[];
+  const wbase=t?((Number(walletOf(t,'mine').base)||0)+(Number(walletOf(t,'ours').base)||0)):0;
+
+  let h='<p class="rlead">필요한 부분만 골라 비울 수 있어요. 지운 내용은 <b>되돌릴 수 없어요</b> — 한 번 더 확인한 뒤 지웁니다.</p>';
+
+  /* 전체 */
+  h+='<section class="rsec rdanger">'
+    +'<h4>전체 초기화</h4>'
+    +'<p class="rhint">모든 여행과 일정·스팟·코스·예산·준비물을 지우고 첫 화면으로 돌아갑니다.</p>'
+    +'<div class="rbtns"><button class="btn danger tiny" type="button" data-act="resetask" data-kind="all">모든 데이터 지우기</button></div>'
+    +(isAsk('all')?confirmHTML():'')
+    +'</section>';
+
+  if(!t){
+    h+='<section class="rsec"><h4>탭별 · 폴더별 초기화</h4><p class="rhint">여행을 먼저 만들면 탭별·플랜별로 비울 수 있어요.</p></section>';
+    el.innerHTML=h;
+    return;
+  }
+
+  /* 탭별 */
+  h+='<section class="rsec">'
+    +'<h4>탭별 초기화 <span class="rwho">'+esc(t.name)+'</span></h4>'
+    +'<div class="rrow"><div class="rrowt"><b>일정</b><span>'+resetCountHTML(items.length,'개')+' · 플랜 '+plans.length+'개(플랜은 남겨요)</span></div>'
+      +(items.length?'<button class="btn tiny ghost" type="button" data-act="resetask" data-kind="tab" data-tab="plan">비우기</button>':'<span class="rnone">비울 내용 없음</span>')+'</div>'
+    +(isAsk('tab',{tab:'plan'})?confirmHTML():'')
+    +'<div class="rrow"><div class="rrowt"><b>지도 · 스팟</b><span>'+resetCountHTML(spots.length,'곳')+' · 일차 지정·이동 비용도 함께</span></div>'
+      +(spots.length?'<button class="btn tiny ghost" type="button" data-act="resetask" data-kind="tab" data-tab="map">비우기</button>':'<span class="rnone">비울 내용 없음</span>')+'</div>'
+    +(isAsk('tab',{tab:'map'})?confirmHTML():'')
+    +'<div class="rrow"><div class="rrowt"><b>코스</b><span>'+resetCountHTML(courses.length,'개')+' · 내가 저장한 코스</span></div>'
+      +(courses.length?'<button class="btn tiny ghost" type="button" data-act="resetask" data-kind="tab" data-tab="course">비우기</button>':'<span class="rnone">비울 내용 없음</span>')+'</div>'
+    +(isAsk('tab',{tab:'course'})?confirmHTML():'')
+    +'<div class="rrow"><div class="rrowt"><b>예산 · 지갑</b><span>지갑 사용 '+nf(uses.length)+'건 · 결제 '+nf(paid.length)+'건 · 환전 '+esc(fmtCur(t,wbase))+'</span></div>'
+      +((uses.length||paid.length||wbase)?'<button class="btn tiny ghost" type="button" data-act="resetask" data-kind="tab" data-tab="budget">비우기</button>':'<span class="rnone">비울 내용 없음</span>')+'</div>'
+    +(isAsk('tab',{tab:'budget'})?confirmHTML():'')
+    +'<div class="rrow"><div class="rrowt"><b>준비물</b><span>'+resetCountHTML(prep.length,'개')+' · 체크 표시도 함께</span></div>'
+      +(prep.length?'<button class="btn tiny ghost" type="button" data-act="resetask" data-kind="tab" data-tab="prep">비우기</button>':'<span class="rnone">비울 내용 없음</span>')+'</div>'
+    +(isAsk('tab',{tab:'prep'})?confirmHTML():'')
+    +'</section>';
+
+  /* 폴더별 */
+  h+='<section class="rsec"><h4>폴더별 초기화</h4>';
+  if(!plans.length){
+    h+='<p class="rhint">플랜이 없어요. 일정 탭에서 <b>+ 플랜 추가</b>로 만들 수 있어요.</p>';
+  } else {
+    plans.forEach(function(p){
+      const its=itemsFor(p.id);
+      h+='<div class="rrow"><div class="rrowt"><b>'+esc(p.name)+'</b><span>'+resetCountHTML(its.length,'개 일정')+'</span></div>'
+        +(its.length?'<button class="btn tiny ghost" type="button" data-act="resetask" data-kind="plan" data-plan="'+esc(p.id)+'">폴더 비우기</button>':'')
+        +'<button class="btn tiny ghost rdel" type="button" data-act="resetask" data-kind="delplan" data-plan="'+esc(p.id)+'">플랜 삭제</button></div>'
+      +(isAsk('plan',{plan:p.id})?confirmHTML():'')
+      +(isAsk('delplan',{plan:p.id})?confirmHTML():'');
+      const dc=dayCount(t);
+      let chips='';
+      for(let d=1;d<=dc;d++){
+        const n=its.filter(function(i){ return i.day===d; }).length;
+        if(!n) continue;
+        chips+='<button class="rdchip'+(isAsk('day',{plan:p.id,day:d})?' on':'')+'" type="button" data-act="resetask" data-kind="day" data-plan="'+esc(p.id)+'" data-day="'+d+'">'+d+'일차 <em>'+n+'</em></button>';
+      }
+      if(chips) h+='<div class="rdays"><span class="rdlbl">일차별</span>'+chips+'</div>';
+      if(resetAsk&&resetAsk.kind==='day'&&String(resetAsk.plan)===String(p.id)) h+=confirmHTML();
+    });
+  }
+  h+='</section>';
+  el.innerHTML=h;
+}
+
+function delItems(list){
+  list.forEach(function(it){
+    writeKey('item.'+it.id,{id:it.id,deleted:true});
+    dropKey('chk.'+it.id);
+  });
+}
+function clearTripTab(t,tab){
+  if(tab==='plan'){ delItems(ITEMS.filter(function(i){ return i.trip===t.id; })); return; }
+  if(tab==='map'){
+    spotsFor(t.id).forEach(function(s){
+      writeKey('spot.'+s.id,{id:s.id,deleted:true});
+      dropKey('sday.'+s.id); dropKey('fee.'+s.id);
+    });
+    return;
+  }
+  if(tab==='course'){ coursesFor(t.id).forEach(function(c){ writeKey('course.'+c.id,{id:c.id,deleted:true}); }); return; }
+  if(tab==='budget'){
+    dropKey('wallet.'+t.id+'.mine'); dropKey('wallet.'+t.id+'.ours');
+    WUSES.filter(function(u){ return u.trip===t.id; }).forEach(function(u){ writeKey('wuse.'+u.id,{id:u.id,deleted:true}); });
+    paidFor(t.id).forEach(function(x){ writeKey('paid.'+x.id,{id:x.id,deleted:true}); });
+    return;
+  }
+  if(tab==='prep'){
+    prepFor(t.id).forEach(function(p){ writeKey('prep.'+p.id,{id:p.id,deleted:true}); dropKey('chk.'+p.id); });
+  }
+}
+function wipeAll(){
+  lsKeys().forEach(function(k){ dropKey(k); });
+  try{
+    const ks=[];
+    for(let i=0;i<SS.length;i++){ const k=SS.key(i)||''; if(k.indexOf(PFX)===0) ks.push(k); }
+    ks.forEach(function(k){ try{ SS.removeItem(k); }catch(e){} });
+  }catch(e){}
+  TRIPS=[]; PLANS=[]; ITEMS=[]; SPOTS=[]; PREP=[]; COURSES=[]; PAID=[]; WUSES=[]; CHK={}; WALLET={};
+  UI.active=''; UI.tab='plan';
+  UI.open={plans:{},days:{}}; UI.pspot={}; UI.mapPlan={}; UI.mapDay={}; UI.bplan={}; UI.cfilter={}; UI.wscope={};
+  drawer=null; draft=null; resetAsk=null;
+  closeReset();
+  saveUI(); renderAll();
+  toast('모든 데이터를 지웠어요 · 처음 화면으로 돌아갑니다');
+}
+function doReset(ask){
+  if(!ask) return;
+  if(ask.kind==='all'){ wipeAll(); return; }
+  const t=activeTrip();
+  if(!t){ resetAsk=null; renderReset(); return; }
+  let msg='';
+  if(ask.kind==='tab'){
+    clearTripTab(t,ask.tab);
+    msg=(ask.tab==='map'?'지도 스팟을':TAB_TITLE[ask.tab]+' 탭을')+' 비웠어요';
+  } else if(ask.kind==='plan'){
+    const p=planById(ask.plan);
+    delItems(itemsFor(ask.plan));
+    delete UI.open.plans[ask.plan];
+    msg=(p?p.name:'플랜')+' 일정을 비웠어요';
+  } else if(ask.kind==='delplan'){
+    const p=planById(ask.plan);
+    writeKey('plan.'+ask.plan,{id:ask.plan,deleted:true});
+    delItems(itemsFor(ask.plan));
+    delete UI.open.plans[ask.plan];
+    msg=(p?p.name:'플랜')+'을(를) 삭제했어요';
+  } else if(ask.kind==='day'){
+    delItems(itemsFor(ask.plan).filter(function(i){ return i.day===Number(ask.day); }));
+    msg=ask.day+'일차 일정을 비웠어요';
+  }
+  resetAsk=null; draft=null;
+  saveUI(); refresh(); renderReset();
+  toast(msg);
+}
+
+/* 도움말 · 초기화 공통 동작 */
+(function(){
+  document.addEventListener('keydown',function(e){
+    if(!e||e.key!=='Escape') return;
+    closeHelp(); closeReset();
+  });
+  ['helpSheet','resetSheet'].forEach(function(id){
+    const sh=$('#'+id);
+    if(sh&&sh.addEventListener) sh.addEventListener('click',function(e){
+      if(e.target===sh){ if(id==='helpSheet') closeHelp(); else closeReset(); }
+    });
+  });
+})();
+
 function renderDrawer(){
   const el=$('#drawer'), t=activeTrip();
   if(!drawer){ el.hidden=true; el.innerHTML='';
@@ -2610,6 +2776,14 @@ function renderDrawer(){
   if(drawer==='spot'){
     if(!t) return;
     const cand=candidateSpots(t);
+    const recBlock = cand.length
+      ? `<div class="sect"><h4>추천 스팟에서 고르기</h4><span class="line"></span></div>
+      <div class="grid2">
+        <div class="full"><input id="f-recq" placeholder="추천 검색 · 예: 판다, 야경, 시장" autocomplete="off"></div>
+        <div class="full"><label>넣을 일차</label><select id="f-recday">${dayOptions(t)}</select></div>
+      </div>
+      <div class="reclist" id="f-reclist">${recRows(t,cand,'')}</div>`
+      : '';
     el.innerHTML=`<h3>스팟 추가</h3>
       <div class="sect"><h4>장소 이름으로 검색</h4><span class="line"></span></div>
       <form class="osmform" data-form="osm" autocomplete="off">
@@ -2618,12 +2792,7 @@ function renderDrawer(){
       </form>
       <div class="osmres" id="f-osmres"></div>
       <div id="f-osmprev"></div>
-      <div class="sect"><h4>추천 스팟에서 고르기</h4><span class="line"></span></div>
-      <div class="grid2">
-        <div class="full"><input id="f-recq" placeholder="추천 검색 · 예: 판다, 야경, 시장" autocomplete="off"></div>
-        <div class="full"><label>넣을 일차</label><select id="f-recday">${dayOptions(t)}</select></div>
-      </div>
-      <div class="reclist" id="f-reclist">${recRows(t,cand,'')}</div>
+      ${recBlock}
       <div class="sect"><h4>직접 추가</h4><span class="line"></span></div>
       <form data-form="spot">
         <div class="grid2">
@@ -2667,7 +2836,7 @@ function renderDrawer(){
   }
   const isNew = drawer==='new';
   const x = isNew
-    ? {name:'',en:'',code:'',flag:'🌍',start:'',end:'',travelers:2,pax:'성인 2',cur:'JPY',rateUnit:100,rate:835,out:null,ret:null}
+    ? {name:'',en:'',code:'',flag:'🌍',start:'',end:'',travelers:2,pax:'성인 2',cur:'',rateUnit:1,rate:'',out:null,ret:null}
     : (t||{});
   const o=(x.out||{}), r=(x.ret||{});
   el.innerHTML=`<h3>${isNew?'새 여행':'여행 수정'}</h3>
@@ -2702,10 +2871,10 @@ function renderDrawer(){
         <div><label>현지 통화</label><input id="f-cur" value="${esc(x.cur||'KRW')}" placeholder="MOP / JPY / VND" maxlength="4" style="text-transform:uppercase"></div>
         <div><label>환율 기준 단위</label><select id="f-rateunit">${unitOptions(x.cur,rateUnit(x))}</select></div>
         <div class="full"><label>원화 환율 (<span id="f-unitlbl">${esc(nf(rateUnit(x)))}</span> <span id="f-curlbl">${esc(x.cur||'')}</span> = 원)</label>
-          <input id="f-rate" type="number" step="any" inputmode="decimal" value="${esc(x.rate||1)}"></div>
+          <input id="f-rate" type="number" step="any" inputmode="decimal" value="${esc(x.rate||'')}"></div>
       </div>
       <div class="rateline">1 <span id="f-curlbl2">${esc(x.cur||'')}</span> = <b id="f-per">${esc(nf(rate(x)/rateUnit(x),2))}</b>원</div>
-      <p class="hint" style="margin-top:8px">통화 · 단위 · 환율만 넣으면 일정 비용이 원화로 자동 환산됩니다. 항공 일시는 보딩패스에 그대로 표시돼요.</p>
+      <p class="hint" style="margin-top:8px">현지 통화와 환율을 넣으면 일정 비용이 원화로 자동 환산됩니다. 단위는 그 나라에서 보통 쓰는 값으로 — 일본 100엔, 베트남 1,000동. 항공 일시는 보딩패스에 그대로 표시돼요.</p>
       <div class="fbtns"><button type="button" class="btn ghost tiny" data-act="closedrawer">취소</button><button type="submit" class="btn tiny">${isNew?'여행 만들기':'저장'}</button></div>
     </form>`;
 }
@@ -2724,7 +2893,7 @@ function renderPanel(){
   renderDrawer();
   requestAnimationFrame(()=>{ Object.keys(MAPS).forEach(k=>{ const s=MAPS[k]; if(!s) return; try{ s.map.invalidateSize({pan:false}); }catch(e){} }); });
 }
-function renderAll(){ renderStrip(); renderPass(); renderPanel(); }
+function renderAll(){ renderStrip(); renderWelcome(); renderPass(); renderPanel(); }
 
 /* ═══ 토스트 ═══ */
 let toastTimer=null;
@@ -2992,6 +3161,35 @@ function perform(act,g){
       const id=g('data-item'); if(!id) break;
       writeKey('paid.'+id,{id,deleted:true}); draft=null; refresh(); toast('결제 내역을 지웠어요'); break; }
     case 'install': openInstall(); break;
+    case 'help': openHelp(); break;
+    case 'closehelp': closeHelp(); break;
+    case 'helpstart':
+      closeHelp();
+      drawer='new'; draft=null; renderPanel(); { const d=$('#drawer'); if(d) scrollToEl(d,10); }
+      break;
+    case 'newtrip':
+      drawer='new'; draft=null; renderPanel(); { const d=$('#drawer'); if(d) scrollToEl(d,10); } break;
+    case 'reset':
+      drawer=null; draft=null; openReset(); break;
+    case 'closereset': closeReset(); break;
+    case 'resetask':
+      resetAsk={kind:g('data-kind')||'all',tab:g('data-tab')||'',plan:g('data-plan')||'',day:Number(g('data-day'))||0};
+      renderReset(); break;
+    case 'resetcancel': resetAsk=null; renderReset(); break;
+    case 'resetok': doReset(resetAsk); break;
+    case 'clearplan':
+      drawer=null; draft={type:'clearplan',id:g('data-plan')}; renderPlan(); break;
+    case 'clearplan-ok': {
+      const id=g('data-plan'); if(!id) break;
+      const p=planById(id);
+      delItems(itemsFor(id)); delete UI.open.plans[id];
+      draft=null; saveUI(); refresh(); toast((p?p.name:'플랜')+' 일정을 비웠어요'); break; }
+    case 'clearday':
+      drawer=null; draft={type:'clearday',plan:g('data-plan'),day:Number(g('data-day'))||0}; renderPlan(); break;
+    case 'clearday-ok': {
+      const pid=g('data-plan'), d=Number(g('data-day'))||1;
+      delItems(itemsFor(pid).filter(it=>it.day===d));
+      draft=null; refresh(); toast(d+'일차 일정을 비웠어요'); break; }
     case 'closeinstall': closeInstall(); break;
     case 'ostab': switchInstallTab(g('data-os')); break;
   }
